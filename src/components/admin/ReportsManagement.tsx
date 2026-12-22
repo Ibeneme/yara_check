@@ -525,7 +525,7 @@ const ReportsManagement = () => {
                               </div>
 
                               <div className="space-y-2">
-                                <label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                                <label className="text-sm font-semibold text-muted-foreground">
                                   Verification Notes
                                 </label>
                                 <Textarea

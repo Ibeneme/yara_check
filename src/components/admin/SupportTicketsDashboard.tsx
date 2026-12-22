@@ -231,7 +231,7 @@ const SupportTicketsDashboard = () => {
           </CardHeader>
           <CardContent className="space-y-6">
             <div>
-              <h4 className="font-semibold text-xs text-muted-foreground uppercase tracking-wider mb-2">
+              <h4 className="font-semibold text-xs text-muted-foreground mb-2">
                 Message Content:
               </h4>
               <p className="text-sm text-foreground whitespace-pre-wrap bg-muted/40 p-4 rounded-xl border leading-relaxed">
@@ -242,7 +242,7 @@ const SupportTicketsDashboard = () => {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
               {selectedTicket.phone && (
                 <div>
-                  <h4 className="font-semibold text-xs text-muted-foreground uppercase tracking-wider mb-1">
+                  <h4 className="font-semibold text-xs text-muted-foreground mb-1">
                     Phone Number:
                   </h4>
                   <p className="text-sm font-medium text-foreground">
@@ -251,7 +251,7 @@ const SupportTicketsDashboard = () => {
                 </div>
               )}
               <div>
-                <h4 className="font-semibold text-xs text-muted-foreground uppercase tracking-wider mb-1">
+                <h4 className="font-semibold text-xs text-muted-foreground mb-1">
                   Created Timestamp:
                 </h4>
                 <p className="text-sm text-foreground">
@@ -265,7 +265,7 @@ const SupportTicketsDashboard = () => {
 
             {selectedTicket.resolution_notes && (
               <div className="pt-2">
-                <h4 className="font-semibold text-xs text-muted-foreground uppercase tracking-wider mb-2">
+                <h4 className="font-semibold text-xs text-muted-foreground mb-2">
                   Resolution Notes:
                 </h4>
                 <p className="text-sm text-foreground whitespace-pre-wrap bg-emerald-50/50 p-4 rounded-xl border border-emerald-200/60">
@@ -278,7 +278,7 @@ const SupportTicketsDashboard = () => {
               selectedTicket.status !== "closed" && (
                 <div className="border-t pt-6 space-y-4">
                   <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2">
+                    <label className="block text-sm font-semibold text-muted-foreground mb-2">
                       Update Status:
                     </label>
                     <Select value={newStatus} onValueChange={setNewStatus}>
@@ -295,7 +295,7 @@ const SupportTicketsDashboard = () => {
 
                   {(newStatus === "resolved" || newStatus === "closed") && (
                     <div>
-                      <label className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2">
+                      <label className="block text-sm font-semibold text-muted-foreground mb-2">
                         Resolution Notes:
                       </label>
                       <Textarea

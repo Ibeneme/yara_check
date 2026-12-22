@@ -3,65 +3,76 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+ * Colour roles
+ *   ink / plum  – headings, primary buttons, the landing hero and the dock
+ *   lilac       – brand accent, focus rings, selected states
+ *   tile-*      – pastel cards. They stay pastel with ink text in dark mode.
+ */
 @layer base {
   :root {
-    /* Vibrant Soft Bento — Light Mode */
-    --background: 235 35% 96%;        /* Soft airy lavender-cool canvas */
-    --foreground: 232 25% 11%;        /* Deep ink */
-    --card: 0 0% 100%;                /* Crisp white bento tiles */
-    --card-foreground: 232 25% 11%;
+    --ink: 277 36% 11%;
+    --plum: 275 53% 21%;
+    --plum-deep: 275 55% 15%;
+    --lilac: 270 85% 80%;
+    --lilac-soft: 268 100% 97%;
+
+    --background: 270 20% 97%;
+    --foreground: 277 36% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 277 36% 11%;
     --popover: 0 0% 100%;
-    --popover-foreground: 232 25% 11%;
-    --primary: 245 78% 58%;           /* Vibrant electric indigo */
-    --primary-foreground: 0 0% 100%;  /* Crisp white */
-    --secondary: 236 30% 94%;         /* Soft tinted recessed well */
-    --secondary-foreground: 232 25% 14%;
-    --muted: 236 25% 94%;
-    --muted-foreground: 232 12% 45%;
-    --accent: 245 60% 94%;
-    --accent-foreground: 245 75% 42%;
-    --destructive: 350 86% 58%;
+    --popover-foreground: 277 36% 11%;
+    --primary: 277 36% 11%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 268 30% 95%;
+    --secondary-foreground: 277 36% 14%;
+    --muted: 268 24% 95%;
+    --muted-foreground: 273 9% 42%;
+    --accent: 268 80% 94%;
+    --accent-foreground: 275 53% 28%;
+    --destructive: 352 74% 48%;
     --destructive-foreground: 0 0% 100%;
-    --border: 236 24% 88%;
-    --input: 236 24% 88%;
-    --ring: 245 78% 58%;
+    --border: 268 22% 90%;
+    --input: 268 18% 84%;
+    --ring: 268 70% 62%;
     --radius: 1.25rem;
 
-    /* Brand & semantic accents */
-    --yaracheck-blue: 221 90% 56%;
-    --yaracheck-darkBlue: 232 25% 11%;
-    --yaracheck-lightBlue: 221 100% 95%;
-    --yaracheck-orange: 16 95% 58%;
-    --yaracheck-darkGray: 232 14% 24%;
+    --yaracheck-blue: 268 60% 48%;
+    --yaracheck-darkBlue: 277 36% 11%;
+    --yaracheck-lightBlue: 268 80% 95%;
+    --yaracheck-orange: 18 92% 56%;
+    --yaracheck-darkGray: 273 12% 26%;
   }
 
   .dark {
-    /* Vibrant Soft Bento — Dark Mode */
-    --background: 235 28% 6%;         /* Deep velvet midnight canvas */
-    --foreground: 230 25% 96%;        /* Crisp bright text */
-    --card: 235 22% 11%;              /* Elevated rich dark tile */
-    --card-foreground: 230 25% 96%;
-    --popover: 235 22% 12%;
-    --popover-foreground: 230 25% 96%;
-    --primary: 248 86% 66%;           /* Luminous electric violet-indigo */
-    --primary-foreground: 0 0% 100%;  /* Crisp white */
-    --secondary: 235 20% 16%;         /* Rich recessed dark well */
-    --secondary-foreground: 230 20% 94%;
-    --muted: 235 20% 16%;
-    --muted-foreground: 232 12% 66%;
-    --accent: 248 35% 22%;
-    --accent-foreground: 245 90% 85%;
-    --destructive: 350 80% 58%;
-    --destructive-foreground: 0 0% 100%;
-    --border: 235 18% 21%;
-    --input: 235 18% 22%;
-    --ring: 248 86% 66%;
+    --lilac-soft: 275 30% 13%;
 
-    --yaracheck-blue: 217 95% 65%;
-    --yaracheck-darkBlue: 230 25% 96%;
-    --yaracheck-lightBlue: 221 45% 20%;
-    --yaracheck-orange: 18 95% 62%;
-    --yaracheck-darkGray: 230 14% 88%;
+    --background: 276 28% 7%;
+    --foreground: 270 30% 96%;
+    --card: 275 22% 12%;
+    --card-foreground: 270 30% 96%;
+    --popover: 275 22% 14%;
+    --popover-foreground: 270 30% 96%;
+    --primary: 270 85% 82%;
+    --primary-foreground: 277 36% 11%;
+    --secondary: 274 18% 18%;
+    --secondary-foreground: 270 25% 94%;
+    --muted: 274 18% 18%;
+    --muted-foreground: 270 12% 70%;
+    --accent: 272 30% 24%;
+    --accent-foreground: 270 90% 88%;
+    --destructive: 352 78% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 274 16% 22%;
+    --input: 274 16% 30%;
+    --ring: 270 85% 76%;
+
+    --yaracheck-blue: 270 85% 80%;
+    --yaracheck-darkBlue: 270 30% 96%;
+    --yaracheck-lightBlue: 272 30% 22%;
+    --yaracheck-orange: 20 95% 66%;
+    --yaracheck-darkGray: 270 14% 86%;
     color-scheme: dark;
   }
 }
@@ -78,22 +89,19 @@
   }
 
   body {
-    @apply bg-background text-foreground transition-colors duration-200;
-    font-family: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    background-image:
-      radial-gradient(circle at 8% 12%, rgba(99, 102, 241, 0.14) 0%, transparent 38%),
-      radial-gradient(circle at 92% 10%, rgba(236, 72, 153, 0.13) 0%, transparent 36%),
-      radial-gradient(circle at 82% 85%, rgba(16, 185, 129, 0.12) 0%, transparent 40%),
-      radial-gradient(circle at 14% 82%, rgba(245, 158, 11, 0.12) 0%, transparent 38%);
-    background-attachment: fixed;
+    @apply bg-background text-foreground font-sans;
   }
 
-  .dark body {
-    background-image:
-      radial-gradient(circle at 8% 12%, rgba(99, 102, 241, 0.22) 0%, transparent 40%),
-      radial-gradient(circle at 92% 10%, rgba(236, 72, 153, 0.18) 0%, transparent 38%),
-      radial-gradient(circle at 82% 85%, rgba(16, 185, 129, 0.16) 0%, transparent 42%),
-      radial-gradient(circle at 14% 82%, rgba(245, 158, 11, 0.14) 0%, transparent 40%);
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }
 
@@ -103,60 +111,89 @@
     @apply max-w-6xl mx-auto px-4 sm:px-6 lg:px-8;
   }
 
-  .bento-card {
-    @apply rounded-[26px] bg-card/95 backdrop-blur-md text-card-foreground border border-border/80 transition-all duration-200;
-    box-shadow: 0 4px 20px rgba(79, 70, 229, 0.05);
+  /* Page column used by every signed-in / tool screen */
+  .app-page {
+    @apply w-full max-w-5xl mx-auto px-4 sm:px-6 pt-4 sm:pt-8 pb-32 lg:pb-20 scroll-mt-20;
   }
 
+  .app-title {
+    @apply text-3xl sm:text-4xl font-bold tracking-tight leading-[1.08] text-foreground;
+  }
+
+  .bento-card {
+    @apply rounded-[28px] bg-card text-card-foreground;
+    box-shadow: 0 1px 2px hsl(275 40% 20% / 0.04), 0 10px 30px -18px hsl(275 40% 20% / 0.18);
+  }
   .dark .bento-card {
-    box-shadow: 0 6px 28px rgba(0, 0, 0, 0.45);
+    box-shadow: inset 0 0 0 1px hsl(var(--border));
   }
 
   .bento-card-hover {
-    @apply bento-card hover:border-primary/40 hover:-translate-y-0.5;
-  }
-
-  .bento-card-hover:hover {
-    box-shadow: 0 12px 32px rgba(79, 70, 229, 0.12);
-  }
-
-  .dark .bento-card-hover:hover {
-    box-shadow: 0 12px 36px rgba(99, 102, 241, 0.2);
+    @apply bento-card transition-transform duration-200 hover:-translate-y-0.5;
   }
 
   .bento-well {
-    @apply rounded-2xl bg-secondary/90 border border-border/60;
+    @apply rounded-2xl bg-secondary;
   }
 
   .bento-divider {
-    @apply border-t border-dashed border-border/90;
+    @apply border-t border-border;
   }
 
-  .bento-icon-btn {
-    @apply inline-flex items-center justify-center w-8 h-8 rounded-full bg-secondary text-muted-foreground hover:text-white hover:bg-primary transition-all;
+  .bento-icon-btn,
+  .square-btn {
+    @apply inline-flex items-center justify-center w-11 h-11 rounded-2xl bg-card text-foreground transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring;
+    box-shadow: 0 1px 2px hsl(275 40% 20% / 0.08);
   }
 
   .btn-vibrant {
-    @apply bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-500 hover:from-indigo-500 hover:via-violet-500 hover:to-pink-500 text-white shadow-md shadow-indigo-500/25 border-0 transition-all;
+    @apply bg-primary text-primary-foreground hover:bg-primary/90 border-0 transition-colors;
   }
 
   .text-gradient {
-    @apply bg-gradient-to-r from-indigo-600 via-fuchsia-500 to-orange-500 dark:from-indigo-400 dark:via-fuchsia-400 dark:to-amber-300 bg-clip-text text-transparent;
+    @apply text-foreground;
   }
 
-  .line-clamp-2 {
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
+  /* Pastel tiles */
+  .tile-mint { background-color: #cde7e4; color: hsl(var(--ink)); }
+  .tile-lavender { background-color: #e1e1fd; color: hsl(var(--ink)); }
+  .tile-yellow { background-color: #fde9a9; color: hsl(var(--ink)); }
+  .tile-lilac { background-color: #dfc6fc; color: hsl(var(--ink)); }
+  .tile-sky { background-color: #c5e2fb; color: hsl(var(--ink)); }
+  .tile-pink { background-color: #ffcfe3; color: hsl(var(--ink)); }
+  .tile-peach { background-color: #ffd3bd; color: hsl(var(--ink)); }
+  .tile-lime { background-color: #dcf08f; color: hsl(var(--ink)); }
+
+  .surface-plum { background-color: hsl(var(--plum)); color: #fff; }
+  .surface-ink { background-color: hsl(var(--ink)); color: #fff; }
+
+  /* Faint checkerboard used on banner cards */
+  .checker {
+    background-image: conic-gradient(rgb(255 255 255 / 0.28) 25%, transparent 0 50%, rgb(255 255 255 / 0.28) 0 75%, transparent 0);
+    background-size: 56px 56px;
   }
 
-  .line-clamp-3 {
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
+  /* Underlined fields on the sign-in sheet */
+  .field-line {
+    @apply !rounded-none !border-0 !border-b !border-input !bg-transparent !ps-0 !text-base focus-visible:!ring-0 focus-visible:!border-foreground;
   }
+
+  /* Long-form text on the legal pages */
+  .legal-copy { @apply text-base leading-relaxed text-muted-foreground; }
+  .legal-copy section { @apply scroll-mt-28 border-t border-border py-8 first:border-t-0 first:pt-0 last:pb-0; }
+  .legal-copy h2 { @apply mb-3 text-2xl font-bold tracking-tight text-foreground; }
+  .legal-copy h3 { @apply mb-1.5 mt-5 text-lg font-bold text-foreground; }
+  .legal-copy p { @apply max-w-[68ch]; }
+  .legal-copy p + p { @apply mt-1.5; }
+  .legal-copy ul { @apply mt-3 list-disc space-y-1.5 ps-5 marker:text-ring; }
+
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+}
+
+@layer components {
+  .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .line-clamp-3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 }
 
 /* Comprehensive Dark Mode harmonization for legacy forms & admin views */
@@ -192,7 +229,7 @@
 .dark .bg-sky-50,
 .dark .bg-purple-50,
 .dark .bg-violet-50 {
-  background-color: rgba(99, 102, 241, 0.14) !important;
+  background-color: rgba(186, 140, 250, 0.16) !important;
 }
 
 .dark .bg-emerald-50,
@@ -236,7 +273,7 @@
 .dark .text-blue-800,
 .dark .text-indigo-900,
 .dark .text-indigo-800 {
-  color: #a5b4fc !important;
+  color: #d9bdfd !important;
 }
 
 .dark .text-emerald-900,

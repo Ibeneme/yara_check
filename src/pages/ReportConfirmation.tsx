@@ -19,10 +19,10 @@ const ReportConfirmation = () => {
   // If no tracking code is available, show an error message
   if (!trackingCode) {
     return (
-      <div className="flex flex-col min-h-screen">
+      <div className="app-page">
   
-        <main className="flex-grow bg-gray-50">
-          <div className="yaracheck-container py-12">
+        <main className="flex-grow">
+          <div className="">
             <div className="max-w-2xl mx-auto text-center">
               <div className="flex justify-center mb-8">
                 <div className="rounded-full bg-red-100 p-4">
@@ -32,13 +32,13 @@ const ReportConfirmation = () => {
               <h1 className="text-3xl font-bold text-red-700 mb-4">
                 No Tracking Code Found
               </h1>
-              <p className="text-slate-600 mb-8">
+              <p className="text-muted-foreground mb-8">
                 Unable to find your report tracking code. Please try submitting
                 your report again.
               </p>
               <Button
                 asChild
-                className="bg-yaracheck-blue hover:bg-yaracheck-darkBlue"
+                className=""
               >
                 <Link to="/submit-report">Submit New Report</Link>
               </Button>
@@ -57,33 +57,33 @@ const ReportConfirmation = () => {
   };
 
   return (
-    <div className="flex flex-col min-h-screen">
+    <div className="app-page">
 
 
-      <main className="flex-grow bg-gray-50">
-        <div className="yaracheck-container py-12">
+      <main className="flex-grow">
+        <div className="">
           <div className="max-w-2xl mx-auto">
             <div className="flex justify-center mb-8">
-              <div className="rounded-full bg-green-100 p-4">
-                <Check className="h-16 w-16 text-green-600" />
+              <div className="tile-lime -rotate-6 rounded-[32px] p-6">
+                <Check className="h-12 w-12" />
               </div>
             </div>
 
-            <h1 className="text-3xl font-bold text-center mb-2 text-green-700">
+            <h1 className="app-title mb-3 text-center">
               Report Submitted Successfully!
             </h1>
-            <p className="text-center text-slate-600 mb-8">
+            <p className="text-center text-muted-foreground mb-8">
               Your report has been received and is now live in our database.
             </p>
 
             <Card className="shadow-md mb-8">
               <CardContent className="pt-6">
                 <div className="text-center mb-6">
-                  <h2 className="text-lg font-medium mb-2 text-slate-900">
+                  <h2 className="text-lg font-medium mb-2 text-foreground">
                     Your Tracking Code
                   </h2>
                   <div className="flex items-center justify-center">
-                    <div className="bg-blue-50 text-yaracheck-blue text-lg font-mono font-bold py-3 px-6 rounded-md break-all">
+                    <div className="tile-lilac break-all rounded-2xl px-6 py-4 font-mono text-xl font-bold">
                       {trackingCode}
                     </div>
                     <Button
@@ -100,21 +100,21 @@ const ReportConfirmation = () => {
                       <span className="sr-only">Copy to clipboard</span>
                     </Button>
                   </div>
-                  <p className="text-sm text-slate-600 mt-2">
+                  <p className="text-sm text-muted-foreground mt-2">
                     Save this code. You'll need it to track and update your
                     report.
                   </p>
-                  <p className="text-xs text-blue-600 mt-1">
+                  <p className="text-xs text-muted-foreground mt-1">
                     This tracking code is unique and permanent for this report.
                   </p>
                 </div>
 
                 <div className="border-t pt-6 space-y-6">
                   <div>
-                    <h3 className="font-medium mb-2 text-slate-900">
+                    <h3 className="font-medium mb-2 text-foreground">
                       What Happens Next?
                     </h3>
-                    <ul className="space-y-2 text-sm text-slate-600">
+                    <ul className="space-y-2 text-sm text-muted-foreground">
                       <li className="flex">
                         <span className="mr-2">1.</span>
                         <span>
@@ -149,7 +149,7 @@ const ReportConfirmation = () => {
                   <div className="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
                     <Button
                       asChild
-                      className="bg-yaracheck-blue hover:bg-yaracheck-darkBlue"
+                      className=""
                     >
                       <Link to="/my-reports">Go to My Reports</Link>
                     </Button>
@@ -161,12 +161,12 @@ const ReportConfirmation = () => {
               </CardContent>
             </Card>
 
-            <div className="bg-amber-50 border border-amber-200 rounded-md p-4">
-              <h3 className="font-semibold text-amber-800 flex items-center">
-                <AlertTriangle className="h-5 w-5 mr-2 text-amber-600" />
+            <div className="tile-yellow rounded-[24px] p-5">
+              <h3 className="font-bold flex items-center">
+                <AlertTriangle className="h-5 w-5 mr-2" />
                 Important Note
               </h3>
-              <p className="mt-2 text-amber-700">
+              <p className="mt-2">
                 If you have any updates or recover your item, please update or
                 close your report promptly to avoid false flags in our system.
               </p>

@@ -517,26 +517,25 @@ const TrackingCodeSearch = () => {
 
   return (
     <div className="space-y-6">
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <Search className="h-5 w-5" />
+      <Card className="rounded-none bg-transparent shadow-none dark:shadow-none">
+        <CardHeader className="p-0 pb-6">
+          <CardTitle className="text-3xl tracking-tight">
             Track Your Report
           </CardTitle>
         </CardHeader>
-        <CardContent>
-          <div className="flex gap-4">
+        <CardContent className="p-0">
+          <div className="flex flex-col gap-3">
             <Input
               placeholder="Enter tracking code, serial number, brand name (e.g., Toyota), or product name..."
               value={trackingCode}
               onChange={(e) => setTrackingCode(e.target.value)}
               onKeyPress={(e) => e.key === 'Enter' && handleSearch()}
-              className="flex-1"
+              className="h-14 bg-secondary"
             />
             <Button onClick={handleSearch} disabled={isSearching}>
               {isSearching ? (
                 <>
-                  <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></div>
+                  <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-current mr-2"></div>
                   Searching...
                 </>
               ) : (
@@ -558,7 +557,7 @@ const TrackingCodeSearch = () => {
           <CardContent>
             <div className="space-y-4">
               {searchResults.map((result) => (
-                  <div key={result.report_id} className="border rounded-lg p-4">
+                  <div key={result.report_id} className="bento-well p-4">
                     <div className="flex items-start justify-between gap-4">
                       {result.report_data.image_url && (
                         <div className="flex-shrink-0">
@@ -585,7 +584,7 @@ const TrackingCodeSearch = () => {
                           </Badge>
                         </div>
                       
-                      <div className="flex items-center gap-4 text-sm text-gray-600 mb-2">
+                      <div className="flex items-center gap-4 text-sm text-muted-foreground mb-2">
                         <div className="flex items-center gap-1">
                           <MapPin className="h-4 w-4" />
                           {result.report_data.location}
@@ -598,7 +597,7 @@ const TrackingCodeSearch = () => {
 
                        <div className="text-sm">
                          <strong>Tracking Code:</strong> 
-                         <code className="ml-2 bg-gray-100 px-2 py-1 rounded text-xs">
+                         <code className="ms-2 rounded-full bg-card px-2.5 py-1 text-xs">
                            {result.report_data.tracking_code || trackingCode}
                          </code>
                        </div>
@@ -607,7 +606,7 @@ const TrackingCodeSearch = () => {
                         <Button 
                           size="sm"
                           onClick={() => handleStatusUpdate(result.report_id, result.report_type)}
-                          className="bg-green-600 hover:bg-green-700"
+                          className=""
                         >
                           Mark as Resolved
                         </Button>

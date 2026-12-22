@@ -158,25 +158,25 @@ const PaymentSuccessPaystack = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="app-page">
 
 
-      <div className="container mx-auto py-12">
+      <div className="">
         <div className="max-w-md mx-auto">
           <Card>
             <CardContent className="p-8 text-center">
               {isProcessing ? (
                 <>
                   <Loader2 className="h-16 w-16 mx-auto text-yaracheck-blue animate-spin mb-4" />
-                  <h1 className="text-2xl font-bold text-slate-900 mb-2">
+                  <h1 className="text-2xl font-bold text-foreground mb-2">
                     Processing Your Report
                   </h1>
-                  <p className="text-slate-600 mb-4">
+                  <p className="text-muted-foreground mb-4">
                     Paystack payment successful! We're now submitting your
                     report...
                   </p>
-                  <div className="bg-yellow-50 p-3 rounded border border-yellow-200">
-                    <p className="text-sm text-yellow-800">
+                  <div className="tile-yellow rounded-2xl p-4">
+                    <p className="text-sm">
                       ⏳ <strong>Please wait:</strong> Do not close this page
                       while your report is being processed.
                     </p>
@@ -185,10 +185,10 @@ const PaymentSuccessPaystack = () => {
               ) : (
                 <>
                   <CheckCircle className="h-16 w-16 mx-auto text-green-600 mb-4" />
-                  <h1 className="text-2xl font-bold text-slate-900 mb-2">
+                  <h1 className="text-2xl font-bold text-foreground mb-2">
                     Payment Successful!
                   </h1>
-                  <p className="text-slate-600 mb-4">
+                  <p className="text-muted-foreground mb-4">
                     Your payment has been processed successfully via Paystack.
                   </p>
 
@@ -202,7 +202,7 @@ const PaymentSuccessPaystack = () => {
                       </p>
                       <div className="bg-white p-3 rounded border mb-3">
                         <div className="flex items-center justify-between mb-2">
-                          <p className="text-sm font-medium text-slate-700">
+                          <p className="text-sm font-medium text-muted-foreground">
                             Tracking Code:
                           </p>
                           <Button
@@ -223,7 +223,7 @@ const PaymentSuccessPaystack = () => {
                         </p>
                       </div>
                       <div className="p-3 bg-yellow-50 rounded border border-yellow-200">
-                        <p className="text-sm text-yellow-800">
+                        <p className="text-sm">
                           ⚠️ <strong>Important:</strong> Keep this tracking code
                           safe! You'll need it to track your report status and
                           make any updates.
@@ -232,7 +232,7 @@ const PaymentSuccessPaystack = () => {
                     </div>
                   )}
 
-                  <p className="text-slate-600">
+                  <p className="text-muted-foreground">
                     Redirecting to confirmation page...
                   </p>
                 </>

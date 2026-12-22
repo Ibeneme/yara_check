@@ -1,30 +1,15 @@
-import React, { useState, useEffect } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { ArrowUpRight, Check, MapPin, MessageCircle, Search, ShieldCheck, Smartphone } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
-import {
-  Search,
-  Smartphone,
-  Car,
-  Users,
-  ShieldAlert,
-  PawPrint,
-  Home,
-  ArrowRight,
-  CheckCircle2,
-  Heart,
-  Clock,
-  Sparkles,
-  ShieldCheck,
-  BellRing,
-  Globe,
-  ChevronRight,
-} from "lucide-react";
+import { Button } from "@/components/ui/button";
+import Rings from "@/components/landing/Rings";
+import StartCard from "@/components/landing/StartCard";
+import { reportLook, type ReportKind } from "@/components/reports/reportTypes";
 
 const Index = () => {
   const { t } = useTranslation();
-  const navigate = useNavigate();
-  const [quickQuery, setQuickQuery] = useState("");
   const [liveStats, setLiveStats] = useState({
     devices: 0,
     accounts: 0,
@@ -80,626 +65,210 @@ const Index = () => {
     fetchLiveCounts();
   }, []);
 
-  const handleQuickVerify = (e: React.FormEvent) => {
-    e.preventDefault();
-    const trimmed = quickQuery.trim();
-    if (trimmed) {
-      navigate(`/verify-item?q=${encodeURIComponent(trimmed)}`);
-    } else {
-      navigate("/verify-item");
-    }
-  };
+  // One sentence per line, whatever the language's full stop is.
+  const headline = `${t("hero.titlePart1", "Report it. Track it.")} ${t("hero.titlePart2", "Get it back.")}`
+    .match(/[^.。!؟]+[.。!؟]?/g)!
+    .map((sentence) => sentence.trim())
+    .filter(Boolean);
 
-  const servicePills = [
-    { label: t("submitReport.stolenDevice", "Stolen Devices"), dot: "bg-purple-500", to: "/submit-report/device" },
-    { label: t("submitReport.stolenVehicle", "Stolen Vehicles"), dot: "bg-sky-500", to: "/submit-report/vehicle" },
-    { label: t("submitReport.missingPerson", "Missing Persons"), dot: "bg-emerald-500", to: "/submit-report/person" },
-    { label: t("submitReport.hackedAccount", "Scam Accounts"), dot: "bg-rose-500", to: "/submit-report/account" },
-    { label: t("submitReport.missingPet", "Missing Pets"), dot: "bg-amber-500", to: "/submit-report/pet" },
-    { label: t("submitReport.householdItems", "Household Items"), dot: "bg-cyan-500", to: "/submit-report/household" },
-    { label: t("submitReport.businessReputation", "Business Reputation"), dot: "bg-pink-500", to: "/submit-report/reputation" },
+  // Only show counts the registry really has.
+  const stats = [
+    { value: liveStats.totalReports, label: t("home.indexedCases", "Indexed Cases") },
+    { value: liveStats.devices, label: t("submitReport.stolenDevice", "Stolen Device") },
+    { value: liveStats.countries, label: t("home.countriesConnected", "Countries Connected") },
+  ].filter((stat) => stat.value > 0);
+
+  const categories: { id: ReportKind; label: string; description: string }[] = [
+    { id: "device", label: t("submitReport.stolenDevice", "Stolen Device"), description: t("submitReport.stolenDeviceDesc", "Flag stolen phones, laptops, or tablets by IMEI or serial number.") },
+    { id: "person", label: t("submitReport.missingPerson", "Missing Person"), description: t("submitReport.missingPersonDesc", "Report a missing loved one with photo & last seen details.") },
+    { id: "vehicle", label: t("submitReport.stolenVehicle", "Stolen Vehicle"), description: t("submitReport.stolenVehicleDesc", "Register stolen cars or motorcycles using chassis/VIN details.") },
+    { id: "pet", label: t("submitReport.missingPet", "Missing Pet"), description: t("submitReport.missingPetDesc", "Report a missing pet to help reunite with your beloved companion.") },
+    { id: "account", label: t("submitReport.hackedAccount", "Scam Email / Accounts"), description: t("submitReport.hackedAccountDesc", "Flag suspected scam email addresses or social media accounts (vetted by our team).") },
+    { id: "reputation", label: t("submitReport.businessReputation", "Business Reputation"), description: t("submitReport.businessReputationDesc", "Submit a vetted business experience report for an individual or company.") },
+    { id: "household", label: t("submitReport.householdItems", "Household Items"), description: t("submitReport.householdItemsDesc", "Report stolen TVs, appliances, tools, or electronics with serial numbers.") },
+    { id: "personal", label: t("submitReport.personalBelongings", "Personal Belongings"), description: t("submitReport.personalBelongingsDesc", "Report stolen jewelry, watches, bags, cameras, or high-value items.") },
   ];
 
-  const stackedReportRows = [
-    {
-      name: t("submitReport.stolenDevice", "Stolen Device"),
-      role: "IMEI · Serial · Laptop",
-      path: "/submit-report/device",
-      icon: Smartphone,
-      bg: "bg-purple-100 text-purple-700 dark:bg-purple-500/20 dark:text-purple-300",
-    },
-    {
-      name: t("submitReport.missingPet", "Missing Pet"),
-      role: "Free community alert",
-      path: "/submit-report/pet",
-      icon: PawPrint,
-      bg: "bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-300",
-      elevated: true,
-    },
-    {
-      name: t("submitReport.hackedAccount", "Hacked Account"),
-      role: "Email · Social · Scam ID",
-      path: "/submit-report/account",
-      icon: ShieldAlert,
-      bg: "bg-sky-100 text-sky-700 dark:bg-sky-500/20 dark:text-sky-300",
-    },
+  const steps = [
+    { title: t("landing.step1", "Describe it"), text: t("landing.step1Text", "Add a photo, the serial number and where it was last seen.") },
+    { title: t("landing.step2", "Get your code"), text: t("landing.step2Text", "Your report gets a tracking code you can look up at any time.") },
+    { title: t("landing.step3", "Hear from finders"), text: t("landing.step3Text", "Anyone who finds a match can message you without showing who they are.") },
   ];
 
   return (
-    <main className="flex-grow bg-background text-foreground pb-20">
-      {/* ===================================================================
-          SECTION 1: PLAYFUL HERO (inspired by Reference Image 2)
-          =================================================================== */}
-      <section className="relative overflow-hidden pt-10 sm:pt-14 pb-10 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-5xl mx-auto">
-          <div className="relative text-center max-w-3xl mx-auto py-4">
-            {/* Floating colorful sticker badges around headline */}
-            <div className="hidden sm:flex items-center justify-center w-10 h-10 rounded-full bg-[#BCE6FF] text-[#0B1220] shadow-sm absolute top-6 left-6 -rotate-12">
-              <ShieldCheck className="w-5 h-5" />
-            </div>
-            <div className="hidden sm:flex items-center justify-center w-10 h-10 rounded-full bg-[#FFB32C] text-[#0B1220] shadow-sm absolute top-8 right-8 rotate-12">
-              <Smartphone className="w-5 h-5" />
-            </div>
-            <div className="hidden sm:flex items-center justify-center w-9 h-9 rounded-full bg-[#FDE047] text-[#0B1220] shadow-sm absolute bottom-20 -left-4 -rotate-6">
-              <PawPrint className="w-4 h-4" />
-            </div>
-            <div className="hidden sm:flex items-center justify-center w-9 h-9 rounded-full bg-[#7DF29A] text-[#0B1220] shadow-sm absolute bottom-20 -right-4 rotate-12">
-              <CheckCircle2 className="w-4 h-4" />
-            </div>
-
-            {/* Top micro-eyebrow with red dot */}
-            <div className="inline-flex items-center gap-2 text-xs font-medium text-muted-foreground mb-5">
-              <span className="w-2 h-2 rounded-full bg-rose-500" />
-              <span>
-                {liveStats.countries > 0
-                  ? `${liveStats.countries} ${t("home.countriesActive", "Countries Active")} · YaraCheck`
-                  : "YaraCheck Global Safety Registry"}
-              </span>
-            </div>
-
-            {/* Big centered headline with pink marker underline */}
-            <h1 className="text-4xl sm:text-5xl md:text-[56px] font-bold tracking-tight leading-[1.08] text-foreground">
-              {t("hero.titlePart1", "Report it. Track it.")}
-              <br />
-              <span className="relative inline-block mt-1">
-                <span className="relative z-10">
-                  {t("hero.titlePart2", "Get it back.")}
-                </span>
-                <svg
-                  className="absolute left-0 -bottom-1.5 w-full h-3.5 text-[#F472B6] opacity-80"
-                  viewBox="0 0 240 16"
-                  fill="none"
-                  preserveAspectRatio="none"
-                >
-                  <path
-                    d="M3 11C62 4 175 3 237 9"
-                    stroke="currentColor"
-                    strokeWidth="6"
-                    strokeLinecap="round"
-                  />
-                  <path
-                    d="M12 14C78 9 162 8 228 13"
-                    stroke="currentColor"
-                    strokeWidth="3"
-                    strokeLinecap="round"
-                    opacity="0.55"
-                  />
-                </svg>
-              </span>
-            </h1>
-
-            <p className="mt-5 text-sm sm:text-base text-muted-foreground max-w-lg mx-auto leading-relaxed">
-              {t(
-                "hero.subtitle",
-                "Verify any phone IMEI, vehicle VIN, or account before you buy — or file a report and get an instant tracking code."
+    <main className="flex-grow bg-lilac-soft">
+      {/* Hero */}
+      <section className="-mt-[76px] bg-lilac p-2 sm:p-3 dark:bg-plum">
+        <div className="relative overflow-hidden rounded-[32px] bg-[#eeddff] text-ink sm:rounded-[44px]">
+          <Rings className="absolute inset-0 h-full w-full" />
+          <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 pb-10 pt-32 sm:px-8 lg:min-h-[720px] lg:grid-cols-[1.15fr_1fr] lg:pb-16 lg:pt-36">
+            <div>
+              {liveStats.totalReports > 0 && (
+                <p className="mb-7 inline-flex items-center gap-3 rounded-full bg-paper py-1.5 pe-5 ps-1.5 text-sm font-semibold">
+                  <span className="flex" aria-hidden="true">
+                    {(["device", "person", "vehicle"] as const).map((kind) => {
+                      const { icon: Icon, tile } = reportLook[kind];
+                      return (
+                        <span key={kind} className={`${tile} -me-2 flex h-8 w-8 items-center justify-center rounded-full ring-2 ring-white last:me-0`}>
+                          <Icon className="h-4 w-4" />
+                        </span>
+                      );
+                    })}
+                  </span>
+                  {liveStats.totalReports.toLocaleString()} {t("landing.reportCount", "reports in the registry")}
+                </p>
               )}
-            </p>
-
-            {/* Paired dark pill CTA + pink circular badge + subtle text link */}
-            <div className="mt-7 flex flex-wrap items-center justify-center gap-4">
-              <Link
-                to="/submit-report"
-                className="inline-flex items-center group"
-              >
-                <span className="px-6 py-3 rounded-full bg-[#111113] dark:bg-white text-white dark:text-[#111113] text-sm font-semibold shadow-md group-hover:opacity-90 transition-opacity">
-                  {t("header.submitReport", "Submit Report")}
-                </span>
-                <span className="-ml-2 w-10 h-10 rounded-full bg-[#F3A8E8] text-[#111113] border-2 border-background flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
-                  <ArrowRight className="w-4 h-4" />
-                </span>
-              </Link>
-
-              <Link
-                to="/verify-item"
-                className="inline-flex items-center gap-1 text-sm font-semibold text-foreground hover:text-primary transition-colors"
-              >
-                <span>{t("header.verifyItem", "Verify Item")}</span>
-                <ChevronRight className="w-4 h-4" />
-              </Link>
-            </div>
-
-            {/* Clean inline verification search pill */}
-            <form
-              onSubmit={handleQuickVerify}
-              className="mt-8 max-w-xl mx-auto flex items-center gap-2 p-1.5 rounded-full bg-card border border-border shadow-sm focus-within:border-primary/60 transition-all"
-            >
-              <div className="flex items-center gap-2.5 flex-1 pl-4 pr-2">
-                <Search className="w-4 h-4 text-muted-foreground shrink-0" />
-                <input
-                  type="text"
-                  value={quickQuery}
-                  onChange={(e) => setQuickQuery(e.target.value)}
-                  placeholder={t(
-                    "hero.searchPlaceholder",
-                    "Enter IMEI, serial number, VIN, or email..."
-                  )}
-                  className="w-full bg-transparent text-sm text-foreground placeholder:text-muted-foreground outline-none py-2"
-                />
-              </div>
-              <button
-                type="submit"
-                className="px-5 py-2.5 rounded-full bg-[#111113] dark:bg-white text-white dark:text-[#111113] text-xs sm:text-sm font-semibold hover:opacity-90 transition-opacity shrink-0"
-              >
-                {t("hero.verifyButton", "YaraCheck it")}
-              </button>
-            </form>
-          </div>
-
-          {/* 3-Column Colorful Showcase Cards (Lavender / Sky Blue / Sunny Yellow) */}
-          <div className="mt-10 grid grid-cols-1 md:grid-cols-12 gap-4">
-            <Link
-              to="/submit-report/device"
-              className="md:col-span-3 rounded-[26px] bg-[#D5C0F7] dark:bg-gradient-to-br dark:from-purple-500/20 dark:to-[#14141C] dark:border dark:border-purple-400/25 p-6 flex flex-col justify-between min-h-[210px] group hover:-translate-y-1 transition-all"
-            >
-              <div className="w-11 h-11 rounded-2xl bg-white/80 dark:bg-purple-500/25 flex items-center justify-center text-[#111113] dark:text-purple-200">
-                <Smartphone className="w-5 h-5" />
-              </div>
-              <div className="mt-6">
-                <p className="text-xs font-semibold uppercase tracking-wider text-[#111113]/60 dark:text-purple-300">
-                  {liveStats.devices} {t("home.devicesIndexed", "indexed")}
-                </p>
-                <h3 className="text-xl font-bold text-[#111113] dark:text-white mt-1">
-                  {t("submitReport.stolenDevice", "Stolen Devices")}
-                </h3>
-              </div>
-            </Link>
-
-            <Link
-              to="/verify-item"
-              className="md:col-span-6 rounded-[26px] bg-[#BCE0FD] dark:bg-gradient-to-br dark:from-sky-500/20 dark:to-[#14141C] dark:border dark:border-sky-400/25 p-6 sm:p-7 flex flex-col justify-between min-h-[210px] relative overflow-hidden group hover:-translate-y-1 transition-all"
-            >
-              <div className="flex items-center justify-between">
-                <div className="w-12 h-12 rounded-2xl bg-white/85 dark:bg-sky-500/25 flex items-center justify-center text-[#111113] dark:text-sky-200">
-                  <ShieldCheck className="w-6 h-6" />
-                </div>
-                <span className="px-3.5 py-1 rounded-full bg-white/80 dark:bg-sky-500/20 dark:border dark:border-sky-400/30 text-xs font-semibold text-[#111113] dark:text-sky-200">
-                  {liveStats.totalReports} {t("home.indexedCases", "Indexed Cases")}
-                </span>
-              </div>
-              <div className="mt-6">
-                <h3 className="text-2xl font-bold text-[#111113] dark:text-white">
-                  {t("home.communityVerification", "Community Verification")}
-                </h3>
-                <p className="text-sm text-[#111113]/75 dark:text-slate-300 mt-1 max-w-md">
-                  {t(
-                    "home.trackingNotice",
-                    "Every report generates a unique tracking code so finders can send anonymous tips safely."
-                  )}
-                </p>
-              </div>
-            </Link>
-
-            <Link
-              to="/submit-report/pet"
-              className="md:col-span-3 rounded-[26px] bg-[#F7C948] dark:bg-gradient-to-br dark:from-amber-400/20 dark:to-[#14141C] dark:border dark:border-amber-400/25 p-6 flex flex-col justify-between min-h-[210px] group hover:-translate-y-1 transition-all"
-            >
-              <div className="w-11 h-11 rounded-2xl bg-white/80 dark:bg-amber-400/25 flex items-center justify-center text-[#111113] dark:text-amber-200">
-                <PawPrint className="w-5 h-5" />
-              </div>
-              <div className="mt-6">
-                <p className="text-xs font-semibold uppercase tracking-wider text-[#111113]/65 dark:text-amber-300">
-                  {t("home.freeBroadcast", "Free broadcast")}
-                </p>
-                <h3 className="text-xl font-bold text-[#111113] dark:text-white mt-1">
-                  {t("submitReport.missingPet", "Missing Pets")}
-                </h3>
-              </div>
-            </Link>
-          </div>
-
-          {/* Horizontal White Pill Tag Strip with Colored Dots */}
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5">
-            {servicePills.map((pill) => (
-              <Link
-                key={pill.to}
-                to={pill.to}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-card border border-border/80 text-xs sm:text-sm font-medium text-foreground shadow-xs hover:-translate-y-0.5 hover:border-primary/40 transition-all"
-              >
-                <span className={`w-2 h-2 rounded-full ${pill.dot}`} />
-                <span>{pill.label}</span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ===================================================================
-          SECTION 2: 3 BOLD COLOR-BLOCKED CARDS (Reference Image 1 — Top)
-          =================================================================== */}
-      <section className="py-12 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-5xl mx-auto">
-          <div className="text-center max-w-2xl mx-auto mb-10">
-            <h2 className="text-2xl sm:text-4xl font-extrabold uppercase tracking-tight leading-tight text-foreground">
-              SUPER{" "}
-              <span className="text-[#6C4DF6] dark:text-[#9D85FF]">
-                EASY TO VERIFY
-              </span>
-              <br />
-              SAFETY FOR EVERYONE
-            </h2>
-            <p className="mt-3 text-sm text-muted-foreground">
-              {t(
-                "home.selectCategory",
-                "Select a category to verify before purchase or register a missing item in seconds."
-              )}
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            {/* Card 1: Soft Lavender with concentric rings */}
-            <Link
-              to="/submit-report"
-              className="relative overflow-hidden rounded-[26px] bg-[#CDB6F6] dark:bg-gradient-to-br dark:from-purple-500/20 dark:to-[#14141C] dark:border dark:border-purple-400/25 p-6 min-h-[235px] flex flex-col justify-between group hover:-translate-y-1 transition-all"
-            >
-              {/* Concentric rings graphic in top-right */}
-              <div className="pointer-events-none absolute -top-10 -right-10 w-36 h-36 rounded-full border-[6px] border-[#5B3CE6]/70 dark:border-purple-400/25" />
-              <div className="pointer-events-none absolute -top-5 -right-5 w-24 h-24 rounded-full border-[6px] border-[#5B3CE6]/70 dark:border-purple-400/25" />
-              <div className="pointer-events-none absolute top-0 right-0 w-12 h-12 rounded-full border-[6px] border-[#5B3CE6]/70 dark:border-purple-400/25" />
-
-              <div className="w-10 h-10 rounded-full bg-white/85 dark:bg-purple-500/25 flex items-center justify-center text-[#111113] dark:text-purple-200 shadow-xs">
-                <Sparkles className="w-4 h-4" />
-              </div>
-
-              <div className="relative z-10 mt-10">
-                <h3 className="text-lg font-bold text-[#111113] dark:text-white leading-snug">
-                  Select Your
-                  <br />
-                  Category
-                </h3>
-                <p className="text-xs text-[#111113]/75 dark:text-slate-300 mt-2 leading-relaxed">
-                  Devices, vehicles, missing persons, pets, scam accounts, and
-                  business reputation in one registry.
-                </p>
-              </div>
-            </Link>
-
-            {/* Card 2: Rich Royal Purple with bold U-arch graphic */}
-            <Link
-              to="/verify-item"
-              className="relative overflow-hidden rounded-[26px] bg-[#5A3AE8] dark:bg-gradient-to-br dark:from-indigo-500/30 dark:to-[#14141C] dark:border dark:border-indigo-400/30 p-6 min-h-[235px] flex flex-col justify-between text-white group hover:-translate-y-1 transition-all"
-            >
-              {/* Geometric U-arch top-right */}
-              <div className="pointer-events-none absolute -top-6 right-5 w-24 h-24 rounded-b-full border-[14px] border-white/25 dark:border-indigo-400/20 border-t-0" />
-
-              <div className="w-10 h-10 rounded-full bg-white/20 dark:bg-indigo-500/30 flex items-center justify-center text-white dark:text-indigo-200">
-                <Clock className="w-4 h-4" />
-              </div>
-
-              <div className="relative z-10 mt-10">
-                <h3 className="text-lg font-bold text-white leading-snug">
-                  Results in
-                  <br />
-                  Under 2 Seconds
-                </h3>
-                <p className="text-xs text-white/80 dark:text-slate-300 mt-2 leading-relaxed">
-                  No time wasted. Paste an IMEI, VIN, or email and instantly see
-                  clean or flagged registry status.
-                </p>
-              </div>
-            </Link>
-
-            {/* Card 3: Warm Sunny Yellow with subtle checkerboard */}
-            <Link
-              to="/support"
-              className="relative overflow-hidden rounded-[26px] bg-[#F8BF3C] dark:bg-gradient-to-br dark:from-amber-400/20 dark:to-[#14141C] dark:border dark:border-amber-400/25 p-6 min-h-[235px] flex flex-col justify-between group hover:-translate-y-1 transition-all"
-            >
-              {/* Subtle checkerboard pattern top-right */}
-              <div className="pointer-events-none absolute top-0 right-0 grid grid-cols-3 w-24 h-24 opacity-20 dark:opacity-10">
-                <div className="bg-[#C98500] dark:bg-amber-400" />
-                <div />
-                <div className="bg-[#C98500] dark:bg-amber-400" />
-                <div />
-                <div className="bg-[#C98500] dark:bg-amber-400" />
-                <div />
-                <div className="bg-[#C98500] dark:bg-amber-400" />
-                <div />
-                <div className="bg-[#C98500] dark:bg-amber-400" />
-              </div>
-
-              <div className="w-10 h-10 rounded-full bg-white/85 dark:bg-amber-400/25 flex items-center justify-center text-[#111113] dark:text-amber-200 shadow-xs">
-                <Heart className="w-4 h-4 fill-current" />
-              </div>
-
-              <div className="relative z-10 mt-10">
-                <h3 className="text-lg font-bold text-[#111113] dark:text-white leading-snug">
-                  Full Support
-                  <br />
-                  24x7
-                </h3>
-                <p className="text-xs text-[#111113]/75 dark:text-slate-300 mt-2 leading-relaxed">
-                  {t(
-                    "home.helpLiveChat",
-                    "We are always here to support you with live chat and case tracking."
-                  )}
-                </p>
-              </div>
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* ===================================================================
-          SECTION 3: COLOR-BLOCKED UI PREVIEW BENTO (Reference Image 1 — Bottom)
-          =================================================================== */}
-      <section className="py-10 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-5xl mx-auto space-y-5">
-          <div className="text-center max-w-2xl mx-auto mb-8">
-            <h2 className="text-2xl sm:text-4xl font-extrabold uppercase tracking-tight leading-tight text-foreground">
-              WITH US,{" "}
-              <span className="text-[#E86F4A] dark:text-[#FF8A65]">
-                YOU STAY PROTECTED
-              </span>
-              <br />
-              EVERYWHERE YOU GO
-            </h2>
-            <p className="mt-3 text-sm text-muted-foreground">
-              Live community registry synced in real time across{" "}
-              {liveStats.countries || 58}+ countries.
-            </p>
-          </div>
-
-          {/* 2-Column Coral + Yellow Cards with tucked white UI previews */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            {/* Coral-Orange Card */}
-            <div className="relative overflow-hidden rounded-[26px] bg-[#E86F4A] dark:bg-gradient-to-br dark:from-orange-500/20 dark:to-[#14141C] dark:border dark:border-orange-400/25 p-6 pb-0 text-white flex flex-col justify-between min-h-[300px]">
-              <div className="max-w-xs space-y-2 pb-6">
-                <h3 className="text-xl font-bold leading-snug">
-                  Instant Flag
-                  <br />
-                  Notifications
-                </h3>
-                <p className="text-xs text-white/85 dark:text-slate-300 leading-relaxed">
-                  Buyers and finders see active stolen or missing flags
-                  immediately without guesswork.
-                </p>
-              </div>
-
-              {/* Tucked floating preview card */}
-              <div className="bg-card text-card-foreground rounded-t-2xl p-5 shadow-xl border border-border/60 grid grid-cols-2 gap-4">
-                <div className="text-center space-y-2 border-r border-border pr-3">
-                  <div className="w-10 h-10 rounded-full bg-sky-500/15 text-sky-600 dark:text-sky-400 flex items-center justify-center mx-auto">
-                    <BellRing className="w-4 h-4" />
-                  </div>
-                  <p className="text-sm font-bold text-foreground">
-                    Active Flag
-                  </p>
-                  <p className="text-[11px] text-muted-foreground">
-                    {liveStats.accounts + liveStats.reputation} flagged live
-                  </p>
-                </div>
-                <div className="text-center space-y-2">
-                  <div className="w-10 h-10 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto">
-                    <CheckCircle2 className="w-4 h-4" />
-                  </div>
-                  <p className="text-sm font-bold text-foreground">
-                    Verified Clear
-                  </p>
-                  <p className="text-[11px] text-muted-foreground">
-                    Safe to proceed
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* Sunny Yellow Card */}
-            <div className="relative overflow-hidden rounded-[26px] bg-[#F8C03B] dark:bg-gradient-to-br dark:from-amber-400/20 dark:to-[#14141C] dark:border dark:border-amber-400/25 p-6 pb-0 flex flex-col justify-between min-h-[300px]">
-              <div className="max-w-xs space-y-2 pb-6">
-                <h3 className="text-xl font-bold text-[#111113] dark:text-white leading-snug">
-                  Live Registry
-                  <br />
-                  Dashboard
-                </h3>
-                <p className="text-xs text-[#111113]/75 dark:text-slate-300 leading-relaxed">
-                  Track your submitted cases, receive anonymous tips, and manage
-                  recovery status in real time.
-                </p>
-              </div>
-
-              {/* Tucked floating mini dashboard */}
-              <div className="bg-card text-card-foreground rounded-t-2xl p-4 shadow-xl border border-border/60 space-y-3">
-                <div className="flex items-center gap-4 text-[11px] font-semibold text-muted-foreground border-b border-border pb-2">
-                  <span className="text-foreground">Registry</span>
-                  <span>Tracking</span>
-                  <span>Countries</span>
-                </div>
-                <div className="grid grid-cols-2 gap-3">
-                  <div className="rounded-xl bg-secondary p-3 space-y-1.5">
-                    <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-amber-600 dark:text-amber-400">
-                      <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
-                      Indexed · {liveStats.totalReports}
-                    </span>
-                    <p className="text-xs font-bold text-foreground">
-                      Stolen Devices & IDs
-                    </p>
-                  </div>
-                  <div className="rounded-xl bg-secondary p-3 space-y-1.5">
-                    <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-sky-600 dark:text-sky-400">
-                      <span className="w-1.5 h-1.5 rounded-full bg-sky-500" />
-                      Active · {liveStats.countries || 58}
-                    </span>
-                    <p className="text-xs font-bold text-foreground">
-                      Global Coverage
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Full-width Royal Blue Card with stacked floating rows */}
-          <div className="relative overflow-hidden rounded-[26px] bg-[#4D7BF3] dark:bg-gradient-to-br dark:from-blue-500/25 dark:via-indigo-500/15 dark:to-[#14141C] dark:border dark:border-blue-400/30 p-6 sm:p-8 text-white grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            {/* Stacked white category cards on the left */}
-            <div className="lg:col-span-7 space-y-3">
-              {stackedReportRows.map((row) => {
-                const Icon = row.icon;
-                return (
-                  <div
-                    key={row.path}
-                    className={`bg-card text-card-foreground rounded-2xl px-4 py-3 flex items-center justify-between gap-3 shadow-lg border border-border/50 transition-transform ${
-                      row.elevated ? "sm:translate-x-5 scale-[1.02]" : ""
-                    }`}
-                  >
-                    <div className="flex items-center gap-3 min-w-0">
-                      <div
-                        className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${row.bg}`}
-                      >
-                        <Icon className="w-4 h-4" />
-                      </div>
-                      <div className="min-w-0">
-                        <p className="text-sm font-bold text-foreground truncate">
-                          {row.name}
-                        </p>
-                        <p className="text-xs text-muted-foreground truncate">
-                          {row.role}
-                        </p>
-                      </div>
-                    </div>
-                    <Link
-                      to={row.path}
-                      className="px-4 py-1.5 rounded-full bg-[#3EC96A] hover:bg-[#34b35d] text-white text-xs font-semibold shrink-0 transition-colors"
-                    >
-                      {t("submitReport.startReport", "Report")}
-                    </Link>
-                  </div>
-                );
-              })}
-            </div>
-
-            {/* Right copy */}
-            <div className="lg:col-span-5 space-y-3">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-xs font-medium">
-                <Globe className="w-3.5 h-3.5" />
-                <span>{t("home.globalSafetyRegistry", "Global Safety Network")}</span>
-              </div>
-              <h3 className="text-2xl sm:text-3xl font-bold leading-tight">
-                Report any item
-                <br />
-                in minutes
-              </h3>
-              <p className="text-sm text-white/85 leading-relaxed">
-                File a stolen device, missing pet, vehicle, or scam account and
-                receive an instant tracking code to share with your community.
+              <h1 className="text-[clamp(3.25rem,8.4vw,6.5rem)] font-extrabold leading-[0.9] tracking-[-0.05em] text-plum">
+                {headline.map((sentence) => (
+                  <span key={sentence} className="block">{sentence}</span>
+                ))}
+              </h1>
+              <p className="mt-7 max-w-lg text-lg leading-relaxed text-ink/80">
+                {t("hero.subtitle", "Verify any phone IMEI, vehicle VIN, or account before you buy — or file a report and get an instant tracking code.")}
               </p>
-              <div className="pt-2">
-                <Link
-                  to="/submit-report"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-[#111113] text-sm font-semibold hover:bg-white/90 transition-colors shadow-md"
-                >
-                  <span>{t("home.viewAllReportTypes", "View all 8 report types")}</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Button asChild size="lg" className="surface-ink hover:bg-plum">
+                  <Link to="/submit-report">{t("header.submitReport", "Submit Report")} <ArrowUpRight className="rtl:-scale-x-100" /></Link>
+                </Button>
+                <Button asChild size="lg" className="bg-paper text-ink hover:bg-lilac">
+                  <Link to="/user-auth?tab=track">{t("home.trackExistingCase", "Track existing case")}</Link>
+                </Button>
               </div>
+            </div>
+
+            <div className="relative w-full lg:max-w-[430px] lg:justify-self-end">
+              <div className="tile-lime absolute -left-14 top-28 z-10 hidden -rotate-12 rounded-[22px] p-4 shadow-xl lg:block" aria-hidden="true">
+                <ShieldCheck className="h-8 w-8" />
+              </div>
+              <div className="surface-plum absolute -right-5 -top-8 z-10 hidden rotate-3 rounded-[22px] px-5 py-4 shadow-xl lg:block" aria-hidden="true">
+                <p className="flex items-center gap-2 text-sm font-bold"><MessageCircle className="h-4 w-4" /> {t("landing.demoTip", "I think I have found this phone")}</p>
+              </div>
+              <div className="tile-peach absolute inset-0 rotate-[5deg] rounded-[36px]" aria-hidden="true" />
+              <div className="relative"><StartCard /></div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ===================================================================
-          SECTION 4: TAILORED SERVICES CARD (Reference Image 2 — Bottom)
-          =================================================================== */}
-      <section className="py-6 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-5xl mx-auto bento-card p-6 sm:p-10">
-          <div className="text-center max-w-xl mx-auto mb-8">
-            <div className="inline-flex items-center gap-2 text-xs font-medium text-muted-foreground mb-3">
-              <span className="w-2 h-2 rounded-full bg-rose-500" />
-              <span>{t("footer.services", "Services we provide")}</span>
+      {stats.length > 0 && (
+        <section className="mx-auto grid max-w-6xl grid-cols-3 gap-2.5 px-5 pt-10 sm:gap-4 sm:px-8">
+          {stats.map((stat) => (
+            <div key={stat.label} className="bento-card p-4 sm:p-6">
+              <p className="text-3xl sm:text-4xl font-extrabold tracking-tight tabular-nums">{stat.value.toLocaleString()}</p>
+              <p className="mt-1 text-xs leading-tight text-muted-foreground sm:text-sm">{stat.label}</p>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
-              Protection tailored for your{" "}
-              <span className="relative inline-block">
-                <span className="relative z-10">needs</span>
-                <span className="absolute left-0 bottom-0.5 w-full h-2.5 bg-[#F472B6]/45 rounded-full -z-0" />
-              </span>
-            </h2>
-          </div>
+          ))}
+        </section>
+      )}
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            {[
-              {
-                title: t("submitReport.stolenVehicle", "Vehicle Verification"),
-                desc: t(
-                  "submitReport.stolenVehicleDesc",
-                  "Check any car or motorcycle chassis/VIN before buying or report a stolen vehicle."
-                ),
-                icon: Car,
-                badge: "bg-[#FDE047] text-[#111113]",
-                to: "/submit-report/vehicle",
-                cta: t("submitReport.startReport", "Start report"),
-              },
-              {
-                title: t("submitReport.householdItems", "Household & Personal"),
-                desc: t(
-                  "submitReport.householdItemsDesc",
-                  "Register electronics, jewelry, watches, and serial-numbered valuables."
-                ),
-                icon: Home,
-                badge: "bg-[#BCE6FF] text-[#111113]",
-                to: "/submit-report/household",
-                cta: t("submitReport.startReport", "Start report"),
-              },
-              {
-                title: t("submitReport.missingPerson", "Missing Persons"),
-                desc: t(
-                  "submitReport.missingPersonDesc",
-                  "Broadcast urgent community alerts with photo, last seen location, and anonymous tips."
-                ),
-                icon: Users,
-                badge: "bg-[#FFB32C] text-[#111113]",
-                to: "/submit-report/person",
-                cta: t("submitReport.startReport", "Start report"),
-              },
-            ].map((card) => {
-              const Icon = card.icon;
+      {/* Verify */}
+      <section className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-2">
+        <div className="tile-lilac relative h-[420px] overflow-hidden rounded-[36px] sm:h-[480px]" aria-hidden="true">
+          <div className="checker absolute inset-0" />
+          <div className="surface-ink absolute left-1/2 top-12 h-[500px] w-[250px] -translate-x-1/2 rounded-[44px] p-3 shadow-2xl">
+            <div className="h-full rounded-[34px] bg-paper p-5 text-ink">
+              <div className="mx-auto h-5 w-20 rounded-full bg-ink" />
+              <p className="mt-8 text-xs font-semibold text-ink/60">IMEI</p>
+              <p className="mt-1 text-lg font-bold tabular-nums">3569 •••• 5678</p>
+              <div className="tile-mint mt-5 rounded-2xl p-4">
+                <ShieldCheck className="h-7 w-7" />
+                <p className="mt-6 text-sm font-bold leading-snug">{t("landing.demoClear", "No reports match this phone")}</p>
+              </div>
+            </div>
+          </div>
+          <div className="absolute bottom-10 left-4 -rotate-6 rounded-2xl bg-paper px-4 py-3 text-ink shadow-xl sm:left-8">
+            <p className="flex items-center gap-2 text-sm font-bold"><Search className="h-4 w-4" /> {t("home.vehicleChip", "Vehicle VIN")}</p>
+          </div>
+          <div className="tile-yellow absolute right-4 top-24 rotate-6 rounded-2xl px-4 py-3 shadow-xl sm:right-8">
+            <p className="text-sm font-bold">{t("home.accountChip", "Scam Account")}</p>
+          </div>
+        </div>
+        <div className="max-w-lg">
+          <h2 className="text-4xl font-extrabold leading-[1.02] tracking-[-0.03em] sm:text-5xl">{t("landing.verifyTitle", "Check it before you pay for it")}</h2>
+          <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
+            {t("landing.verifyText", "Search phones, cars, household goods, accounts and businesses. If someone has reported it, you will see it here first.")}
+          </p>
+          <Button asChild size="lg" className="mt-8">
+            <Link to="/verify-item">{t("home.verifyNow", "Verify now")} <ArrowUpRight className="rtl:-scale-x-100" /></Link>
+          </Button>
+        </div>
+      </section>
+
+      {/* Categories */}
+      <section className="bg-card py-20 sm:py-28">
+        <div className="mx-auto max-w-6xl px-5 sm:px-8">
+          <h2 className="max-w-2xl text-4xl font-extrabold leading-[1.02] tracking-[-0.03em] sm:text-5xl">
+            {t("landing.categoriesTitle", "Whatever went missing, there is a place to report it")}
+          </h2>
+          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {categories.map((category, index) => {
+              const { icon: Icon, tile } = reportLook[category.id];
+              // Wide tiles close each four-column row: 2+1+1, 1+1+2, 2+2.
+              const wide = [0, 5, 6, 7].includes(index);
               return (
-                <div
-                  key={card.to}
-                  className="rounded-[22px] bg-secondary/75 border border-border/70 p-6 flex flex-col justify-between text-center gap-6"
+                <Link
+                  key={category.id}
+                  to={`/submit-report/${category.id}`}
+                  className={`${tile} group flex min-h-[220px] flex-col justify-between rounded-[28px] p-6 transition-transform duration-200 hover:-translate-y-1 ${
+                    wide ? "lg:col-span-2" : ""
+                  }`}
                 >
-                  <div className="space-y-3">
-                    <div
-                      className={`w-11 h-11 rounded-full ${card.badge} flex items-center justify-center mx-auto shadow-xs`}
-                    >
-                      <Icon className="w-5 h-5" />
-                    </div>
-                    <h3 className="text-base font-bold text-foreground">
-                      {card.title}
-                    </h3>
-                    <p className="text-xs text-muted-foreground leading-relaxed">
-                      {card.desc}
-                    </p>
-                  </div>
-                  <Link
-                    to={card.to}
-                    className="w-full py-2.5 rounded-full bg-[#111113] dark:bg-white text-white dark:text-[#111113] text-xs font-semibold hover:opacity-90 transition-opacity"
-                  >
-                    {card.cta}
-                  </Link>
-                </div>
+                  <span className="flex items-start justify-between">
+                    <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-paper"><Icon className="h-5 w-5" /></span>
+                    <ArrowUpRight className="h-5 w-5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  </span>
+                  <span>
+                    <span className="block text-xl font-bold tracking-tight">{category.label}</span>
+                    <span className="mt-1.5 block max-w-xs text-sm leading-relaxed text-ink/75">{category.description}</span>
+                  </span>
+                </Link>
               );
             })}
           </div>
         </div>
       </section>
+
+      {/* How a report works */}
+      <section className="mx-auto max-w-6xl px-3 py-20 sm:px-8 sm:py-28">
+        <div className="tile-lilac grid gap-12 overflow-hidden rounded-[40px] p-7 sm:p-12 lg:grid-cols-2">
+          <div>
+            <h2 className="text-4xl font-extrabold leading-[1.02] tracking-[-0.03em] sm:text-5xl">{t("landing.howTitle", "One report. One code to follow it.")}</h2>
+            <ol className="mt-10 space-y-7">
+              {steps.map((step, index) => (
+                <li key={step.title} className="flex gap-4">
+                  <span className="surface-ink flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-sm font-bold">{index + 1}</span>
+                  <span>
+                    <span className="block text-lg font-bold">{step.title}</span>
+                    <span className="mt-1 block leading-relaxed text-ink/75">{step.text}</span>
+                  </span>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <div className="relative min-h-[380px]" aria-hidden="true">
+            <div className="absolute inset-x-0 top-0 rotate-2 rounded-[28px] bg-paper p-5 shadow-xl sm:inset-x-8">
+              <div className="flex items-center gap-3">
+                <span className="tile-mint flex h-12 w-12 items-center justify-center rounded-2xl"><Smartphone className="h-5 w-5" /></span>
+                <span>
+                  <span className="block font-bold">{t("submitReport.stolenDevice", "Stolen Device")}</span>
+                  <span className="block text-sm text-ink/60">{t("home.trackingChip", "Tracking Code")}: YC-•••-482</span>
+                </span>
+              </div>
+              <div className="mt-5 grid grid-cols-3 gap-1.5">
+                <span className="h-2 rounded-full bg-ink" /><span className="h-2 rounded-full bg-ink" /><span className="h-2 rounded-full bg-ink/15" />
+              </div>
+            </div>
+            <div className="surface-plum absolute left-0 top-40 -rotate-3 rounded-[24px] p-5 shadow-xl sm:left-4">
+              <p className="flex items-center gap-2 text-sm font-bold"><MessageCircle className="h-4 w-4" /> {t("landing.demoTip", "I think I have found this phone")}</p>
+            </div>
+            <div className="tile-yellow absolute bottom-4 right-0 rotate-3 rounded-[24px] p-5 shadow-xl sm:right-6">
+              <p className="flex items-center gap-2 text-sm font-bold"><MapPin className="h-4 w-4" /> {t("landing.demoPlace", "Last seen: city centre")}</p>
+              <p className="mt-3 flex items-center gap-2 text-sm"><Check className="h-4 w-4" /> {t("landing.demoShared", "Shared with the registry")}</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
     </main>
   );
 };

@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
-  Search,
+  Camera,
   AlertTriangle,
   CheckCircle,
   User,
@@ -13,15 +13,29 @@ import {
 } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useTranslation } from "react-i18next";
+import { reportLook } from "@/components/reports/reportTypes";
 import PhotoSearch from "@/components/reports/PhotoSearch";
 import ContactActions from "@/components/reports/ContactActions";
 import HiddenReportMessage from "@/components/search/HiddenReportMessage";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/hooks/use-toast";
 
+const tabs = [
+  { value: "items", key: "submitReport.stolenDevice", label: "Stolen Devices", look: reportLook.device },
+  { value: "household", key: "submitReport.householdItems", label: "Household Items", look: reportLook.household },
+  { value: "personal", key: "submitReport.personalBelongings", label: "Personal Items", look: reportLook.personal },
+  { value: "vehicles", key: "verification.vehicles", label: "Vehicles", look: reportLook.vehicle },
+  { value: "persons", key: "verification.missingPersons", label: "Missing Persons", look: reportLook.person },
+  { value: "accounts", key: "verification.hackedAccount", label: "Hacked Accounts", look: reportLook.account },
+  { value: "reputation", key: "verification.businessReputation", label: "Business Reputation", look: reportLook.reputation },
+  { value: "photo", key: "verification.photoSearch", label: "Photo Search", look: { icon: Camera, tile: "tile-pink" } },
+];
+
 const ItemVerification = () => {
   const [searchParams] = useSearchParams();
   const initialQuery = searchParams.get("q") || "";
+  const requestedTab = searchParams.get("tab");
+  const initialTab = tabs.some((tab) => tab.value === requestedTab) ? requestedTab! : "items";
   const [searchQuery, setSearchQuery] = useState(initialQuery);
   const [isSearching, setIsSearching] = useState(false);
   const [searchResult, setSearchResult] = useState<{
@@ -39,7 +53,9 @@ const ItemVerification = () => {
       mainContent.scrollIntoView({ behavior: "smooth", block: "start" });
     }
     if (initialQuery.trim()) {
-      handleItemSearch();
+      if (initialTab === "vehicles") handleVehicleSearch();
+      else if (initialTab === "accounts") handleAccountSearch();
+      else handleItemSearch();
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -469,85 +485,50 @@ const ItemVerification = () => {
     }
   };
 
-  const tabTriggerClass =
-    "bg-secondary/75 text-muted-foreground border border-border/60 hover:text-foreground hover:bg-secondary data-[state=active]:bg-gradient-to-r data-[state=active]:from-indigo-600 data-[state=active]:via-violet-600 data-[state=active]:to-fuchsia-500 data-[state=active]:text-white data-[state=active]:border-transparent data-[state=active]:shadow-md text-xs sm:text-sm px-3 py-2.5 h-11 sm:h-12 flex items-center justify-center text-center leading-tight rounded-2xl transition-all font-semibold whitespace-normal";
-
   const primaryButtonClass =
-    "w-full btn-vibrant font-semibold h-11 rounded-full text-sm";
+    "h-14 w-full text-base";
 
   const inputClass =
-    "bg-secondary/70 border border-border/70 focus-visible:ring-2 focus-visible:ring-ring/20 focus-visible:border-ring focus-visible:bg-card h-12 rounded-2xl text-foreground placeholder:text-muted-foreground";
+    "h-14 bg-secondary px-5 text-base";
 
   const labelClass =
-    "block text-xs font-semibold uppercase tracking-wider mb-2 text-muted-foreground";
+    "mb-2 block text-sm font-semibold";
 
   return (
-    <div className="flex flex-col min-h-screen relative bg-background text-foreground">
-      <main className="flex-grow py-10 sm:py-12">
-        <div className="container max-w-4xl mx-auto px-4 sm:px-6 space-y-6">
-          <div className="bento-card overflow-hidden">
-            <div className="h-1.5 w-full bg-gradient-to-r from-blue-500 via-violet-500 to-fuchsia-500" />
-            <div className="p-6 sm:p-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-              <div className="space-y-2">
-                <span className="inline-flex items-center gap-2 text-xs font-semibold bg-indigo-500/12 border border-indigo-500/20 text-indigo-700 dark:text-indigo-300 px-3 py-1 rounded-full">
-                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                  {t("verification.registryBadge", "Secure System Registry")}
-                </span>
-                <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-gradient">
-                  {t("verification.title", "Verification Portal")}
-                </h1>
-                <p className="text-sm text-muted-foreground max-w-xl">
-                  {t(
-                    "verification.subtitle",
-                    "Check if an item, vehicle, person, or account has been reported stolen or flagged before making a purchase."
-                  )}
-                </p>
-              </div>
+    <div>
+      <main className="app-page">
+        <div className="mx-auto max-w-3xl space-y-4">
+          <div className="tile-lilac relative overflow-hidden rounded-[32px] p-6 sm:p-9">
+            <div className="checker absolute inset-0" aria-hidden="true" />
+            <div className="relative max-w-lg">
+              <h1 className="text-3xl font-bold leading-[1.05] tracking-tight sm:text-5xl">
+                {t("verification.title", "Verification Portal")}
+              </h1>
+              <p className="mt-3 leading-relaxed text-ink/75">
+                {t(
+                  "verification.subtitle",
+                  "Check if an item, vehicle, person, or account has been reported stolen or flagged before making a purchase."
+                )}
+              </p>
             </div>
           </div>
 
-          <Card className="bento-card overflow-hidden">
-            <CardHeader className="border-b border-dashed border-border/80 py-5 px-6">
-              <CardTitle className="flex items-center gap-3 text-foreground font-semibold text-base sm:text-lg">
-                <div className="w-9 h-9 rounded-full bg-gradient-to-tr from-indigo-600 to-fuchsia-500 text-white flex items-center justify-center shadow-sm">
-                  <Search className="h-4 w-4" />
-                </div>
-                {t("verification.searchTitle", "Verification Search")}
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="pt-6 px-6 pb-6">
-              <Tabs
-                defaultValue="items"
-                className="w-full"
-                onValueChange={handleTabChange}
-              >
-                <TabsList className="w-full bg-transparent border-0 p-0 h-auto mb-6 block">
-                  <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
-                    <TabsTrigger value="items" className={tabTriggerClass}>
-                      {t("submitReport.stolenDevice", "Stolen Devices")}
+          <Card>
+            <CardContent className="p-4 sm:p-6">
+              <Tabs defaultValue={initialTab} className="w-full" onValueChange={handleTabChange}>
+                <TabsList className="mb-6 grid h-auto w-full grid-cols-4 gap-2 rounded-none bg-transparent p-0 sm:grid-cols-8">
+                  {tabs.map(({ value, key, label, look }) => (
+                    <TabsTrigger
+                      key={value}
+                      value={value}
+                      className="group h-full flex-col justify-start gap-2 whitespace-normal rounded-[20px] px-1 py-2.5 text-center text-xs leading-tight data-[state=active]:bg-secondary data-[state=active]:shadow-none"
+                    >
+                      <span className={`${look.tile} flex h-12 w-12 items-center justify-center rounded-2xl transition-transform group-data-[state=active]:-rotate-6 group-data-[state=active]:scale-110`}>
+                        <look.icon className="h-5 w-5" />
+                      </span>
+                      {t(key, label)}
                     </TabsTrigger>
-                    <TabsTrigger value="household" className={tabTriggerClass}>
-                      {t("submitReport.householdItems", "Household Items")}
-                    </TabsTrigger>
-                    <TabsTrigger value="personal" className={tabTriggerClass}>
-                      {t("submitReport.personalBelongings", "Personal Items")}
-                    </TabsTrigger>
-                    <TabsTrigger value="vehicles" className={tabTriggerClass}>
-                      {t("verification.vehicles", "Vehicles")}
-                    </TabsTrigger>
-                    <TabsTrigger value="persons" className={tabTriggerClass}>
-                      {t("verification.missingPersons", "Missing Persons")}
-                    </TabsTrigger>
-                    <TabsTrigger value="accounts" className={tabTriggerClass}>
-                      {t("verification.hackedAccount", "Hacked Accounts")}
-                    </TabsTrigger>
-                    <TabsTrigger value="reputation" className={tabTriggerClass}>
-                      {t("verification.businessReputation", "Business Reputation")}
-                    </TabsTrigger>
-                    <TabsTrigger value="photo" className={tabTriggerClass}>
-                      {t("verification.photoSearch", "Photo Search")}
-                    </TabsTrigger>
-                  </div>
+                  ))}
                 </TabsList>
 
                 <TabsContent value="items" className="space-y-4 pt-1">
@@ -754,20 +735,16 @@ const ItemVerification = () => {
           {/* Search Results Card */}
           {searchResult && (
             <Card
-              className={`bento-card overflow-hidden border ${
-                searchResult.found && !searchResult.hidden
-                  ? "border-rose-500/50"
-                  : "border-emerald-500/50"
-              }`}
+              className="overflow-hidden"
             >
               <CardHeader
-                className={`py-4 px-6 border-b ${
+                className={`px-6 py-5 ${
                   searchResult.found && !searchResult.hidden
-                    ? "bg-rose-500/10 border-rose-500/20 text-rose-600 dark:text-rose-400"
-                    : "bg-emerald-500/10 border-emerald-500/20 text-emerald-700 dark:text-emerald-400"
+                    ? "tile-peach"
+                    : "tile-mint"
                 }`}
               >
-                <CardTitle className="font-semibold text-sm sm:text-base flex items-center justify-between">
+                <CardTitle className="flex flex-wrap items-center justify-between gap-3 text-base text-ink">
                   <span className="flex items-center gap-2">
                     {searchResult.found && !searchResult.hidden ? (
                       <>
@@ -782,10 +759,10 @@ const ItemVerification = () => {
                     )}
                   </span>
                   <span
-                    className={`text-xs px-3 py-1 rounded-full font-medium ${
+                    className={`rounded-full px-3 py-1.5 text-xs font-bold ${
                       searchResult.found && !searchResult.hidden
-                        ? "bg-rose-500/20 text-rose-700 dark:text-rose-300"
-                        : "bg-emerald-500/20 text-emerald-800 dark:text-emerald-300"
+                        ? "surface-ink"
+                        : "surface-ink"
                     }`}
                   >
                     {searchResult.found
@@ -802,7 +779,7 @@ const ItemVerification = () => {
                     <HiddenReportMessage searchTerm={searchQuery} />
                   ) : (
                     <div className="space-y-6">
-                      <div className="flex flex-col md:flex-row items-start justify-between gap-6 pb-6 border-b border-dashed border-border">
+                      <div className="flex flex-col md:flex-row items-start justify-between gap-6 pb-6 border-b border-border">
                         <div className="flex items-start gap-3.5">
                           <div className="bg-rose-500/15 p-3 rounded-2xl text-rose-600 dark:text-rose-400 mt-0.5">
                             {searchResult.type === "person" ? (
@@ -843,7 +820,7 @@ const ItemVerification = () => {
                       </div>
 
                       <div>
-                        <h4 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-3">
+                        <h4 className="text-sm font-semibold text-muted-foreground mb-3">
                           {t("verification.reportDetails", "Registry Data")}
                         </h4>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
@@ -861,7 +838,7 @@ const ItemVerification = () => {
                                   key={key}
                                   className="bento-well p-3.5 flex flex-col"
                                 >
-                                  <span className="text-[11px] uppercase tracking-wider text-muted-foreground font-medium mb-0.5">
+                                  <span className="text-[11px] text-muted-foreground font-medium mb-0.5">
                                     {key.replace(/_/g, " ")}
                                   </span>
                                   <span className="text-foreground font-medium break-words">
@@ -892,7 +869,7 @@ const ItemVerification = () => {
                 {searchResult.found &&
                   !searchResult.hidden &&
                   searchResult.type && (
-                    <div className="mt-6 pt-5 border-t border-dashed border-border">
+                    <div className="mt-6 pt-5 border-t border-border">
                       <ContactActions
                         reportId={searchResult.item.id}
                         reportType={searchResult.type as any}

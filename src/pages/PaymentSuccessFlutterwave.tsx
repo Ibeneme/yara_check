@@ -64,16 +64,16 @@ const PaymentSuccessFlutterwave = () => {
 
   if (isVerifying) {
     return (
-      <div className="min-h-screen bg-gray-50">
+      <div className="app-page">
     
         <div className="flex items-center justify-center min-h-[80vh]">
           <Card className="w-full max-w-md mx-4">
             <CardContent className="flex flex-col items-center justify-center p-8 space-y-4">
               <Loader2 className="h-12 w-12 animate-spin text-yaracheck-blue" />
-              <h2 className="text-xl font-semibold text-center text-slate-900">
+              <h2 className="text-xl font-semibold text-center text-foreground">
                 Verifying Payment
               </h2>
-              <p className="text-slate-600 text-center">
+              <p className="text-muted-foreground text-center">
                 Please wait while we verify your payment with Flutterwave...
               </p>
             </CardContent>
@@ -85,7 +85,7 @@ const PaymentSuccessFlutterwave = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="app-page">
 
       <div className="container mx-auto px-4 py-8">
         <div className="max-w-2xl mx-auto">
@@ -98,7 +98,7 @@ const PaymentSuccessFlutterwave = () => {
                   <AlertCircle className="h-16 w-16 text-red-500" />
                 )}
               </div>
-              <CardTitle className="text-2xl text-slate-900">
+              <CardTitle className="text-2xl text-foreground">
                 {verificationStatus === "success"
                   ? "Payment Successful!"
                   : "Payment Failed"}
@@ -107,7 +107,7 @@ const PaymentSuccessFlutterwave = () => {
             <CardContent className="space-y-6">
               {verificationStatus === "success" ? (
                 <div className="text-center space-y-4">
-                  <p className="text-lg text-slate-600">
+                  <p className="text-lg text-muted-foreground">
                     Your payment has been processed successfully via
                     Flutterwave.
                   </p>
@@ -123,10 +123,10 @@ const PaymentSuccessFlutterwave = () => {
 
                     {/* Transaction Details */}
                     <div className="mt-4 p-3 bg-white rounded border">
-                      <h4 className="font-semibold text-slate-800 mb-2">
+                      <h4 className="font-semibold text-foreground mb-2">
                         Transaction Details
                       </h4>
-                      <div className="text-sm text-slate-600 space-y-1">
+                      <div className="text-sm text-muted-foreground space-y-1">
                         <p>
                           • Report Type:{" "}
                           <span className="capitalize font-medium">
@@ -162,7 +162,7 @@ const PaymentSuccessFlutterwave = () => {
 
                     <div className="mt-3 p-3 bg-white rounded border">
                       <div className="flex items-center justify-between mb-2">
-                        <p className="text-sm font-medium text-slate-700">
+                        <p className="text-sm font-medium text-muted-foreground">
                           Tracking Code:
                         </p>
                         <Button
@@ -181,7 +181,7 @@ const PaymentSuccessFlutterwave = () => {
                       </p>
                     </div>
                     <div className="mt-3 p-3 bg-yellow-50 rounded border border-yellow-200">
-                      <p className="text-sm text-yellow-800">
+                      <p className="text-sm">
                         ⚠️ <strong>Important:</strong> Keep this tracking code
                         safe! You'll need it to track your report status and
                         make any updates.
@@ -202,7 +202,7 @@ const PaymentSuccessFlutterwave = () => {
                           );
                         }
                       }}
-                      className="w-full bg-yaracheck-blue hover:bg-yaracheck-darkBlue"
+                      className="w-full"
                       size="lg"
                     >
                       View Tracking Code
@@ -226,7 +226,7 @@ const PaymentSuccessFlutterwave = () => {
                 </div>
               ) : (
                 <div className="text-center space-y-4">
-                  <p className="text-lg text-slate-600">
+                  <p className="text-lg text-muted-foreground">
                     There was an issue processing your payment. Please try
                     again.
                   </p>
@@ -234,7 +234,7 @@ const PaymentSuccessFlutterwave = () => {
                   <div className="space-y-3">
                     <Button
                       onClick={() => navigate("/")}
-                      className="w-full bg-yaracheck-blue hover:bg-yaracheck-darkBlue"
+                      className="w-full"
                       size="lg"
                     >
                       Try Again

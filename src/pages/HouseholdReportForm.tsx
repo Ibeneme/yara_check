@@ -6,7 +6,8 @@ import * as z from "zod";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import ReportFormHeader from "@/components/reports/ReportFormHeader";
+import { Card, CardContent } from "@/components/ui/card";
 import {
   Form,
   FormControl,
@@ -24,7 +25,7 @@ import {
 } from "@/components/ui/select";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
-import { Home, Upload, X } from "lucide-react";
+import { Upload, X } from "lucide-react";
 import {
   calculatePrice,
   formatPrice,
@@ -236,19 +237,12 @@ const HouseholdReportForm = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
-
-
-      <div className="yaracheck-container py-8">
-        <div className="max-w-2xl mx-auto">
+    <div className="app-page">
+      <div>
+        <div className="mx-auto max-w-2xl">
+          <ReportFormHeader kind="household" title="Report Stolen Household Item" />
           <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2 text-2xl text-yaracheck-blue">
-                <Home className="h-6 w-6" />
-                Report Stolen Household Item
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
+            <CardContent className="p-5 sm:p-8">
               <Form {...form}>
                 <form
                   onSubmit={form.handleSubmit(onSubmit)}
@@ -257,13 +251,13 @@ const HouseholdReportForm = () => {
                   {/* Image Upload Section */}
                   <div className="space-y-4">
                     <FormLabel>Photo (Optional)</FormLabel>
-                    <div className="relative border-2 border-dashed border-gray-300 rounded-lg p-4">
+                    <div className="relative rounded-[24px] border-2 border-dashed border-input bg-secondary/60 p-5 transition-colors hover:border-ring">
                       {imagePreview ? (
                         <div className="relative">
                           <img
                             src={imagePreview}
                             alt="Preview"
-                            className="w-full h-48 object-cover rounded-lg"
+                            className="w-full h-48 object-cover rounded-2xl"
                           />
                           <button
                             type="button"
@@ -279,7 +273,7 @@ const HouseholdReportForm = () => {
                           className="cursor-pointer block"
                         >
                           <div className="text-center">
-                            <Upload className="h-12 w-12 mx-auto text-slate-400 mb-2" />
+                            <Upload className="mx-auto mb-3 h-12 w-12 rounded-2xl bg-card p-3 text-foreground" />
                             <p className="text-sm text-slate-600 mb-2">
                               Click to upload a photo of the stolen household
                               item
@@ -566,12 +560,12 @@ const HouseholdReportForm = () => {
                         const formData = form.getValues();
                         await handleFreeSubmission(formData);
                       }}
-                      className="w-full bg-green-600 hover:bg-green-700 text-white"
+                      className="h-14 w-full text-base"
                       disabled={isSubmitting}
                     >
                       {isSubmitting ? (
                         <>
-                          <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></div>
+                          <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-current mr-2"></div>
                           Submitting Report...
                         </>
                       ) : (
@@ -589,12 +583,12 @@ const HouseholdReportForm = () => {
                       </Button>
                       <Button
                         type="submit"
-                        className="flex-1 bg-yaracheck-blue hover:bg-yaracheck-darkBlue"
+                        className="h-14 flex-1 text-base"
                         disabled={isSubmitting || isProcessingPayment}
                       >
                         {isProcessingPayment ? (
                           <>
-                            <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></div>
+                            <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-current mr-2"></div>
                             Processing Payment...
                           </>
                         ) : (

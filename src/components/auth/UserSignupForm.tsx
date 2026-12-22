@@ -5,17 +5,11 @@ import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { toast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
-import {
-  Loader2,
-  Mail,
-  Lock,
-  User,
-  Phone,
-  MapPin,
-  Eye,
-  EyeOff,
-  CheckCircle2,
-} from "lucide-react";
+import { Checkbox } from "@/components/ui/checkbox";
+import { legalUpdated } from "@/lib/legal";
+import { Trans, useTranslation } from "react-i18next";
+import { Link } from "react-router-dom";
+import { Loader2, Eye, EyeOff, CheckCircle2 } from "lucide-react";
 
 interface UserSignupFormProps {
   onSuccess?: () => void;
@@ -26,7 +20,10 @@ const UserSignupForm = ({
   onSuccess,
   onSwitchToLogin,
 }: UserSignupFormProps) => {
+  const { t } = useTranslation();
   const [isLoading, setIsLoading] = useState(false);
+  const [hasConsented, setHasConsented] = useState(false);
+  const [showConsentError, setShowConsentError] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [isSuccessModalOpen, setIsSuccessModalOpen] = useState(false);
@@ -46,6 +43,12 @@ const UserSignupForm = ({
       "🚀 [Signup] Form submission started with email:",
       formData.email
     );
+
+    if (!hasConsented) {
+      setShowConsentError(true);
+      document.getElementById("consent")?.focus();
+      return;
+    }
 
     if (formData.password !== formData.confirmPassword) {
       console.warn("⚠️ [Signup] Validation error: Passwords do not match.");
@@ -87,6 +90,9 @@ const UserSignupForm = ({
             full_name: formData.fullName,
             phone: formData.phone,
             address: formData.address,
+            // Proof of consent: when, and to which version of the documents.
+            terms_accepted_at: new Date().toISOString(),
+            terms_version: legalUpdated,
           },
         },
       });
@@ -152,7 +158,7 @@ const UserSignupForm = ({
   };
 
   return (
-    <Card className="w-full max-w-md mx-auto relative overflow-hidden bg-white p-2 rounded-3xl border border-border/70 shadow-sm">
+    <Card className="relative w-full overflow-hidden rounded-none bg-transparent shadow-none dark:shadow-none">
       {/* Success Modal Overlay */}
       {isSuccessModalOpen && (
         <div className="absolute inset-0 bg-white dark:bg-gray-900 z-50 flex flex-col items-center justify-center p-6 text-center animate-in fade-in zoom-in duration-200">
@@ -172,29 +178,28 @@ const UserSignupForm = ({
           </p>
           <Button
             onClick={onSwitchToLogin}
-            className="w-full bg-primary hover:bg-primary text-primary-foreground rounded-xl py-6 font-semibold transition-colors duration-300"
+            className="h-14 w-full text-base"
           >
             Proceed to Sign In
           </Button>
         </div>
       )}
 
-      <CardHeader>
-        <CardTitle className="text-center font-display text-xl">
+      <CardHeader className="p-0 pb-6">
+        <CardTitle className="text-3xl tracking-tight">
           Create Account
         </CardTitle>
       </CardHeader>
-      <CardContent>
+      <CardContent className="p-0">
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
             <Label
               htmlFor="email"
-              className="font-mono text-xs uppercase tracking-wider text-muted-foreground"
+              className="text-sm font-semibold"
             >
               Email
             </Label>
             <div className="relative mt-1">
-              <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
               <Input
                 id="email"
                 type="email"
@@ -203,7 +208,7 @@ const UserSignupForm = ({
                 onChange={(e) =>
                   setFormData({ ...formData, email: e.target.value })
                 }
-                className="pl-10 rounded-xl bg-secondary border-border py-3 font-mono text-sm"
+                className="field-line"
                 required
               />
             </div>
@@ -212,12 +217,11 @@ const UserSignupForm = ({
           <div>
             <Label
               htmlFor="fullName"
-              className="font-mono text-xs uppercase tracking-wider text-muted-foreground"
+              className="text-sm font-semibold"
             >
               Full Name
             </Label>
             <div className="relative mt-1">
-              <User className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
               <Input
                 id="fullName"
                 type="text"
@@ -226,7 +230,7 @@ const UserSignupForm = ({
                 onChange={(e) =>
                   setFormData({ ...formData, fullName: e.target.value })
                 }
-                className="pl-10 rounded-xl bg-secondary border-border py-3 text-sm"
+                className="field-line"
                 required
               />
             </div>
@@ -235,12 +239,11 @@ const UserSignupForm = ({
           <div>
             <Label
               htmlFor="phone"
-              className="font-mono text-xs uppercase tracking-wider text-muted-foreground"
+              className="text-sm font-semibold"
             >
               Phone (Optional)
             </Label>
             <div className="relative mt-1">
-              <Phone className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
               <Input
                 id="phone"
                 type="tel"
@@ -249,7 +252,7 @@ const UserSignupForm = ({
                 onChange={(e) =>
                   setFormData({ ...formData, phone: e.target.value })
                 }
-                className="pl-10 rounded-xl bg-secondary border-border py-3 text-sm"
+                className="field-line"
               />
             </div>
           </div>
@@ -257,12 +260,11 @@ const UserSignupForm = ({
           <div>
             <Label
               htmlFor="address"
-              className="font-mono text-xs uppercase tracking-wider text-muted-foreground"
+              className="text-sm font-semibold"
             >
               Address (Optional)
             </Label>
             <div className="relative mt-1">
-              <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
               <Input
                 id="address"
                 type="text"
@@ -271,7 +273,7 @@ const UserSignupForm = ({
                 onChange={(e) =>
                   setFormData({ ...formData, address: e.target.value })
                 }
-                className="pl-10 rounded-xl bg-secondary border-border py-3 text-sm"
+                className="field-line"
               />
             </div>
           </div>
@@ -279,12 +281,11 @@ const UserSignupForm = ({
           <div>
             <Label
               htmlFor="password"
-              className="font-mono text-xs uppercase tracking-wider text-muted-foreground"
+              className="text-sm font-semibold"
             >
               Password
             </Label>
             <div className="relative mt-1">
-              <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
               <Input
                 id="password"
                 type={showPassword ? "text" : "password"}
@@ -293,13 +294,13 @@ const UserSignupForm = ({
                 onChange={(e) =>
                   setFormData({ ...formData, password: e.target.value })
                 }
-                className="pl-10 pr-10 rounded-xl bg-secondary border-border py-3"
+                className="field-line pe-10"
                 required
               />
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground focus:outline-none"
+                className="absolute end-1 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground focus:outline-none"
                 aria-label={showPassword ? "Hide password" : "Show password"}
               >
                 {showPassword ? (
@@ -314,12 +315,11 @@ const UserSignupForm = ({
           <div>
             <Label
               htmlFor="confirmPassword"
-              className="font-mono text-xs uppercase tracking-wider text-muted-foreground"
+              className="text-sm font-semibold"
             >
               Confirm Password
             </Label>
             <div className="relative mt-1">
-              <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
               <Input
                 id="confirmPassword"
                 type={showConfirmPassword ? "text" : "password"}
@@ -328,13 +328,13 @@ const UserSignupForm = ({
                 onChange={(e) =>
                   setFormData({ ...formData, confirmPassword: e.target.value })
                 }
-                className="pl-10 pr-10 rounded-xl bg-secondary border-border py-3"
+                className="field-line pe-10"
                 required
               />
               <button
                 type="button"
                 onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground focus:outline-none"
+                className="absolute end-1 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground focus:outline-none"
                 aria-label={
                   showConfirmPassword
                     ? "Hide confirm password"
@@ -350,9 +350,41 @@ const UserSignupForm = ({
             </div>
           </div>
 
+          <div className={`rounded-2xl p-4 transition-colors ${showConsentError ? "bg-destructive/10" : "bg-secondary"}`}>
+            <div className="flex items-start gap-3">
+              <Checkbox
+                id="consent"
+                checked={hasConsented}
+                onCheckedChange={(checked) => {
+                  setHasConsented(checked === true);
+                  if (checked === true) setShowConsentError(false);
+                }}
+                aria-required="true"
+                aria-invalid={showConsentError}
+                aria-describedby={showConsentError ? "consent-error" : undefined}
+                className="mt-0.5 h-6 w-6 rounded-lg border-2"
+              />
+              <label htmlFor="consent" className="cursor-pointer text-sm leading-relaxed">
+                <Trans
+                  i18nKey="app.consent"
+                  defaults="I agree to the <terms>Terms of Service</terms> and the <privacy>Privacy Policy</privacy>."
+                  components={{
+                    terms: <Link to="/terms" target="_blank" className="font-bold underline underline-offset-4" />,
+                    privacy: <Link to="/privacy" target="_blank" className="font-bold underline underline-offset-4" />,
+                  }}
+                />
+              </label>
+            </div>
+            {showConsentError && (
+              <p id="consent-error" role="alert" className="mt-2 ps-9 text-sm font-semibold text-destructive">
+                {t("app.consentRequired", "Tick this box to create your account.")}
+              </p>
+            )}
+          </div>
+
           <Button
             type="submit"
-            className="w-full bg-primary hover:bg-primary text-primary-foreground rounded-xl py-6 font-semibold transition-colors duration-300 mt-2"
+            className="h-14 w-full text-base mt-2"
             disabled={isLoading}
           >
             {isLoading ? (

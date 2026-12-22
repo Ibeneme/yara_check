@@ -8,7 +8,7 @@ const Card = React.forwardRef<
   <div
     ref={ref}
     className={cn(
-      "rounded-[24px] border border-border/75 bg-card text-card-foreground shadow-[0_2px_14px_rgba(0,0,0,0.03)] dark:shadow-[0_4px_24px_rgba(0,0,0,0.32)] transition-all duration-200",
+      "bento-card",
       className
     )}
     {...props}
@@ -35,7 +35,7 @@ const CardTitle = React.forwardRef<
   <h3
     ref={ref}
     className={cn(
-      "text-lg font-semibold leading-snug tracking-tight text-card-foreground",
+      "text-lg font-bold leading-snug tracking-tight text-card-foreground",
       className
     )}
     {...props}
@@ -70,7 +70,7 @@ const CardFooter = React.forwardRef<
   <div
     ref={ref}
     className={cn(
-      "flex items-center p-6 pt-4 border-t border-dashed border-border/80 mt-2",
+      "flex items-center p-6 pt-4 border-t border-border mt-2",
       className
     )}
     {...props}

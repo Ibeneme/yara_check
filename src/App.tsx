@@ -33,8 +33,12 @@ import CookiePolicy from "./pages/CookiePolicy";
 import { AuthProvider } from "./contexts/AuthContext";
 import UserAuth from "./pages/UserAuth";
 import ContactSupport from "./pages/ContactSupport";
+import Account from "./pages/Account";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
+import AppHeader from "./components/layout/AppHeader";
+import AppDock from "./components/layout/AppDock";
+import { marketingPaths } from "./components/layout/nav";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -59,6 +63,22 @@ const ScrollToTop = () => {
   return null;
 };
 
+// Public pages get the floating nav and footer; tool screens get the app bar and dock.
+const Frame = ({ children }: { children: React.ReactNode }) => {
+  const { pathname } = useLocation();
+  const isMarketing = marketingPaths.includes(pathname);
+  // The dock would cover fields while someone is filling in a form.
+  const isForm = pathname.startsWith("/submit-report/") || ["/user-auth", "/admin-login", "/verify", "/contact-support"].includes(pathname);
+
+  return (
+    <div className="min-h-screen w-full overflow-x-clip flex flex-col bg-background text-foreground selection:bg-lilac selection:text-ink">
+      {isMarketing ? <Header /> : <AppHeader />}
+      <div className="w-full flex-1 flex flex-col min-w-0">{children}</div>
+      {isMarketing ? <Footer /> : !isForm && <AppDock />}
+    </div>
+  );
+};
+
 const App = () => (
   <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
     <QueryClientProvider client={queryClient}>
@@ -66,11 +86,9 @@ const App = () => (
         <BrowserRouter>
           <ScrollToTop />
           <AuthProvider>
-            <div className="min-h-screen w-full overflow-x-hidden flex flex-col bg-background text-foreground selection:bg-foreground selection:text-background transition-colors duration-200">
-              <Header />
-              <Toaster />
-              <Sonner />
-              <div className="w-full flex-1 flex flex-col min-w-0">
+            <Toaster />
+            <Sonner />
+            <Frame>
               <Routes>
                 <Route path="/" element={<Index />} />
                 <Route path="/verify-item" element={<ItemVerification />} />
@@ -126,6 +144,7 @@ const App = () => (
                   element={<PaymentSuccessFlutterwave />}
                 />
                 <Route path="/my-reports" element={<MyReports />} />
+                <Route path="/account" element={<Account />} />
                 <Route path="/support" element={<Support />} />
                 <Route path="/contact-support" element={<ContactSupport />} />
                 <Route path="/admin" element={<AdminPanel />} />
@@ -134,9 +153,7 @@ const App = () => (
                 <Route path="/cookies" element={<CookiePolicy />} />
                 <Route path="*" element={<NotFound />} />
               </Routes>
-            </div>
-              <Footer />
-            </div>
+            </Frame>
           </AuthProvider>
         </BrowserRouter>
       </TooltipProvider>

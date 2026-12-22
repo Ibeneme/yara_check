@@ -36,7 +36,7 @@ const LanguageSwitcher = () => {
         <Button
           variant="ghost"
           size="sm"
-          className="h-9 gap-1.5 px-2.5 rounded-full bg-secondary/70 hover:bg-secondary text-foreground border border-border/60 transition-all"
+          className="h-11 gap-1.5 px-3.5 rounded-full bg-secondary text-foreground hover:bg-accent"
         >
           <Globe className="h-3.5 w-3.5 text-muted-foreground" />
           <span className="text-xs font-medium uppercase text-foreground">

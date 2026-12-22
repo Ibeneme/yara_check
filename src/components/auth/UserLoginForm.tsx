@@ -7,17 +7,14 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { toast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import {
   Loader2,
-  Mail,
-  Lock,
   Eye,
   EyeOff,
   ShieldCheck,
   Search,
   BellRing,
-  CheckCircle2,
 } from "lucide-react";
 import UserSignupForm from "./UserSignupForm";
 import TrackingCodeSearch from "@/components/reports/TrackingCodeSearch";
@@ -25,10 +22,15 @@ import TrackingCodeSearch from "@/components/reports/TrackingCodeSearch";
 const UserLoginForm = () => {
   const [isLoading, setIsLoading] = useState(false);
   const { t } = useTranslation();
+  const [searchParams] = useSearchParams();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
-  const [activeTab, setActiveTab] = useState("login");
+  const [activeTab, setActiveTab] = useState(
+    searchParams.get("tab") === "track" || searchParams.get("tab") === "signup"
+      ? searchParams.get("tab")!
+      : "login"
+  );
 
   const { user, profile } = useAuth();
   const navigate = useNavigate();
@@ -84,96 +86,48 @@ const UserLoginForm = () => {
   };
 
   return (
-    <main className="flex-grow flex items-center justify-center py-10 sm:py-14 px-4 sm:px-6 lg:px-8 text-foreground">
-      <div className="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-        {/* Left Bento Brand & Info Panel */}
-        <section className="lg:col-span-5 rounded-[28px] p-7 sm:p-9 text-white bg-gradient-to-br from-[#5A3AE8] via-[#6C4DF6] to-[#4D7BF3] dark:from-[#1C1838] dark:via-[#16152B] dark:to-[#131E3A] dark:border dark:border-indigo-400/25 shadow-xl flex flex-col justify-between gap-8">
-          <div className="space-y-5">
-            <span className="inline-flex items-center gap-2 text-xs font-semibold bg-white/15 border border-white/20 rounded-full px-3.5 py-1.5">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-              <span>User Portal</span>
-            </span>
-
-            <div className="space-y-2.5">
-              <h1 className="text-3xl sm:text-4xl font-bold tracking-tight leading-tight">
-                YaraCheck Access Center
-              </h1>
-              <p className="text-sm text-white/80 leading-relaxed">
-                Sign in to manage your reports, check real-time updates, or
-                track any case using its tracking code.
-              </p>
-            </div>
-
-            <div className="space-y-3 pt-2">
-              {[
-                {
-                  icon: ShieldCheck,
-                  title: "Protected Case Dashboard",
-                  desc: "View and update all your submitted reports in one place.",
-                },
-                {
-                  icon: BellRing,
-                  title: "Anonymous Finder Tips",
-                  desc: "Receive safe notifications when someone spots your item.",
-                },
-                {
-                  icon: Search,
-                  title: "Instant Code Tracking",
-                  desc: "Look up any report status without even signing in.",
-                },
-              ].map((item) => {
-                const Icon = item.icon;
-                return (
-                  <div
-                    key={item.title}
-                    className="flex items-start gap-3 p-3 rounded-2xl bg-white/10 border border-white/10"
-                  >
-                    <div className="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center shrink-0 mt-0.5">
-                      <Icon className="w-4 h-4 text-white" />
-                    </div>
-                    <div>
-                      <p className="text-sm font-semibold text-white">
-                        {item.title}
-                      </p>
-                      <p className="text-xs text-white/75 mt-0.5 leading-relaxed">
-                        {item.desc}
-                      </p>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
+    <main className="app-page">
+      <div className="mx-auto grid max-w-4xl overflow-hidden rounded-[36px] bg-[#9c6bff] text-ink lg:grid-cols-[1fr_1.1fr]">
+        {/* Colour side: stacked cards and the promise */}
+        <section className="relative flex flex-col justify-between gap-6 overflow-hidden p-7 pb-9 sm:p-10">
+          <div className="relative mx-auto h-40 w-60 lg:mt-6 lg:h-64" aria-hidden="true">
+            <span className="tile-lime absolute left-0 top-6 flex h-32 w-28 -rotate-12 items-center justify-center rounded-[28px] shadow-xl lg:h-44 lg:w-36"><Search className="h-9 w-9" /></span>
+            <span className="tile-pink absolute right-0 top-6 flex h-32 w-28 rotate-12 items-center justify-center rounded-[28px] shadow-xl lg:h-44 lg:w-36"><BellRing className="h-9 w-9" /></span>
+            <span className="surface-ink absolute left-1/2 top-2 flex h-32 w-28 -translate-x-1/2 items-center justify-center rounded-[28px] shadow-2xl lg:h-44 lg:w-36"><ShieldCheck className="h-11 w-11" /></span>
           </div>
-
-          <div className="flex items-center gap-2 text-xs text-white/75 pt-2 border-t border-white/15">
-            <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-            <span>Encrypted authentication powered by Supabase</span>
+          <div className="text-center lg:text-start">
+            <h1 className="text-4xl font-extrabold leading-[0.98] tracking-[-0.03em] sm:text-5xl">
+              {t("app.signInTitle", "Your reports, in one place")}
+            </h1>
+            <p className="mt-4 leading-relaxed">
+              {t("app.signInText", "Follow every case, read tips from finders, or look up a tracking code without signing in.")}
+            </p>
           </div>
         </section>
 
-        {/* Right Bento Auth Card */}
-        <section className="lg:col-span-7 bento-card p-6 sm:p-8 flex flex-col justify-center">
+        {/* White sheet */}
+        <section className="rounded-t-[36px] bg-card p-6 text-foreground sm:p-9 lg:rounded-s-[36px] lg:rounded-e-none">
           <Tabs
             value={activeTab}
             onValueChange={setActiveTab}
             className="w-full"
           >
-            <TabsList className="grid w-full grid-cols-3 bg-secondary p-1.5 rounded-2xl border border-border/70 h-auto mb-7 gap-1">
+            <TabsList className="mb-8 grid h-auto w-full grid-cols-3">
               <TabsTrigger
                 value="login"
-                className="rounded-xl py-2.5 text-xs sm:text-sm font-semibold data-[state=active]:bg-card data-[state=active]:text-foreground data-[state=active]:shadow-sm"
+                className="px-2 py-2.5"
               >
                 {t("auth.signIn", "Sign In")}
               </TabsTrigger>
               <TabsTrigger
                 value="signup"
-                className="rounded-xl py-2.5 text-xs sm:text-sm font-semibold data-[state=active]:bg-card data-[state=active]:text-foreground data-[state=active]:shadow-sm"
+                className="px-2 py-2.5"
               >
                 {t("auth.signUp", "Sign Up")}
               </TabsTrigger>
               <TabsTrigger
                 value="track"
-                className="rounded-xl py-2.5 text-xs sm:text-sm font-semibold data-[state=active]:bg-card data-[state=active]:text-foreground data-[state=active]:shadow-sm"
+                className="px-2 py-2.5"
               >
                 {t("myReports.caseTracking", "Track Case")}
               </TabsTrigger>
@@ -181,7 +135,7 @@ const UserLoginForm = () => {
 
             <TabsContent value="login" className="mt-0 space-y-6">
               <div>
-                <h2 className="text-2xl font-bold tracking-tight text-foreground">
+                <h2 className="text-3xl font-bold tracking-tight">
                   {t("auth.signIn", "Sign In")}
                 </h2>
                 <p className="text-sm text-muted-foreground mt-1">
@@ -193,19 +147,18 @@ const UserLoginForm = () => {
                 <div className="space-y-1.5">
                   <Label
                     htmlFor="email"
-                    className="text-xs font-semibold uppercase tracking-wider text-muted-foreground"
+                    className="text-sm font-semibold"
                   >
                     {t("auth.email", "Email")}
                   </Label>
                   <div className="relative">
-                    <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                     <Input
                       id="email"
                       type="email"
                       placeholder="name@example.com"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      className="pl-10 h-12 rounded-2xl bg-secondary/80 border-border text-sm"
+                      className="field-line"
                       required
                     />
                   </div>
@@ -214,25 +167,24 @@ const UserLoginForm = () => {
                 <div className="space-y-1.5">
                   <Label
                     htmlFor="password"
-                    className="text-xs font-semibold uppercase tracking-wider text-muted-foreground"
+                    className="text-sm font-semibold"
                   >
                     {t("auth.password", "Password")}
                   </Label>
                   <div className="relative">
-                    <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                     <Input
                       id="password"
                       type={showPassword ? "text" : "password"}
                       placeholder="••••••••"
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
-                      className="pl-10 pr-10 h-12 rounded-2xl bg-secondary/80 border-border text-sm"
+                      className="field-line pe-10"
                       required
                     />
                     <button
                       type="button"
                       onClick={() => setShowPassword(!showPassword)}
-                      className="absolute right-3.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground focus:outline-none"
+                      className="absolute end-1 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground focus:outline-none"
                     >
                       {showPassword ? (
                         <EyeOff className="h-4 w-4" />
@@ -245,7 +197,7 @@ const UserLoginForm = () => {
 
                 <Button
                   type="submit"
-                  className="w-full btn-vibrant rounded-full h-12 text-sm font-semibold mt-2"
+                  className="mt-3 h-14 w-full text-base"
                   disabled={isLoading}
                 >
                   {isLoading ? (
@@ -258,7 +210,7 @@ const UserLoginForm = () => {
                   )}
                 </Button>
 
-                <p className="text-center text-xs text-muted-foreground pt-1">
+                <p className="text-center text-sm text-muted-foreground pt-1">
                   {t("auth.noAccount", "Don't have an account?")}{" "}
                   <button
                     type="button"

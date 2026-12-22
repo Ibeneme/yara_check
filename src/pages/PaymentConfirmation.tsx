@@ -85,22 +85,22 @@ const PaymentConfirmation = () => {
 
   if (!trackingCode) {
     return (
-      <div className="min-h-screen bg-gray-50">
+      <div className="app-page">
        
-        <div className="container mx-auto py-12">
+        <div className="">
           <div className="max-w-md mx-auto text-center">
             <Card>
               <CardContent className="p-8">
                 <h1 className="text-2xl font-bold text-red-600 mb-4">
                   Payment Confirmation Error
                 </h1>
-                <p className="text-slate-600 mb-6">
+                <p className="text-muted-foreground mb-6">
                   Payment successful but no tracking code found. Please contact
                   support for assistance with your order details.
                 </p>
                 <Button
                   asChild
-                  className="bg-yaracheck-blue hover:bg-yaracheck-darkBlue"
+                  className=""
                 >
                   <Link to="/support">Contact Support</Link>
                 </Button>
@@ -114,20 +114,20 @@ const PaymentConfirmation = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="app-page">
      
 
-      <div className="container mx-auto py-12">
+      <div className="">
         <div className="max-w-2xl mx-auto">
           <Card className="shadow-lg">
             <CardContent className="p-8 text-center">
               {loading ? (
                 <>
                   <Loader2 className="h-16 w-16 mx-auto text-yaracheck-blue animate-spin mb-4" />
-                  <h1 className="text-2xl font-bold text-slate-900 mb-2">
+                  <h1 className="text-2xl font-bold text-foreground mb-2">
                     Loading Your Confirmation...
                   </h1>
-                  <p className="text-slate-600">
+                  <p className="text-muted-foreground">
                     Please wait while we retrieve your payment and report
                     details.
                   </p>
@@ -135,26 +135,26 @@ const PaymentConfirmation = () => {
               ) : (
                 <>
                   <div className="flex justify-center mb-6">
-                    <div className="rounded-full bg-green-100 p-4">
-                      <CheckCircle className="h-16 w-16 text-green-600" />
+                    <div className="tile-lime -rotate-6 rounded-[32px] p-6">
+                      <CheckCircle className="h-12 w-12" />
                     </div>
                   </div>
 
-                  <h1 className="text-3xl font-bold text-green-700 mb-4">
+                  <h1 className="app-title mb-4">
                     Payment Successful!
                   </h1>
 
-                  <p className="text-slate-600 mb-8">
+                  <p className="text-muted-foreground mb-8">
                     Your payment was successful and your report has been
                     submitted. Your unique tracking code is:
                   </p>
 
-                  <div className="bg-blue-50 border border-blue-200 rounded-lg p-6 mb-8">
-                    <h2 className="text-lg font-semibold text-yaracheck-blue mb-3">
+                  <div className="tile-lilac mb-8 rounded-[24px] p-6">
+                    <h2 className="text-lg font-bold mb-3">
                       Your Tracking Code
                     </h2>
                     <div className="flex items-center justify-center gap-3">
-                      <div className="bg-white text-yaracheck-blue text-xl font-mono font-bold py-3 px-6 rounded-md border border-blue-300 break-all">
+                      <div className="bg-paper break-all rounded-2xl px-6 py-3 font-mono text-xl font-bold">
                         {trackingCode}
                       </div>
                       <Button
@@ -170,18 +170,18 @@ const PaymentConfirmation = () => {
                         )}
                       </Button>
                     </div>
-                    <p className="text-yaracheck-blue text-sm mt-3">
+                    <p className="mt-3 text-sm">
                       Save this code safely - you'll need it to track your
                       report
                     </p>
                   </div>
 
                   <div className="space-y-4">
-                    <div className="text-left bg-gray-50 rounded-lg p-4">
-                      <h3 className="font-semibold text-slate-800 mb-2">
+                    <div className="text-left bg-secondary rounded-2xl p-5">
+                      <h3 className="font-semibold text-foreground mb-2">
                         Transaction Details
                       </h3>
-                      <div className="text-sm text-slate-600 space-y-1 mb-4">
+                      <div className="text-sm text-muted-foreground space-y-1 mb-4">
                         {reportDetails && (
                           <>
                             <p>
@@ -222,10 +222,10 @@ const PaymentConfirmation = () => {
                           </>
                         )}
                       </div>
-                      <h3 className="font-semibold text-slate-800 mb-2">
+                      <h3 className="font-semibold text-foreground mb-2">
                         What's Next?
                       </h3>
-                      <ul className="text-sm text-slate-600 space-y-1">
+                      <ul className="text-sm text-muted-foreground space-y-1">
                         <li>• Your report is now active in our database</li>
                         <li>
                           • People can search and verify items using our system
@@ -238,7 +238,7 @@ const PaymentConfirmation = () => {
                     <div className="flex flex-col sm:flex-row gap-4">
                       <Button
                         asChild
-                        className="flex-1 bg-yaracheck-blue hover:bg-yaracheck-darkBlue"
+                        className="flex-1"
                       >
                         <Link
                           to="/my-reports"

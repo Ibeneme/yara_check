@@ -97,18 +97,18 @@ const ContactSupport = () => {
   };
 
   return (
-    <div className="flex flex-col min-h-screen">
+    <div className="app-page">
 
 
-      <main className="flex-grow py-8">
+      <main className="flex-grow">
         <div className="yaracheck-container">
           <div className="max-w-2xl mx-auto">
             <div className="text-center mb-8">
-              <HelpCircle className="h-16 w-16 text-yaracheck-blue mx-auto mb-4" />
-              <h1 className="text-3xl font-bold text-yaracheck-darkBlue mb-4">
+              <HelpCircle className="tile-lilac mx-auto mb-5 h-16 w-16 -rotate-6 rounded-[22px] p-4" />
+              <h1 className="app-title mb-3">
                 Contact Support
               </h1>
-              <p className="text-slate-600">
+              <p className="text-muted-foreground">
                 Need help? Submit a support ticket and our team will get back to
                 you as soon as possible.
               </p>
@@ -214,7 +214,7 @@ const ContactSupport = () => {
                   <Button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full bg-yaracheck-blue hover:bg-yaracheck-darkBlue"
+                    className="w-full"
                   >
                     {isSubmitting ? (
                       <>
@@ -233,7 +233,7 @@ const ContactSupport = () => {
             </Card>
 
             <div className="mt-8 text-center">
-              <p className="text-sm text-slate-600">
+              <p className="text-sm text-muted-foreground">
                 You can also reach us via email at{" "}
                 <a
                   href="mailto:support@yaracheck.com"

@@ -17,11 +17,11 @@ const PaymentMethodSelector: React.FC<PaymentMethodSelectorProps> = ({
   isProcessing
 }) => {
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+    <div className="fixed inset-0 bg-ink/60 backdrop-blur-sm flex items-center justify-center z-50">
       <Card className="w-full max-w-md mx-4">
         <CardHeader>
           <CardTitle className="text-center">Choose Payment Method</CardTitle>
-          <p className="text-center text-gray-600">
+          <p className="text-center text-muted-foreground">
             Payment required: ${(amount / 100).toFixed(2)}
           </p>
         </CardHeader>
@@ -29,7 +29,7 @@ const PaymentMethodSelector: React.FC<PaymentMethodSelectorProps> = ({
           <Button
             onClick={() => onSelectMethod('paystack')}
             disabled={isProcessing}
-            className="w-full h-16 bg-blue-600 hover:bg-blue-700 text-white"
+            className="tile-mint h-16 w-full justify-start hover:opacity-90"
           >
             <div className="flex items-center space-x-3">
               <DollarSign className="h-6 w-6" />
@@ -43,7 +43,7 @@ const PaymentMethodSelector: React.FC<PaymentMethodSelectorProps> = ({
           <Button
             onClick={() => onSelectMethod('flutterwave')}
             disabled={isProcessing}
-            className="w-full h-16 bg-orange-600 hover:bg-orange-700 text-white"
+            className="tile-peach h-16 w-full justify-start hover:opacity-90"
           >
             <div className="flex items-center space-x-3">
               <Banknote className="h-6 w-6" />
@@ -57,8 +57,7 @@ const PaymentMethodSelector: React.FC<PaymentMethodSelectorProps> = ({
           <Button
             onClick={() => onSelectMethod('stripe')}
             disabled={isProcessing}
-            variant="outline"
-            className="w-full h-16"
+            className="tile-lavender h-16 w-full justify-start hover:opacity-90"
           >
             <div className="flex items-center space-x-3">
               <CreditCard className="h-6 w-6" />

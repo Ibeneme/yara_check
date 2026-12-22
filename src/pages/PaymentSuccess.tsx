@@ -322,37 +322,37 @@ const PaymentSuccess = () => {
   }, [searchParams, navigate]);
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="app-page">
 
-      <div className="container mx-auto py-12">
+      <div className="">
         <div className="max-w-md mx-auto">
           <Card>
             <CardContent className="p-8 text-center">
               {isProcessing ? (
                 <>
                   <Loader2 className="h-16 w-16 mx-auto text-yaracheck-blue animate-spin mb-4" />
-                  <h1 className="text-2xl font-bold text-slate-900 mb-2">
+                  <h1 className="text-2xl font-bold text-foreground mb-2">
                     Processing Your Report
                   </h1>
-                  <p className="text-slate-600">
+                  <p className="text-muted-foreground">
                     Payment successful! We're now submitting your report...
                   </p>
                 </>
               ) : (
                 <>
                   <CheckCircle className="h-16 w-16 mx-auto text-green-600 mb-4" />
-                  <h1 className="text-2xl font-bold text-slate-900 mb-2">
+                  <h1 className="text-2xl font-bold text-foreground mb-2">
                     Report Submitted Successfully!
                   </h1>
                   {trackingCode && (
-                    <p className="text-slate-600 mb-4">
+                    <p className="text-muted-foreground mb-4">
                       Tracking Code:{" "}
                       <span className="font-mono font-bold">
                         {trackingCode}
                       </span>
                     </p>
                   )}
-                  <p className="text-slate-600">
+                  <p className="text-muted-foreground">
                     Redirecting to confirmation page...
                   </p>
                 </>

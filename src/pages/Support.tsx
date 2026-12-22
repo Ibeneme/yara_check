@@ -126,67 +126,45 @@ const Support = () => {
   ];
 
   return (
-    <div className="flex flex-col min-h-screen">
+    <div>
+      <main className="app-page">
+        <div className="mx-auto max-w-xl pb-8 pt-4 text-center">
+          <h1 className="app-title">{t("support.title", "Support Center")}</h1>
+          <p className="mt-3 leading-relaxed text-muted-foreground">
+            {t(
+              "support.subtitle",
+              "We're here to help you with any questions or concerns about YaraCheck. Find answers to common questions or get in touch with our support team."
+            )}
+          </p>
+        </div>
 
-
-      <main className="flex-grow bg-background text-foreground font-sans py-10 pb-24">
-        {/* HERO SECTION */}
-        <section className="pb-10">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6">
-            <div className="bento-card overflow-hidden">
-              <div className="h-1.5 w-full bg-gradient-to-r from-amber-400 via-pink-500 to-indigo-500" />
-              <div className="p-6 sm:p-10 text-center space-y-4">
-                <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-amber-400 via-pink-500 to-violet-600 text-white flex items-center justify-center mx-auto shadow-md">
-                  <HelpCircle className="h-7 w-7" />
-                </div>
-
-                <span className="text-xs font-semibold bg-amber-500/12 border border-amber-500/20 text-amber-700 dark:text-amber-300 rounded-full px-4 py-1.5 inline-block">
-                  {t("support.available24_7", "Available 24/7")}
-                </span>
-
-                <h1 className="text-3xl sm:text-5xl font-bold tracking-tight leading-tight text-gradient">
-                  {t("support.title", "Support Center")}
-                </h1>
-
-                <p className="text-muted-foreground text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
-                  {t(
-                    "support.subtitle",
-                    "We're here to help you with any questions or concerns about YaraCheck. Find answers to common questions or get in touch with our support team."
-                  )}
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* CONTENT SECTION */}
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
+        <div className="mx-auto max-w-3xl">
           <Tabs defaultValue="faq" className="space-y-6">
-            <TabsList className="grid w-full grid-cols-2 sm:grid-cols-4 bg-card p-1.5 rounded-2xl border border-border/80 shadow-sm h-auto gap-1">
+            <TabsList className="grid h-auto w-full grid-cols-2 gap-1 rounded-[28px] sm:grid-cols-4 sm:rounded-full">
               <TabsTrigger
                 value="faq"
-                className="flex items-center gap-2 rounded-xl py-2.5 text-xs font-medium data-[state=active]:bg-primary data-[state=active]:text-primary-foreground"
+                className="gap-2 px-2 py-3"
               >
                 <HelpCircle className="h-4 w-4" />
                 {t("support.faq", "FAQ")}
               </TabsTrigger>
               <TabsTrigger
                 value="live-chat"
-                className="flex items-center gap-2 rounded-xl py-2.5 text-xs font-medium data-[state=active]:bg-primary data-[state=active]:text-primary-foreground"
+                className="gap-2 px-2 py-3"
               >
                 <MessageCircle className="h-4 w-4" />
                 {t("support.liveChat", "Live Chat")}
               </TabsTrigger>
               <TabsTrigger
                 value="contact"
-                className="flex items-center gap-2 rounded-xl py-2.5 text-xs font-medium data-[state=active]:bg-primary data-[state=active]:text-primary-foreground"
+                className="gap-2 px-2 py-3"
               >
                 <MessageSquare className="h-4 w-4" />
                 {t("support.contactSupport", "Contact Support")}
               </TabsTrigger>
               <TabsTrigger
                 value="info"
-                className="flex items-center gap-2 rounded-xl py-2.5 text-xs font-medium data-[state=active]:bg-primary data-[state=active]:text-primary-foreground"
+                className="gap-2 px-2 py-3"
               >
                 <User className="h-4 w-4" />
                 {t("support.contactInfo", "Contact Info")}
@@ -194,33 +172,21 @@ const Support = () => {
             </TabsList>
 
             <TabsContent value="faq">
-              <div className="bento-card p-6 sm:p-8">
-                <div className="flex items-center gap-3 mb-6 pb-6 border-b border-dashed border-border">
-                  <div className="w-10 h-10 rounded-2xl bg-secondary border border-border/70 flex items-center justify-center">
-                    <HelpCircle className="h-5 w-5 text-foreground" />
-                  </div>
-                  <div>
-                    <h2 className="font-semibold text-xl text-foreground">
-                      {t("support.frequentlyAskedQuestions", "Frequently Asked Questions")}
-                    </h2>
-                    <p className="text-sm text-muted-foreground">
-                      {t("support.alwaysHere", "Always here when you need us")}
-                    </p>
-                  </div>
-                </div>
+              <div className="bento-card overflow-hidden px-5 py-3 sm:px-7">
+                <h2 className="sr-only">{t("support.frequentlyAskedQuestions", "Frequently Asked Questions")}</h2>
 
                 <Accordion
                   type="single"
                   collapsible
-                  className="w-full space-y-3"
+                  className="w-full"
                 >
                   {faqs.map((faq, index) => (
                     <AccordionItem
                       key={index}
                       value={`item-${index}`}
-                      className="border border-border rounded-2xl px-5 data-[state=open]:bg-secondary/60 transition-colors"
+                      className="border-b border-border last:border-b-0"
                     >
-                      <AccordionTrigger className="text-left font-medium text-base py-4 hover:no-underline text-foreground">
+                      <AccordionTrigger className="text-left gap-4 py-5 text-base font-bold hover:no-underline text-foreground">
                         {faq.question}
                       </AccordionTrigger>
                       <AccordionContent className="text-muted-foreground pb-4 leading-relaxed text-sm">
@@ -234,9 +200,9 @@ const Support = () => {
 
             <TabsContent value="live-chat">
               {!showChat ? (
-                <div className="bg-white p-8 sm:p-12 rounded-3xl border border-border/70 shadow-sm text-center max-w-2xl mx-auto">
-                  <div className="w-14 h-14 rounded-2xl bg-[#D6F5E7] flex items-center justify-center mx-auto mb-6">
-                    <MessageCircle className="h-7 w-7 text-[#1BA672]" />
+                <div className="bento-card p-8 sm:p-12 text-center max-w-2xl mx-auto">
+                  <div className="w-14 h-14 rounded-2xl tile-mint flex items-center justify-center mx-auto mb-6">
+                    <MessageCircle className="h-7 w-7 text-ink" />
                   </div>
                   <h2 className="font-display font-semibold text-2xl mb-3">
                     Start Live Chat
@@ -250,7 +216,7 @@ const Support = () => {
                     <div>
                       <Label
                         htmlFor="chat-email"
-                        className="font-mono text-xs uppercase tracking-wider text-muted-foreground block mb-2"
+                        className="text-xs font-semibold text-muted-foreground block mb-2"
                       >
                         Email Address *
                       </Label>
@@ -260,14 +226,14 @@ const Support = () => {
                         value={userEmail}
                         onChange={(e) => setUserEmail(e.target.value)}
                         placeholder="your.email@example.com"
-                        className="rounded-xl bg-secondary border-border py-3"
+                        className=""
                         required
                       />
                     </div>
                     <div>
                       <Label
                         htmlFor="chat-name"
-                        className="font-mono text-xs uppercase tracking-wider text-muted-foreground block mb-2"
+                        className="text-xs font-semibold text-muted-foreground block mb-2"
                       >
                         Your Name (Optional)
                       </Label>
@@ -276,20 +242,20 @@ const Support = () => {
                         value={userName}
                         onChange={(e) => setUserName(e.target.value)}
                         placeholder="Your full name"
-                        className="rounded-xl bg-secondary border-border py-3"
+                        className=""
                       />
                     </div>
                   </div>
 
                   <Button
                     onClick={startChat}
-                    className="w-full bg-primary hover:bg-primary text-primary-foreground rounded-xl py-6 font-semibold transition-colors"
+                    className="h-14 w-full text-base"
                   >
                     Start Live Chat
                   </Button>
                 </div>
               ) : (
-                <div className="bg-white rounded-3xl border border-border/70 shadow-sm overflow-hidden">
+                <div className="bento-card overflow-hidden">
                   <LiveChat
                     userEmail={userEmail}
                     userName={userName || undefined}
@@ -299,9 +265,9 @@ const Support = () => {
             </TabsContent>
 
             <TabsContent value="contact">
-              <div className="bg-white p-8 sm:p-12 rounded-3xl border border-border/70 shadow-sm text-center max-w-2xl mx-auto">
-                <div className="w-14 h-14 rounded-2xl bg-[#FFE9E2] flex items-center justify-center mx-auto mb-6">
-                  <MessageSquare className="h-7 w-7 text-[#007AFF] dark:text-[#3B9EFF]" />
+              <div className="bento-card p-8 sm:p-12 text-center max-w-2xl mx-auto">
+                <div className="w-14 h-14 rounded-2xl tile-peach flex items-center justify-center mx-auto mb-6">
+                  <MessageSquare className="h-7 w-7 text-ink" />
                 </div>
                 <h2 className="font-display font-semibold text-2xl mb-3">
                   Submit a Support Ticket
@@ -324,10 +290,10 @@ const Support = () => {
 
             <TabsContent value="info">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="bg-white p-8 rounded-3xl border border-border/70 shadow-sm space-y-6">
+                <div className="bento-card p-8 space-y-6">
                   <div className="flex items-center gap-3 pb-4 border-b border-border/70">
-                    <div className="w-10 h-10 rounded-xl bg-[#CFE0FF] flex items-center justify-center">
-                      <Phone className="h-5 w-5 text-[#2158D9]" />
+                    <div className="w-10 h-10 rounded-xl tile-sky flex items-center justify-center">
+                      <Phone className="h-5 w-5 text-ink" />
                     </div>
                     <h3 className="font-display font-semibold text-xl">
                       Phone Support
@@ -337,7 +303,7 @@ const Support = () => {
                   <div className="space-y-4">
                     <div className="flex items-center gap-3">
                       <div className="bg-[#DCE7FF] p-2.5 rounded-xl">
-                        <Phone className="h-4 w-4 text-[#2158D9]" />
+                        <Phone className="h-4 w-4 text-ink" />
                       </div>
                       <div>
                         <p className="font-medium">WhatsApp Support</p>
@@ -347,8 +313,8 @@ const Support = () => {
                       </div>
                     </div>
                     <div className="flex items-center gap-3">
-                      <div className="bg-[#D6F5E7] p-2.5 rounded-xl">
-                        <Clock className="h-4 w-4 text-[#1BA672]" />
+                      <div className="tile-mint p-2.5 rounded-xl">
+                        <Clock className="h-4 w-4 text-ink" />
                       </div>
                       <div>
                         <p className="font-medium">Available 24/7</p>
@@ -360,10 +326,10 @@ const Support = () => {
                   </div>
                 </div>
 
-                <div className="bg-white p-8 rounded-3xl border border-border/70 shadow-sm space-y-6">
+                <div className="bento-card p-8 space-y-6">
                   <div className="flex items-center gap-3 pb-4 border-b border-border/70">
-                    <div className="w-10 h-10 rounded-xl bg-[#FFE9E2] flex items-center justify-center">
-                      <Mail className="h-5 w-5 text-[#007AFF] dark:text-[#3B9EFF]" />
+                    <div className="w-10 h-10 rounded-xl tile-peach flex items-center justify-center">
+                      <Mail className="h-5 w-5 text-ink" />
                     </div>
                     <h3 className="font-display font-semibold text-xl">
                       Email &amp; Address
@@ -372,8 +338,8 @@ const Support = () => {
 
                   <div className="space-y-4">
                     <div className="flex items-center gap-3">
-                      <div className="bg-[#CFE0FF] p-2.5 rounded-xl">
-                        <Mail className="h-4 w-4 text-[#2158D9]" />
+                      <div className="tile-sky p-2.5 rounded-xl">
+                        <Mail className="h-4 w-4 text-ink" />
                       </div>
                       <div>
                         <p className="font-medium">General Inquiries</p>
@@ -383,8 +349,8 @@ const Support = () => {
                       </div>
                     </div>
                     <div className="flex items-center gap-3">
-                      <div className="bg-[#FFE9E2] p-2.5 rounded-xl">
-                        <AlertCircle className="h-4 w-4 text-[#007AFF] dark:text-[#3B9EFF]" />
+                      <div className="tile-peach p-2.5 rounded-xl">
+                        <AlertCircle className="h-4 w-4 text-accent-foreground" />
                       </div>
                       <div>
                         <p className="font-medium">Emergency Reports</p>
@@ -394,8 +360,8 @@ const Support = () => {
                       </div>
                     </div>
                     <div className="flex items-start gap-3">
-                      <div className="bg-[#D6F5E7] p-2.5 rounded-xl mt-1">
-                        <MapPin className="h-4 w-4 text-[#1BA672]" />
+                      <div className="tile-mint p-2.5 rounded-xl mt-1">
+                        <MapPin className="h-4 w-4 text-ink" />
                       </div>
                       <div>
                         <p className="font-medium">Headquarters</p>
@@ -416,41 +382,41 @@ const Support = () => {
                 </div>
               </div>
 
-              <div className="bg-white p-8 rounded-3xl border border-border/70 shadow-sm mt-6">
+              <div className="bento-card p-8 mt-6">
                 <h3 className="font-display font-semibold text-xl mb-6 text-center">
                   Response Times
                 </h3>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                  <div className="text-center p-6 bg-[#FFE9E2]/50 border border-[#FF5A36]/20 rounded-2xl">
-                    <span className="font-mono text-[10px] uppercase tracking-wider bg-[#FFE9E2] text-[#007AFF] dark:text-[#3B9EFF] px-2.5 py-1 rounded-full font-semibold inline-block mb-3">
+                  <div className="text-center p-6 tile-peach rounded-2xl">
+                    <span className="text-xs font-semibold surface-ink px-2.5 py-1 rounded-full font-semibold inline-block mb-3">
                       High Priority
                     </span>
-                    <p className="text-3xl font-display font-semibold text-[#007AFF] dark:text-[#3B9EFF] mb-1">
+                    <p className="text-3xl font-display font-semibold  mb-1">
                       1-2 hours
                     </p>
-                    <p className="text-xs text-muted-foreground">
+                    <p className="text-xs text-ink/75">
                       Emergency situations
                     </p>
                   </div>
-                  <div className="text-center p-6 bg-[#FFE7A8]/40 border border-[#E5A910]/20 rounded-2xl">
-                    <span className="font-mono text-[10px] uppercase tracking-wider bg-[#FFE7A8] text-[#8E6500] px-2.5 py-1 rounded-full font-semibold inline-block mb-3">
+                  <div className="text-center p-6 tile-yellow rounded-2xl">
+                    <span className="text-xs font-semibold surface-ink px-2.5 py-1 rounded-full font-semibold inline-block mb-3">
                       Medium Priority
                     </span>
-                    <p className="text-3xl font-display font-semibold text-[#B3830C] mb-1">
+                    <p className="text-3xl font-display font-semibold  mb-1">
                       4-8 hours
                     </p>
-                    <p className="text-xs text-muted-foreground">
+                    <p className="text-xs text-ink/75">
                       Technical issues
                     </p>
                   </div>
-                  <div className="text-center p-6 bg-[#CFE0FF]/40 border border-[#2158D9]/20 rounded-2xl">
-                    <span className="font-mono text-[10px] uppercase tracking-wider bg-[#CFE0FF] text-[#2158D9] px-2.5 py-1 rounded-full font-semibold inline-block mb-3">
+                  <div className="text-center p-6 tile-sky rounded-2xl">
+                    <span className="text-xs font-semibold surface-ink px-2.5 py-1 rounded-full font-semibold inline-block mb-3">
                       Low Priority
                     </span>
-                    <p className="text-3xl font-display font-semibold text-[#2158D9] mb-1">
+                    <p className="text-3xl font-display font-semibold  mb-1">
                       24-48 hours
                     </p>
-                    <p className="text-xs text-muted-foreground">
+                    <p className="text-xs text-ink/75">
                       General inquiries
                     </p>
                   </div>

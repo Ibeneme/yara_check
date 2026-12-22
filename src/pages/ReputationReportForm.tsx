@@ -6,7 +6,8 @@ import * as z from "zod";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import ReportFormHeader from "@/components/reports/ReportFormHeader";
+import { Card, CardContent } from "@/components/ui/card";
 import {
   Form,
   FormControl,
@@ -24,7 +25,7 @@ import {
 } from "@/components/ui/select";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
-import { UserCheck } from "lucide-react";
+import { } from "lucide-react";
 import {
   calculatePrice,
   formatPrice,
@@ -205,23 +206,12 @@ const ReputationReportForm = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
-
-
-      <div className="yaracheck-container py-8">
-        <div className="max-w-2xl mx-auto">
+    <div className="app-page">
+      <div>
+        <div className="mx-auto max-w-2xl">
+          <ReportFormHeader kind="reputation" title="Report Business Reputation" description="Report your business experience with someone. All reports are verified before going live." />
           <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2 text-2xl text-yaracheck-blue">
-                <UserCheck className="h-6 w-6" />
-                Report Business Reputation
-              </CardTitle>
-              <p className="text-sm text-slate-600">
-                Report your business experience with someone. All reports are
-                verified before going live.
-              </p>
-            </CardHeader>
-            <CardContent>
+            <CardContent className="p-5 sm:p-8">
               <Form {...form}>
                 <form
                   onSubmit={form.handleSubmit(onSubmit)}
@@ -488,7 +478,7 @@ const ReputationReportForm = () => {
                     </div>
                   </div>
 
-                  <div className="bg-yellow-50 p-4 rounded-lg border border-yellow-200">
+                  <div className="tile-yellow rounded-2xl p-4">
                     <h4 className="font-semibold text-yellow-800 mb-2">
                       Important Notice
                     </h4>
@@ -516,12 +506,12 @@ const ReputationReportForm = () => {
                         const formData = form.getValues();
                         await handleFreeSubmission(formData);
                       }}
-                      className="w-full bg-green-600 hover:bg-green-700 text-white"
+                      className="h-14 w-full text-base"
                       disabled={isSubmitting}
                     >
                       {isSubmitting ? (
                         <>
-                          <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></div>
+                          <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-current mr-2"></div>
                           Submitting Report...
                         </>
                       ) : (
@@ -539,12 +529,12 @@ const ReputationReportForm = () => {
                       </Button>
                       <Button
                         type="submit"
-                        className="flex-1 bg-yaracheck-blue hover:bg-yaracheck-darkBlue"
+                        className="h-14 flex-1 text-base"
                         disabled={isSubmitting || isProcessingPayment}
                       >
                         {isProcessingPayment ? (
                           <>
-                            <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></div>
+                            <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-current mr-2"></div>
                             Processing Payment...
                           </>
                         ) : (

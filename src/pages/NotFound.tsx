@@ -14,15 +14,15 @@ const NotFound = () => {
   }, [location.pathname]);
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50">
+    <div className="app-page flex min-h-[70vh] items-center justify-center">
       <div className="text-center">
-        <h1 className="text-4xl font-bold mb-4 text-slate-900">
+        <h1 className="app-title mb-4">
           {t("notFound.title")}
         </h1>
-        <p className="text-xl text-slate-600 mb-4">{t("notFound.message")}</p>
+        <p className="mb-6 text-lg text-muted-foreground">{t("notFound.message")}</p>
         <a
           href="/"
-          className="text-yaracheck-blue hover:text-yaracheck-darkBlue underline"
+          className="inline-flex h-14 items-center rounded-full bg-primary px-8 font-semibold text-primary-foreground"
         >
           {t("notFound.returnHome")}
         </a>

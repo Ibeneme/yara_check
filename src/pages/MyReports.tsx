@@ -1,15 +1,23 @@
 import React, { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
+import { Link } from "react-router-dom";
 import {
-  Search,
+  Camera,
+  Car,
+  LifeBuoy,
   Loader2,
-  FileText,
-  Calendar,
-  MapPin,
-  X,
+  PackageSearch,
+  PawPrint,
   Phone,
+  Plus,
+  Search,
   ShieldCheck,
+  Smartphone,
+  X,
 } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { reportLook, type ReportKind } from "@/components/reports/reportTypes";
+import { useAuth } from "@/contexts/AuthContext";
 import {
   getAllReportsFromSupabase,
   searchReportsInSupabase,
@@ -22,6 +30,8 @@ const MyReports = () => {
   const [loading, setLoading] = useState<boolean>(true);
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [selectedReport, setSelectedReport] = useState<Report | null>(null);
+  const { user } = useAuth();
+  const [filter, setFilter] = useState<"all" | ReportKind>("all");
   const [modalImage, setModalImage] = useState<string | null>(null);
 
   // Fetch all reports on initial load
@@ -52,162 +62,174 @@ const MyReports = () => {
     setLoading(false);
   };
 
+  const kindOf = (report: Report): ReportKind =>
+    "chassis" in report ? "vehicle" : "imei" in report ? "device" : "person";
+
+  const nameOf = (report: Report) =>
+    "name" in report ? report.name : `${report.brand} ${report.model}`;
+
+  const shown = filter === "all" ? reports : reports.filter((report) => kindOf(report) === filter);
+  const foundCount = reports.filter((report) => report.status === "found").length;
+
+  const quickActions = [
+    { to: "/verify-item", label: t("home.verify", "Verify"), icon: ShieldCheck },
+    { to: "/submit-report", label: t("home.report", "Report"), icon: Plus },
+    { to: "/verify-item?tab=photo", label: t("verification.photoSearch", "Photo Search"), icon: Camera },
+    { to: "/support", label: t("header.support", "Support"), icon: LifeBuoy },
+  ];
+
+  const filters: { value: "all" | ReportKind; label: string }[] = [
+    { value: "all", label: t("myReports.allReports", "All Reports") },
+    { value: "person", label: t("myReports.persons", "Persons") },
+    { value: "device", label: t("myReports.devices", "Devices") },
+    { value: "vehicle", label: t("myReports.vehicles", "Vehicles") },
+  ];
+
+  const statusTile = (status: Report["status"]) =>
+    status === "found" ? "tile-mint" : status === "verified" ? "tile-lavender" : "tile-yellow";
+
   return (
-    <div className="flex flex-col min-h-screen">
-      <style>{`
-        @keyframes gradientAnimation {
-          0% { background-position: 0% 50%; }
-          50% { background-position: 100% 50%; }
-          100% { background-position: 0% 50%; }
-        }
-        .animate-gradient {
-          animation: gradientAnimation 6s ease infinite;
-        }
-      `}</style>
-
-      <main className="flex-grow bg-background text-foreground font-sans py-10 pb-24">
-        {/* HERO SECTION */}
-        <section className="pt-2 pb-10">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6">
-            <div className="bento-card overflow-hidden">
-              <div className="h-1.5 w-full bg-gradient-to-r from-emerald-500 via-sky-500 to-indigo-500" />
-              <div className="p-6 sm:p-10 text-center space-y-4">
-                <div className="flex justify-center">
-                  <span className="inline-flex items-center gap-2 text-xs font-semibold bg-emerald-500/12 border border-emerald-500/20 text-emerald-700 dark:text-emerald-300 rounded-full px-3.5 py-1.5">
-                    <Search className="w-3.5 h-3.5" />
-                    {t("myReports.caseTracking", "Case Tracking")}
-                  </span>
-                </div>
-
-                <h1 className="text-3xl sm:text-5xl font-bold tracking-tight leading-tight text-gradient">
-                  {t("myReports.heroTitle", "Track Your Submitted Reports")}
-                </h1>
-
-                <p className="text-muted-foreground text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
-                  {t(
-                    "myReports.heroSubtitle",
-                    "View, search, and manage all your submitted reports across your database securely in real-time. Click any report to view details."
-                  )}
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* SEARCH & REPORTS LIST SECTION */}
-        <section className="max-w-4xl mx-auto px-4 sm:px-6 relative z-10 space-y-6">
-          {/* Search Bar Input */}
-          <div className="bento-card p-4 sm:p-5 flex items-center gap-3">
-            <Search className="w-5 h-5 text-muted-foreground ml-2" />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={handleSearchChange}
-              placeholder={t("myReports.searchPlaceholder", "Search by ID, name, brand, model, chassis, or IMEI...")}
-              className="w-full bg-transparent focus:outline-none text-foreground text-sm sm:text-base placeholder:text-muted-foreground"
-            />
+    <div>
+      <main className="app-page">
+        <div className="mx-auto max-w-2xl">
+          {/* Summary */}
+          <div className="pb-7 pt-3 text-center">
+            <h1 className="text-sm font-semibold text-muted-foreground">{t("header.myReports", "My Reports")}</h1>
+            <p className="mt-1 text-7xl font-bold leading-none tracking-[-0.04em] tabular-nums">
+              {loading && reports.length === 0 ? <span className="text-muted-foreground/40">–</span> : reports.length}
+            </p>
           </div>
 
-          {/* Reports Results Container */}
-          <div className="bento-card p-6 sm:p-8">
-            <div className="flex justify-between items-center mb-6 border-b border-border pb-4">
-              <h2 className="font-semibold text-lg">Submitted Reports</h2>
-              <span className="font-mono text-xs text-muted-foreground bg-background px-3 py-1 rounded-full">
-                {reports.length} {reports.length === 1 ? "Report" : "Reports"}{" "}
-                Found
-              </span>
-            </div>
+          <div className="grid grid-cols-4 gap-2 rounded-[32px] bg-secondary p-2">
+            {quickActions.map((action) => (
+              <Link
+                key={action.to}
+                to={action.to}
+                className="flex min-h-[104px] flex-col items-center justify-center gap-3 rounded-[24px] bg-card px-1 text-center text-xs font-semibold leading-tight transition-colors hover:bg-accent sm:text-sm"
+              >
+                <action.icon className="h-5 w-5" />
+                {action.label}
+              </Link>
+            ))}
+          </div>
 
-            {loading ? (
-              <div className="flex flex-col items-center justify-center py-16 gap-3">
-                <Loader2 className="w-8 h-8 animate-spin text-[#2158D9]" />
-                <p className="text-sm text-muted-foreground font-medium">
-                  Loading reports...
-                </p>
-              </div>
-            ) : reports.length === 0 ? (
-              <div className="text-center py-16 space-y-2">
-                <FileText className="w-10 h-10 text-foreground/20 mx-auto" />
-                <p className="text-base font-medium text-foreground/80">
-                  No reports found
-                </p>
-                <p className="text-xs text-muted-foreground">
-                  Try searching for something else or submit a new report.
-                </p>
-              </div>
-            ) : (
-              <div className="grid gap-4 sm:grid-cols-1">
-                {reports.map((report) => (
-                  <div
-                    key={report.id}
-                    onClick={() => setSelectedReport(report)}
-                    className="p-5 rounded-2xl border border-border bg-[#FAFAFA] hover:bg-white hover:border-[#2158D9]/40 cursor-pointer transition-all flex flex-col sm:flex-row gap-4 justify-between items-start sm:items-center shadow-xs"
-                  >
-                    <div className="space-y-1.5">
-                      <div className="flex items-center gap-2">
-                        <span className="font-mono text-xs font-bold bg-[#2158D9]/10 text-[#2158D9] px-2.5 py-0.5 rounded">
-                          {report.id}
-                        </span>
-                        <span
-                          className={`text-xs font-medium px-2.5 py-0.5 rounded-full capitalize ${
-                            report.status === "found"
-                              ? "bg-green-100 text-green-700"
-                              : report.status === "verified"
-                              ? "bg-blue-100 text-blue-700"
-                              : "bg-amber-100 text-amber-700"
-                          }`}
-                        >
-                          {report.status}
-                        </span>
-                      </div>
-
-                      <h3 className="font-semibold text-base">
-                        {"name" in report
-                          ? report.name
-                          : `${report.brand} ${report.model}`}
-                      </h3>
-
-                      <div className="flex flex-wrap gap-4 text-xs text-muted-foreground pt-1">
-                        <span className="flex items-center gap-1">
-                          <MapPin className="w-3.5 h-3.5 text-muted-foreground" />
-                          {report.location}
-                        </span>
-                        <span className="flex items-center gap-1">
-                          <Calendar className="w-3.5 h-3.5 text-muted-foreground" />
-                          {new Date(report.reportDate).toLocaleDateString()}
-                        </span>
-                      </div>
-                    </div>
-
-                    {report.photoUrl && (
-                      <img
-                        src={report.photoUrl}
-                        alt="Report evidence"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setModalImage(report.photoUrl!);
-                        }}
-                        className="w-16 h-16 object-cover rounded-xl border border-border hover:opacity-90 transition-opacity cursor-zoom-in"
-                      />
-                    )}
+          {/* How many have been found, from the reports themselves */}
+          {reports.length > 0 && !searchQuery && (
+            <div className="relative mt-5 pb-3">
+              <div className="absolute inset-x-6 bottom-0 h-16 rounded-[28px] bg-[#c9441a]" aria-hidden="true" />
+              <div className="relative overflow-hidden rounded-[28px] bg-[#ff7a45] p-6 text-ink">
+                <div className="flex items-end justify-between gap-4">
+                  <div>
+                    <p className="text-xl font-bold tracking-tight">{t("app.foundTitle", "Found so far")}</p>
+                    <p className="mt-0.5 text-sm">{foundCount} / {reports.length}</p>
                   </div>
+                  <PackageSearch className="h-12 w-12 -rotate-6" strokeWidth={1.5} aria-hidden="true" />
+                </div>
+                <div className="mt-5 flex gap-1.5" aria-hidden="true">
+                  {Array.from({ length: Math.min(reports.length, 12) }, (_, index) => (
+                    <span
+                      key={index}
+                      className={`h-2.5 flex-1 rounded-full ${
+                        index < Math.round((foundCount / reports.length) * Math.min(reports.length, 12)) ? "bg-ink" : "bg-ink/20"
+                      }`}
+                    />
+                  ))}
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* List */}
+          <section className="bento-card mt-5 p-4 sm:p-6">
+            <label className="flex h-14 items-center gap-3 rounded-full bg-secondary px-5 focus-within:ring-2 focus-within:ring-ring">
+              <Search className="h-5 w-5 shrink-0 text-muted-foreground" />
+              <input
+                type="search"
+                value={searchQuery}
+                onChange={handleSearchChange}
+                aria-label={t("myReports.searchPlaceholder", "Search reports...")}
+                placeholder={t("myReports.searchPlaceholder", "Search by ID, name, brand, model, chassis, or IMEI...")}
+                className="w-full min-w-0 bg-transparent placeholder:text-muted-foreground focus:outline-none"
+              />
+              {loading && <Loader2 className="h-5 w-5 shrink-0 animate-spin" />}
+            </label>
+
+            {reports.length > 0 && (
+              <div className="no-scrollbar -mx-4 mt-4 flex gap-2 overflow-x-auto px-4">
+                {filters.map((item) => (
+                  <button
+                    key={item.value}
+                    type="button"
+                    aria-pressed={filter === item.value}
+                    onClick={() => setFilter(item.value)}
+                    className={`h-10 shrink-0 rounded-full px-4 text-sm font-semibold transition-colors ${
+                      filter === item.value ? "bg-primary text-primary-foreground" : "bg-secondary hover:bg-accent"
+                    }`}
+                  >
+                    {item.label}
+                  </button>
                 ))}
               </div>
             )}
-          </div>
 
-          <div className="text-center mt-8">
-            <p className="font-mono text-[11px] text-muted-foreground tracking-wide">
-              updates synced in real-time · verified by yaracheck
-            </p>
-          </div>
-        </section>
+            {loading && reports.length === 0 ? (
+              <p className="py-16 text-center text-muted-foreground">{t("myReports.loadingReports", "Loading your reports...")}</p>
+            ) : shown.length === 0 ? (
+              <div className="flex flex-col items-center px-4 pb-8 pt-12 text-center">
+                <div className="relative h-36 w-56" aria-hidden="true">
+                  <span className="tile-pink absolute left-2 top-4 flex h-28 w-24 -rotate-12 items-center justify-center rounded-3xl"><PawPrint className="h-8 w-8" /></span>
+                  <span className="tile-sky absolute right-2 top-4 flex h-28 w-24 rotate-12 items-center justify-center rounded-3xl"><Car className="h-8 w-8" /></span>
+                  <span className="tile-mint absolute left-1/2 top-0 flex h-32 w-28 -translate-x-1/2 items-center justify-center rounded-3xl shadow-xl"><Smartphone className="h-9 w-9" /></span>
+                </div>
+                <h2 className="mt-6 text-2xl font-bold tracking-tight">{t("myReports.noReportsFound", "No reports found.")}</h2>
+                {!searchQuery && (
+                  <div className="mt-6 flex flex-wrap justify-center gap-2">
+                    <Button asChild size="lg">
+                      <Link to="/submit-report">{t("myReports.submitFirstReport", "Submit your first report")}</Link>
+                    </Button>
+                    {!user && (
+                      <Button asChild size="lg" variant="secondary">
+                        <Link to="/user-auth?tab=track">{t("home.trackExistingCase", "Track existing case")}</Link>
+                      </Button>
+                    )}
+                  </div>
+                )}
+              </div>
+            ) : (
+              <ul className="mt-3 divide-y divide-border">
+                {shown.map((report) => {
+                  const { icon: Icon, tile } = reportLook[kindOf(report)];
+                  return (
+                    <li key={report.id} className="flex items-center gap-4 py-4">
+                      {report.photoUrl ? (
+                        <button type="button" onClick={() => setModalImage(report.photoUrl!)} aria-label={t("app.openPhoto", "Open photo")} className="shrink-0 cursor-zoom-in">
+                          <img src={report.photoUrl} alt="" className="h-14 w-14 rounded-2xl object-cover" />
+                        </button>
+                      ) : (
+                        <span className={`${tile} flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl`}><Icon className="h-6 w-6" /></span>
+                      )}
+                      <button type="button" onClick={() => setSelectedReport(report)} className="flex min-w-0 flex-1 items-center gap-3 rounded-xl text-start">
+                        <span className="min-w-0 flex-1">
+                          <span className="block truncate text-base font-bold">{nameOf(report)}</span>
+                          <span className="mt-0.5 block truncate text-sm text-muted-foreground">
+                            {new Date(report.reportDate).toLocaleDateString()} · {report.location}
+                          </span>
+                        </span>
+                        <span className={`${statusTile(report.status)} rounded-full px-3 py-1 text-xs font-bold capitalize`}>{report.status}</span>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+          </section>
+        </div>
       </main>
 
       {/* DETAILS MODAL */}
       {selectedReport && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs animate-in fade-in duration-200">
-          <div className="bg-white w-full max-w-xl rounded-3xl p-6 sm:p-8 shadow-2xl border border-border relative max-h-[90vh] overflow-y-auto">
+          <div className="bg-card w-full max-w-xl rounded-[32px] p-6 sm:p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto">
             {/* Close Button */}
             <button
               onClick={() => setSelectedReport(null)}
@@ -218,17 +240,11 @@ const MyReports = () => {
 
             {/* Modal Header */}
             <div className="flex items-center gap-3 mb-6">
-              <span className="font-mono text-xs font-bold bg-[#2158D9]/10 text-[#2158D9] px-3 py-1 rounded-md">
+              <span className="rounded-full bg-secondary px-3 py-1 font-mono text-xs font-bold">
                 {selectedReport.id}
               </span>
               <span
-                className={`text-xs font-medium px-3 py-1 rounded-full capitalize ${
-                  selectedReport.status === "found"
-                    ? "bg-green-100 text-green-700"
-                    : selectedReport.status === "verified"
-                    ? "bg-blue-100 text-blue-700"
-                    : "bg-amber-100 text-amber-700"
-                }`}
+                className={`text-xs font-medium px-3 py-1 rounded-full capitalize ${statusTile(selectedReport.status)}`}
               >
                 {selectedReport.status}
               </span>
@@ -256,7 +272,7 @@ const MyReports = () => {
 
             {/* Details Grid */}
             <div className="space-y-4 text-sm">
-              <div className="grid grid-cols-2 gap-4 bg-background/60 p-4 rounded-2xl">
+              <div className="grid grid-cols-2 gap-4 bg-secondary p-4 rounded-2xl">
                 <div>
                   <span className="block text-xs text-muted-foreground font-medium">
                     Location
@@ -338,7 +354,7 @@ const MyReports = () => {
               )}
 
               {/* Description */}
-              <div className="bg-white border border-border p-4 rounded-2xl space-y-1">
+              <div className="bg-secondary p-4 rounded-2xl space-y-1">
                 <span className="text-xs text-muted-foreground font-medium block">
                   Description
                 </span>
@@ -348,13 +364,13 @@ const MyReports = () => {
               </div>
 
               {/* Contact Info */}
-              <div className="flex items-center gap-3 bg-gradient-to-r from-blue-500/10 via-indigo-500/10 to-purple-500/10 border border-[#2158D9]/10 p-4 rounded-2xl text-[#2158D9]">
+              <div className="flex items-center gap-3 tile-lavender p-4 rounded-2xl">
                 <Phone className="w-5 h-5 shrink-0" />
                 <div>
-                  <span className="block text-xs font-semibold uppercase tracking-wider opacity-70">
+                  <span className="block text-sm font-semibold opacity-70">
                     Contact Information
                   </span>
-                  <span className="font-medium text-sm text-foreground">
+                  <span className="font-semibold text-sm">
                     {selectedReport.contact || "N/A"}
                   </span>
                 </div>
@@ -365,7 +381,7 @@ const MyReports = () => {
             <div className="mt-8 pt-4 border-t border-border flex justify-end">
               <button
                 onClick={() => setSelectedReport(null)}
-                className="px-6 py-2.5 rounded-xl bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/80 transition-colors"
+                className="h-12 px-7 rounded-full bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/80 transition-colors"
               >
                 Close
               </button>
