@@ -69,7 +69,10 @@ const UserSignupForm = ({
 
     setIsLoading(true);
     try {
-      const redirectUrl = `${window.location.origin}/`;
+      const siteUrl = (
+        import.meta.env.VITE_SITE_URL || "https://www.yaracheck.com"
+      ).replace(/\/+$/, "");
+      const redirectUrl = `${siteUrl}/`;
       console.log(
         "🛠️ [Signup] Calling supabase.auth.signUp with redirect URL:",
         redirectUrl

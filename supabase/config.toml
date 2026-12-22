@@ -10,6 +10,11 @@ max_rows = 1000
 [db]
 port = 54322
 
+[auth]
+enabled = true
+site_url = "https://www.yaracheck.com"
+additional_redirect_urls = ["https://www.yaracheck.com/**", "https://yaracheck.com/**"]
+
 [studio]
 enabled = true
 port = 54323
