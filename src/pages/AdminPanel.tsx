@@ -101,17 +101,17 @@ const AdminPanel = () => {
   const tabClass = (tab: string) =>
     `flex flex-shrink-0 sm:flex-shrink snap-start w-[94px] sm:w-auto flex-col items-center justify-center gap-1 sm:gap-1.5 h-auto py-2.5 sm:py-3 px-1.5 sm:px-2 text-[11px] sm:text-xs font-medium leading-tight rounded-lg transition-colors font-sans ${
       activeTab === tab
-        ? "bg-[#0B1220] text-[#F1F0EC] hover:bg-[#0B1220] hover:brightness-110"
-        : "text-[#0B1220]/70 hover:bg-[#0B1220]/[0.05]"
+        ? "bg-primary text-primary-foreground hover:bg-primary hover:brightness-110"
+        : "text-muted-foreground hover:bg-primary/[0.05]"
     }`;
 
   if (loading || isLoading) {
     return (
-      <div className="min-h-screen flex flex-col bg-[#F1F0EC] font-sans overflow-x-hidden">
+      <div className="min-h-screen flex flex-col bg-background font-sans overflow-x-hidden">
         <main className="flex-1 yaracheck-container py-8 flex items-center justify-center">
           <div className="text-center px-4">
             <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#0B1220] mx-auto mb-4"></div>
-            <p className="text-[#0B1220]/60">Loading admin panel...</p>
+            <p className="text-muted-foreground">Loading admin panel...</p>
           </div>
         </main>
 
@@ -121,21 +121,21 @@ const AdminPanel = () => {
 
   if (error) {
     return (
-      <div className="min-h-screen flex flex-col bg-[#F1F0EC] font-sans overflow-x-hidden">
+      <div className="min-h-screen flex flex-col bg-background font-sans overflow-x-hidden">
         <main className="flex-1 yaracheck-container py-8 flex items-center justify-center">
           <div className="text-center px-4">
             <p className="text-[#B3261E] mb-4">{error}</p>
             <div className="flex flex-wrap justify-center gap-4">
               <Button
                 onClick={() => window.location.reload()}
-                className="bg-[#FF5A36] hover:brightness-95 text-white font-sans font-semibold"
+                className="bg-primary hover:brightness-95 text-primary-foreground font-sans font-semibold"
               >
                 Retry
               </Button>
               <Button
                 onClick={() => navigate("/verify")}
                 variant="outline"
-                className="border-[#0B1220]/20 text-[#0B1220]/70 hover:bg-[#0B1220]/[0.05]"
+                className="border-border text-muted-foreground hover:bg-primary/[0.05]"
               >
                 Back to Login
               </Button>
@@ -149,7 +149,7 @@ const AdminPanel = () => {
 
   if (!adminProfile) {
     return (
-      <div className="min-h-screen flex flex-col bg-[#F1F0EC] font-sans overflow-x-hidden">
+      <div className="min-h-screen flex flex-col bg-background font-sans overflow-x-hidden">
         <main className="flex-1 yaracheck-container py-8 flex items-center justify-center">
           <div className="text-center px-4">
             <p className="text-[#B3261E] mb-4">
@@ -157,7 +157,7 @@ const AdminPanel = () => {
             </p>
             <Button
               onClick={() => navigate("/verify")}
-              className="mt-4 bg-[#FF5A36] hover:brightness-95 text-white font-sans font-semibold"
+              className="mt-4 bg-primary hover:brightness-95 text-primary-foreground font-sans font-semibold"
             >
               Return to Login
             </Button>
@@ -199,20 +199,20 @@ const AdminPanel = () => {
     adminProfile?.permissions?.can_view_assets;
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F1F0EC] font-sans overflow-x-hidden w-full">
+    <div className="min-h-screen flex flex-col bg-background font-sans overflow-x-hidden w-full">
       <main className="flex-1 yaracheck-container py-6 md:py-8 px-3 sm:px-6 lg:px-8 w-full max-w-full overflow-x-hidden">
         <div className="max-w-5xl mx-auto space-y-6 md:space-y-8 w-full min-w-0">
           {/* Header Section with Responsive Layout */}
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-white p-4 sm:p-6 rounded-xl border border-[#0B1220]/10 shadow-sm w-full min-w-0 overflow-hidden">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-white p-4 sm:p-6 rounded-xl border border-border shadow-sm w-full min-w-0 overflow-hidden">
             <div className="min-w-0 flex-1">
-              <h1 className="text-2xl sm:text-3xl font-semibold text-[#0B1220] flex items-center gap-2 font-sans truncate">
-                <Shield className="h-7 w-7 sm:h-8 sm:w-8 text-[#0B1220] flex-shrink-0" />
+              <h1 className="text-2xl sm:text-3xl font-semibold text-foreground flex items-center gap-2 font-sans truncate">
+                <Shield className="h-7 w-7 sm:h-8 sm:w-8 text-foreground flex-shrink-0" />
                 <span className="truncate">Admin Panel</span>
               </h1>
-              <p className="text-sm sm:text-base text-[#0B1220]/60 mt-1 truncate">
+              <p className="text-sm sm:text-base text-muted-foreground mt-1 truncate">
                 Welcome, {adminProfile?.first_name || "Admin"}{" "}
                 {adminProfile?.last_name || "User"}{" "}
-                <span className="font-['IBM_Plex_Mono'] text-xs uppercase tracking-wider text-[#0B1220]/50">
+                <span className="font-['IBM_Plex_Mono'] text-xs uppercase tracking-wider text-muted-foreground">
                   ({adminRoleDisplay})
                 </span>
               </p>
@@ -220,7 +220,7 @@ const AdminPanel = () => {
             <Button
               onClick={handleLogout}
               variant="outline"
-              className="flex items-center justify-center gap-2 w-full sm:w-auto border-[#0B1220]/20 text-[#0B1220]/70 hover:bg-[#0B1220]/[0.05] shrink-0"
+              className="flex items-center justify-center gap-2 w-full sm:w-auto border-border text-muted-foreground hover:bg-primary/[0.05] shrink-0"
             >
               <LogOut className="h-4 w-4 shrink-0" />
               <span>Logout</span>
@@ -229,7 +229,7 @@ const AdminPanel = () => {
 
           <div className="space-y-6 w-full min-w-0">
             {/* Responsive Navigation Grid */}
-            <div className="flex overflow-x-auto snap-x snap-mandatory gap-1.5 -mx-2 px-2 py-2 sm:mx-0 sm:px-3 sm:py-3 sm:overflow-visible sm:grid sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 sm:gap-2 bg-white rounded-xl border border-[#0B1220]/10 shadow-sm w-full max-w-full">
+            <div className="flex overflow-x-auto snap-x snap-mandatory gap-1.5 -mx-2 px-2 py-2 sm:mx-0 sm:px-3 sm:py-3 sm:overflow-visible sm:grid sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 sm:gap-2 bg-white rounded-xl border border-border shadow-sm w-full max-w-full">
               <Button
                 variant={activeTab === "dashboard" ? "default" : "ghost"}
                 onClick={() => setActiveTab("dashboard")}
@@ -425,38 +425,38 @@ const AdminPanel = () => {
                 <div className="space-y-6 w-full min-w-0">
                   <PasswordChangeForm />
 
-                  <Card className="border-[#0B1220]/10 w-full overflow-hidden">
-                    <CardHeader className="border-b border-[#0B1220]/10">
-                      <CardTitle className="font-sans font-semibold text-[#0B1220]">
+                  <Card className="border-border w-full overflow-hidden">
+                    <CardHeader className="border-b border-border">
+                      <CardTitle className="font-sans font-semibold text-foreground">
                         Profile Information
                       </CardTitle>
                     </CardHeader>
                     <CardContent className="overflow-hidden">
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm text-[#0B1220]/70 font-sans min-w-0">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm text-muted-foreground font-sans min-w-0">
                         <div className="break-words">
-                          <strong className="text-[#0B1220]">Name:</strong>{" "}
+                          <strong className="text-foreground">Name:</strong>{" "}
                           {adminProfile?.first_name || "Admin"}{" "}
                           {adminProfile?.last_name || "User"}
                         </div>
                         <div className="break-words">
-                          <strong className="text-[#0B1220]">Email:</strong>{" "}
+                          <strong className="text-foreground">Email:</strong>{" "}
                           <span className="font-['IBM_Plex_Mono'] break-all">
                             {adminProfile?.email || user?.email}
                           </span>
                         </div>
                         <div className="break-words">
-                          <strong className="text-[#0B1220]">Role:</strong>{" "}
+                          <strong className="text-foreground">Role:</strong>{" "}
                           <span className="font-['IBM_Plex_Mono'] text-xs uppercase tracking-wider">
                             {adminRoleDisplay}
                           </span>
                         </div>
                         <div className="break-words">
-                          <strong className="text-[#0B1220]">Country:</strong>{" "}
+                          <strong className="text-foreground">Country:</strong>{" "}
                           {adminProfile?.country?.name || "Not assigned"}
                         </div>
                         {adminProfile?.province && (
                           <div className="break-words">
-                            <strong className="text-[#0B1220]">
+                            <strong className="text-foreground">
                               Province:
                             </strong>{" "}
                             {adminProfile.province.name}

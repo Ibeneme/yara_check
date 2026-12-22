@@ -30,7 +30,12 @@
     "privacyPolicy": "Datenschutzrichtlinie",
     "termsOfService": "Nutzungsbedingungen",
     "cookiePolicy": "Cookie-Richtlinie",
-    "description": "Menschen dabei helfen, mit ihren verlorenen Gegenständen und vermissten Angehörigen durch unser umfassendes Tracking-System wieder vereint zu werden."
+    "description": "Menschen dabei helfen, mit ihren verlorenen Gegenständen und vermissten Angehörigen durch unser umfassendes Tracking-System wieder vereint zu werden.",
+    "tagline": "Globales Verifizierungsregister",
+    "platform": "Plattform",
+    "reportCategories": "Kategorien",
+    "legal": "Rechtliches",
+    "systemsOperational": "Alle Systeme betriebsbereit"
   },
   "auth": {
     "signIn": "Anmelden",
@@ -66,7 +71,13 @@
     "household": "Haushaltsgegenstände",
     "householdDesc": "Gestohlene oder verlorene Haushaltsgegenstände melden",
     "personal": "Persönliche Gegenstände",
-    "personalDesc": "Gestohlene oder verlorene persönliche Gegenstände melden"
+    "personalDesc": "Gestohlene oder verlorene persönliche Gegenstände melden",
+    "instantTrackingBadge": "Sofortiger Tracking-Code",
+    "regionalPricingNote": "*Regionale Preise je nach Land",
+    "missingPet": "Vermisstes Haustier",
+    "missingPetDesc": "Melde ein vermisstes Haustier, um es schneller wiederzufinden.",
+    "whatToExpect": "Was dich erwartet",
+    "startReport": "Meldung starten"
   },
   "verification": {
     "title": "Verifizieren Sie vor dem Kauf oder der Adoption",
@@ -78,7 +89,14 @@
     "missingPets": "Vermisste Haustiere",
     "hackedAccount": "Gehacktes Konto",
     "photoSearch": "Fotosuche",
-    "businessReputation": "Unternehmensreputation"
+    "businessReputation": "Unternehmensreputation",
+    "registryBadge": "Sicheres Systemregister",
+    "checkAccount": "Konto prüfen",
+    "checkReputation": "Reputation prüfen",
+    "flaggedRecord": "MARKIERTER EINTRAG GEFUNDEN",
+    "statusConfidential": "Status: Vertraulich",
+    "statusActiveFlag": "Status: Aktive Warnung",
+    "statusClear": "Status: Unauffällig"
   },
   "support": {
     "title": "Support-Center",
@@ -134,7 +152,10 @@
       "missing": "Vermisst",
       "found": "Gefunden",
       "pending": "Ausstehend"
-    }
+    },
+    "caseTracking": "Fallverfolgung",
+    "heroTitle": "Deine Meldungen verfolgen",
+    "heroSubtitle": "Sieh, durchsuche und verwalte alle eingereichten Meldungen sicher in Echtzeit."
   },
   "personalReport": {
     "title": "Gestohlene persönliche Gegenstände melden",
@@ -206,5 +227,63 @@
     "next": "Weiter",
     "close": "Schließen",
     "save": "Speichern"
+  },
+  "hero": {
+    "titlePart1": "Melden. Verfolgen.",
+    "titlePart2": "Zurückbekommen.",
+    "subtitle": "Prüfe vor dem Kauf jede IMEI, FIN oder jedes Konto — oder reiche eine Meldung mit sofortigem Tracking-Code ein.",
+    "searchPlaceholder": "IMEI, Seriennummer, FIN oder E-Mail eingeben...",
+    "verifyButton": "Jetzt prüfen",
+    "primaryCta": "Dringend melden",
+    "searchSubtext": "Sauber · Markiert · Gestohlen in <2s"
+  },
+  "home": {
+    "countriesActive": "Aktive Länder",
+    "globalRegistryActive": "Globales Register Aktiv",
+    "trackExistingCase": "Fall verfolgen",
+    "quickActions": "Schnellaktionen",
+    "verify": "Prüfen",
+    "report": "Melden",
+    "checkDeviceImei": "Geräte-IMEI prüfen",
+    "devicesIndexed": "gemeldete(s) Gerät(e)",
+    "checkAccountRep": "Konto & Reputation prüfen",
+    "flaggedRecords": "markierte(r) Eintrag/Einträge",
+    "fileStolenDevice": "Gestohlenes Gerät melden",
+    "instantImeiAlert": "Sofortige globale IMEI-Warnung",
+    "reportMissingPet": "Vermisstes Haustier melden",
+    "freeBroadcast": "Kostenlose Community-Meldung",
+    "openFullVerifier": "Vollständige Prüfung öffnen",
+    "viewAllReportTypes": "Alle 8 Meldearten anzeigen",
+    "indexedCases": "Indexierte Fälle",
+    "acrossRegistries": "Über 7+ Prüfregister hinweg",
+    "welcome": "Willkommen bei YaraCheck",
+    "communityVerification": "Community-Verifizierung",
+    "liveSync": "Live-Synchronisierung",
+    "verifyNow": "Jetzt prüfen",
+    "trackingNotice": "Jede Meldung erhält einen eindeutigen Tracking-Code für sichere anonyme Hinweise.",
+    "registryOnline": "Register Online",
+    "realtimeDbActive": "Echtzeit-Datenbank aktiv",
+    "selectCategory": "Wähle eine Kategorie für deine Meldung",
+    "allTypes": "Alle",
+    "categories": "Kategorien",
+    "featured": "beliebt",
+    "globalSafetyRegistry": "Globales Register für Diebstahl & Sicherheit",
+    "countriesConnected": "Verbundene Länder",
+    "quickAccess": "Schnellzugriff",
+    "householdPersonal": "Haushalt & Persönliches",
+    "householdPersonalDesc": "Elektronik, Schmuck & Wertsachen",
+    "liveAssistance": "Live-Hilfe",
+    "contactSupport": "Support kontaktieren",
+    "helpLiveChat": "24/7 Hilfe & Live-Chat",
+    "deviceChip": "Geräte-IMEI",
+    "vehicleChip": "Fahrzeug-FIN",
+    "accountChip": "Betrugskonto",
+    "trackingChip": "Tracking-Code"
+  },
+  "forms": {
+    "backToReports": "Zurück zu den Kategorien",
+    "submitReport": "Meldung absenden",
+    "submitting": "Wird gesendet...",
+    "uploadPhoto": "Foto hochladen"
   }
 }

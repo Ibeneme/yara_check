@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Link, NavLink } from "react-router-dom";
+import { Link, NavLink, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import {
@@ -11,239 +11,249 @@ import {
   CheckCircle,
   HelpCircle,
   ShieldCheck,
+  User,
 } from "lucide-react";
 import LanguageSwitcher from "./LanguageSwitcher";
+import ThemeToggle from "./ThemeToggle";
+import { useAuth } from "@/contexts/AuthContext";
 import yaraimage from "../../public/yara.png";
 
 const Header = () => {
   const { t } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
+  const { user, isAdmin, logout } = useAuth();
+  const navigate = useNavigate();
 
-  // Placeholder state/handlers — replace with your AuthContext or state management hook
-  const user = null;
-  const isAdmin = false;
+  const handleAdminClick = () => {
+    setIsOpen(false);
+    navigate("/admin");
+  };
 
-  const handleAdminClick = () => {};
-  const handleLoginClick = () => {};
-  const handleSignOut = () => {};
+  const handleLoginClick = () => {
+    setIsOpen(false);
+    navigate("/user-auth");
+  };
+
+  const handleAdminLoginClick = () => {
+    setIsOpen(false);
+    navigate("/admin-login");
+  };
+
+  const handleSignOut = async () => {
+    setIsOpen(false);
+    await logout();
+  };
 
   const navLinkClasses = ({ isActive }: { isActive: boolean }) =>
-    `flex items-center gap-1.5 lg:gap-2 px-2.5 xl:px-3.5 py-1.5 xl:py-2 rounded-full text-xs xl:text-sm font-medium transition-all duration-200 shrink-0 ${
+    `flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs xl:text-sm font-medium transition-all duration-200 shrink-0 ${
       isActive
-        ? "bg-[#0B1220] text-white shadow-xs"
-        : "text-[#0B1220]/75 hover:text-[#0B1220] hover:bg-white/80"
+        ? "bg-primary text-primary-foreground shadow-sm"
+        : "text-muted-foreground hover:text-foreground hover:bg-secondary"
     }`;
 
   const mobileNavLinkClasses = ({ isActive }: { isActive: boolean }) =>
-    `flex items-center gap-3.5 px-4 py-3 rounded-2xl text-base font-medium transition-all duration-200 ${
+    `flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-medium transition-all duration-200 ${
       isActive
-        ? "bg-[#0B1220] text-white shadow-md font-semibold"
-        : "text-[#0B1220]/80 hover:bg-white/80 active:bg-white/60"
+        ? "bg-primary text-primary-foreground shadow-sm"
+        : "text-muted-foreground hover:text-foreground hover:bg-secondary"
     }`;
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-[#0B1220]/10 bg-[#F1F0EC]/85 backdrop-blur-md transition-all">
+    <header className="sticky top-0 z-50 w-full border-b border-border/60 bg-background/80 backdrop-blur-xl transition-colors duration-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 sm:h-20 gap-2 sm:gap-4">
-          {/* Logo Section */}
+        <div className="flex items-center justify-between h-16 sm:h-[72px] gap-3">
+          {/* Logo */}
           <Link
             to="/"
-            className="flex items-center gap-2 sm:gap-3 group focus:outline-none rounded-xl transition-transform active:scale-95 shrink-0"
+            className="flex items-center gap-2.5 group focus:outline-none shrink-0"
           >
-            <div className="relative flex items-center justify-center p-1.5 sm:p-2 rounded-xl sm:rounded-2xl shadow-xs border border-white/10 group-hover:shadow-md transition-all">
+            <div className="flex items-center justify-center w-9 h-9 rounded-2xl bg-card border border-border/80 shadow-xs group-hover:scale-105 transition-transform">
               <img
                 src={yaraimage}
                 alt="YaraCheck"
-                className="w-6 h-6 sm:w-8 sm:h-8 object-contain"
+                className="w-5 h-5 object-contain"
               />
             </div>
             <div className="flex flex-col">
-              <span className="font-display text-lg sm:text-xl font-bold text-[#0B1220] tracking-tight leading-none sm:leading-normal">
+              <span className="text-base sm:text-lg font-semibold text-foreground tracking-tight leading-none">
                 YaraCheck
               </span>
-              <span className="font-mono text-[8px] sm:text-[9px] font-bold tracking-widest text-[#FF5A36] uppercase mt-0.5 sm:mt-0">
-                VERIFY • REPORT
+              <span className="text-[10px] font-medium text-muted-foreground tracking-wide mt-0.5">
+                Verify · Report
               </span>
             </div>
           </Link>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1 bg-white/50 p-1 xl:p-1.5 rounded-full border border-[#0B1220]/10 shadow-xs shrink-0">
-            <NavLink to="/submit-report" className={navLinkClasses}>
-              <FileText className="w-3.5 h-3.5 xl:w-4 xl:h-4 text-[#FF5A36] shrink-0" />
-              <span className="whitespace-nowrap">
-                {t("header.submitReport", "Submit Report")}
-              </span>
+          {/* Desktop Segmented Navigation */}
+          <nav className="hidden lg:flex items-center gap-1 bg-card p-1.5 rounded-full border border-border/80 shadow-[0_2px_10px_rgba(0,0,0,0.03)] dark:shadow-none">
+            <NavLink to="/verify-item" className={navLinkClasses}>
+              <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
+              <span>{t("header.verifyItem", "Verify Item")}</span>
             </NavLink>
 
-            <NavLink to="/verify-item" className={navLinkClasses}>
-              <ShieldCheck className="w-3.5 h-3.5 xl:w-4 xl:h-4 text-[#2158D9] shrink-0" />
-              <span className="whitespace-nowrap">
-                {t("header.verifyItem", "Verify Item")}
-              </span>
+            <NavLink to="/submit-report" className={navLinkClasses}>
+              <FileText className="w-3.5 h-3.5 shrink-0" />
+              <span>{t("header.submitReport", "Submit Report")}</span>
             </NavLink>
 
             <NavLink to="/my-reports" className={navLinkClasses}>
-              <CheckCircle className="w-3.5 h-3.5 xl:w-4 xl:h-4 text-[#1BA672] shrink-0" />
-              <span className="whitespace-nowrap">
-                {t("header.trackReports", "Track Reports")}
-              </span>
+              <CheckCircle className="w-3.5 h-3.5 shrink-0" />
+              <span>{t("header.myReports", "My Reports")}</span>
             </NavLink>
 
             <NavLink to="/support" className={navLinkClasses}>
-              <HelpCircle className="w-3.5 h-3.5 xl:w-4 xl:h-4 text-[#E5A910] shrink-0" />
-              <span className="whitespace-nowrap">
-                {t("header.support", "Support")}
-              </span>
+              <HelpCircle className="w-3.5 h-3.5 shrink-0" />
+              <span>{t("header.support", "Support")}</span>
             </NavLink>
-
-            <div className="h-4 w-[1px] bg-[#0B1220]/15 mx-0.5 xl:mx-1 shrink-0" />
-
-            <div className="px-0.5 xl:px-1 shrink-0">
-              <LanguageSwitcher />
-            </div>
           </nav>
 
-          {/* Desktop Auth Actions */}
-          <div className="hidden lg:flex items-center gap-2 xl:gap-3 shrink-0">
-            {user && isAdmin ? (
-              <>
-                <Button
-                  onClick={handleAdminClick}
-                  className="bg-[#0B1220] hover:bg-black text-white text-xs font-semibold rounded-full px-4 xl:px-5 py-2 transition-all shadow-xs whitespace-nowrap"
-                >
-                  <Shield className="w-3.5 h-3.5 xl:w-4 xl:h-4 mr-1.5 text-[#FF5A36]" />
-                  <span>{t("header.adminPanel", "Admin Panel")}</span>
-                </Button>
+          {/* Desktop Right Controls */}
+          <div className="hidden lg:flex items-center gap-2 shrink-0">
+            <ThemeToggle />
+            <LanguageSwitcher />
 
+            {user ? (
+              <>
+                {isAdmin && (
+                  <Button
+                    size="sm"
+                    onClick={handleAdminClick}
+                    className="rounded-full text-xs px-4"
+                  >
+                    <Shield className="w-3.5 h-3.5" />
+                    <span>{t("header.adminPanel", "Admin")}</span>
+                  </Button>
+                )}
                 <Button
+                  size="sm"
                   variant="outline"
                   onClick={handleSignOut}
-                  className="border-[#0B1220]/20 text-[#0B1220] hover:bg-rose-50 hover:text-rose-600 hover:border-rose-200 rounded-full text-xs font-semibold px-3.5 xl:px-4 transition-colors whitespace-nowrap"
+                  className="rounded-full text-xs px-3.5"
                 >
-                  <LogOut className="w-3.5 h-3.5 mr-1.5" />
+                  <LogOut className="w-3.5 h-3.5" />
                   <span>{t("header.signOut", "Sign Out")}</span>
                 </Button>
               </>
             ) : (
-              <Button
-                onClick={handleLoginClick}
-                className="bg-[#FF5A36] hover:bg-[#FF5A36]/90 text-white text-xs font-semibold rounded-full px-4 xl:px-6 py-2 transition-all shadow-md shadow-[#FF5A36]/20 whitespace-nowrap"
-              >
-                <Shield className="w-3.5 h-3.5 xl:w-4 xl:h-4 mr-1.5" />
-                <span>{t("header.adminLogin", "Admin Login")}</span>
-              </Button>
+              <>
+                <Button
+                  size="sm"
+                  variant="ghost"
+                  onClick={handleLoginClick}
+                  className="rounded-full text-xs px-3.5 text-muted-foreground hover:text-foreground"
+                >
+                  <User className="w-3.5 h-3.5" />
+                  <span>{t("header.signIn", "Sign In")}</span>
+                </Button>
+                <Button
+                  size="sm"
+                  onClick={handleAdminLoginClick}
+                  className="rounded-full text-xs px-4"
+                >
+                  <Shield className="w-3.5 h-3.5" />
+                  <span>{t("header.adminLogin", "Admin")}</span>
+                </Button>
+              </>
             )}
           </div>
 
-          {/* Mobile Menu Toggle & Language Switcher */}
-          <div className="flex lg:hidden items-center gap-1.5 sm:gap-2">
+          {/* Mobile Controls */}
+          <div className="flex lg:hidden items-center gap-2">
+            <ThemeToggle />
             <LanguageSwitcher />
             <Button
               variant="ghost"
               size="icon"
               onClick={() => setIsOpen(!isOpen)}
-              className="rounded-xl text-[#0B1220] hover:bg-white/70 h-9 w-9 sm:h-10 sm:w-10 focus:outline-none"
+              className="rounded-full h-9 w-9 bg-card border border-border/70"
               aria-label="Toggle Navigation Menu"
             >
               {isOpen ? (
-                <X className="w-5 h-5 sm:w-6 sm:h-6 text-[#FF5A36]" />
+                <X className="w-4 h-4 text-foreground" />
               ) : (
-                <Menu className="w-5 h-5 sm:w-6 sm:h-6 text-[#0B1220]" />
+                <Menu className="w-4 h-4 text-foreground" />
               )}
             </Button>
           </div>
         </div>
       </div>
 
-      {/* Mobile Menu Drawer (Scrollable overlay with safe max height) */}
+      {/* Mobile Drawer */}
       {isOpen && (
-        <div className="lg:hidden border-t border-[#0B1220]/10 bg-[#F1F0EC] backdrop-blur-xl transition-all animate-in slide-in-from-top-2 duration-200 max-h-[calc(100vh-4rem)] overflow-y-auto">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 py-5 sm:py-6 space-y-5 sm:space-y-6">
-            <div className="flex flex-col space-y-1.5 sm:space-y-2">
-              <NavLink
-                to="/submit-report"
-                onClick={() => setIsOpen(false)}
-                className={mobileNavLinkClasses}
-              >
-                <FileText className="w-5 h-5 text-[#FF5A36] shrink-0" />
-                <span>{t("header.submitReport", "Submit Report")}</span>
-              </NavLink>
+        <div className="lg:hidden border-t border-border/60 bg-card/95 backdrop-blur-xl px-4 py-4 space-y-2 shadow-lg">
+          <NavLink
+            to="/verify-item"
+            className={mobileNavLinkClasses}
+            onClick={() => setIsOpen(false)}
+          >
+            <ShieldCheck className="w-4 h-4" />
+            <span>{t("header.verifyItem", "Verify Item")}</span>
+          </NavLink>
+          <NavLink
+            to="/submit-report"
+            className={mobileNavLinkClasses}
+            onClick={() => setIsOpen(false)}
+          >
+            <FileText className="w-4 h-4" />
+            <span>{t("header.submitReport", "Submit Report")}</span>
+          </NavLink>
+          <NavLink
+            to="/my-reports"
+            className={mobileNavLinkClasses}
+            onClick={() => setIsOpen(false)}
+          >
+            <CheckCircle className="w-4 h-4" />
+            <span>{t("header.trackReports", "Track Reports")}</span>
+          </NavLink>
+          <NavLink
+            to="/support"
+            className={mobileNavLinkClasses}
+            onClick={() => setIsOpen(false)}
+          >
+            <HelpCircle className="w-4 h-4" />
+            <span>{t("header.support", "Support")}</span>
+          </NavLink>
 
-              <NavLink
-                to="/verify-item"
-                onClick={() => setIsOpen(false)}
-                className={mobileNavLinkClasses}
-              >
-                <ShieldCheck className="w-5 h-5 text-[#2158D9] shrink-0" />
-                <span>{t("header.verifyItem", "Verify Item")}</span>
-              </NavLink>
-
-              <NavLink
-                to="/my-reports"
-                onClick={() => setIsOpen(false)}
-                className={mobileNavLinkClasses}
-              >
-                <CheckCircle className="w-5 h-5 text-[#1BA672] shrink-0" />
-                <div className="flex flex-col">
-                  <span>{t("header.trackReports", "Track Reports")}</span>
-                  <span className="font-mono text-[11px] text-[#0B1220]/50 font-normal">
-                    tracking code required
-                  </span>
-                </div>
-              </NavLink>
-
-              <NavLink
-                to="/support"
-                onClick={() => setIsOpen(false)}
-                className={mobileNavLinkClasses}
-              >
-                <HelpCircle className="w-5 h-5 text-[#E5A910] shrink-0" />
-                <span>{t("header.support", "Support")}</span>
-              </NavLink>
-            </div>
-
-            <div className="h-[1px] bg-[#0B1220]/10 w-full" />
-
-            <div className="pt-1 flex flex-col gap-2.5 sm:gap-3">
-              {user && isAdmin ? (
-                <>
+          <div className="bento-divider my-3 pt-3 flex flex-col gap-2">
+            {user ? (
+              <>
+                {isAdmin && (
                   <Button
-                    onClick={() => {
-                      setIsOpen(false);
-                      handleAdminClick();
-                    }}
-                    className="w-full h-11 sm:h-12 bg-[#0B1220] text-white font-semibold rounded-full shadow-md text-sm sm:text-base"
+                    onClick={handleAdminClick}
+                    className="w-full rounded-full"
                   >
-                    <Shield className="w-4 h-4 sm:w-5 sm:h-5 mr-2 text-[#FF5A36]" />
+                    <Shield className="w-4 h-4" />
                     <span>{t("header.adminPanel", "Admin Panel")}</span>
                   </Button>
-
-                  <Button
-                    variant="outline"
-                    onClick={() => {
-                      setIsOpen(false);
-                      handleSignOut();
-                    }}
-                    className="w-full h-11 sm:h-12 border-[#0B1220]/20 text-[#0B1220] hover:bg-rose-50 hover:text-rose-600 rounded-full font-semibold text-sm sm:text-base"
-                  >
-                    <LogOut className="w-4 h-4 sm:w-5 sm:h-5 mr-2" />
-                    <span>{t("header.signOut", "Sign Out")}</span>
-                  </Button>
-                </>
-              ) : (
+                )}
                 <Button
-                  onClick={() => {
-                    setIsOpen(false);
-                    handleLoginClick();
-                  }}
-                  className="w-full h-11 sm:h-12 bg-[#FF5A36] text-white font-semibold rounded-full shadow-md shadow-[#FF5A36]/20 text-sm sm:text-base"
+                  variant="outline"
+                  onClick={handleSignOut}
+                  className="w-full rounded-full"
                 >
-                  <Shield className="w-4 h-4 sm:w-5 sm:h-5 mr-2" />
-                  <span>{t("header.adminLogin", "Admin Login")}</span>
+                  <LogOut className="w-4 h-4" />
+                  <span>{t("header.signOut", "Sign Out")}</span>
                 </Button>
-              )}
-            </div>
+              </>
+            ) : (
+              <div className="grid grid-cols-2 gap-2">
+                <Button
+                  variant="outline"
+                  onClick={handleLoginClick}
+                  className="w-full rounded-full"
+                >
+                  <User className="w-4 h-4" />
+                  <span>{t("header.signIn", "Sign In")}</span>
+                </Button>
+                <Button
+                  onClick={handleAdminLoginClick}
+                  className="w-full rounded-full"
+                >
+                  <Shield className="w-4 h-4" />
+                  <span>{t("header.adminLogin", "Admin")}</span>
+                </Button>
+              </div>
+            )}
           </div>
         </div>
       )}

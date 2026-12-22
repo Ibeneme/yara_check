@@ -195,12 +195,12 @@ const AccountReportForm = () => {
           uploadedScreenshot.name
         }`;
         const { data: uploadData, error: uploadError } = await supabase.storage
-          .from("reports")
+          .from("yaracheck")
           .upload(fileName, uploadedScreenshot);
 
         if (!uploadError) {
           const { data: urlData } = supabase.storage
-            .from("reports")
+            .from("yaracheck")
             .getPublicUrl(fileName);
           imageUrl = urlData.publicUrl;
         }

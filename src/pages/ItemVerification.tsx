@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useSearchParams } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -19,7 +20,9 @@ import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/hooks/use-toast";
 
 const ItemVerification = () => {
-  const [searchQuery, setSearchQuery] = useState("");
+  const [searchParams] = useSearchParams();
+  const initialQuery = searchParams.get("q") || "";
+  const [searchQuery, setSearchQuery] = useState(initialQuery);
   const [isSearching, setIsSearching] = useState(false);
   const [searchResult, setSearchResult] = useState<{
     found: boolean;
@@ -35,6 +38,10 @@ const ItemVerification = () => {
     if (mainContent) {
       mainContent.scrollIntoView({ behavior: "smooth", block: "start" });
     }
+    if (initialQuery.trim()) {
+      handleItemSearch();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const handleTabChange = () => {
@@ -463,48 +470,46 @@ const ItemVerification = () => {
   };
 
   const tabTriggerClass =
-    "bg-white text-slate-700 border-2 border-slate-100 data-[state=active]:bg-gradient-to-r data-[state=active]:from-indigo-600 data-[state=active]:via-purple-600 data-[state=active]:to-pink-500 data-[state=active]:bg-[length:200%_200%] data-[state=active]:animate-gradient data-[state=active]:text-white data-[state=active]:border-transparent text-xs sm:text-sm px-3 py-3 sm:py-3.5 h-12 sm:h-14 flex items-center justify-center text-center leading-tight rounded-xl transition-all font-semibold font-sans whitespace-normal";
+    "bg-secondary/70 text-muted-foreground border border-border/60 hover:text-foreground hover:bg-secondary data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:border-transparent text-xs sm:text-sm px-3 py-2.5 h-11 sm:h-12 flex items-center justify-center text-center leading-tight rounded-2xl transition-all font-medium whitespace-normal shadow-none";
 
   const primaryButtonClass =
-    "w-full bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-500 bg-[length:200%_200%] animate-gradient hover:opacity-95 text-white transition-all font-sans font-semibold h-12 rounded-xl text-sm border-0";
+    "w-full bg-primary hover:bg-primary/90 text-primary-foreground transition-all font-medium h-11 rounded-full text-sm border-0 shadow-sm";
 
   const inputClass =
-    "bg-white border-2 border-slate-200 focus-visible:ring-0 focus-visible:border-indigo-600 font-sans h-12 rounded-xl text-slate-900 ";
+    "bg-secondary/70 border border-border/70 focus-visible:ring-2 focus-visible:ring-ring/20 focus-visible:border-ring focus-visible:bg-card h-12 rounded-2xl text-foreground placeholder:text-muted-foreground";
 
   const labelClass =
-    "block text-xs font-bold uppercase tracking-wider mb-2 text-indigo-600 font-sans";
+    "block text-xs font-semibold uppercase tracking-wider mb-2 text-muted-foreground";
 
   return (
-    <div className="flex flex-col min-h-screen  relative">
-      <style>{`
-        @keyframes gradientAnimation {
-          0% { background-position: 0% 50%; }
-          50% { background-position: 100% 50%; }
-          100% { background-position: 0% 50%; }
-        }
-        .animate-gradient {
-          animation: gradientAnimation 6s ease infinite;
-        }
-      `}</style>
-
-      <main className="flex-grow py-8 sm:py-4">
-        <div className="container max-w-4xl mx-auto px-4 sm:px-6">
-          <div className="text-left mb-8 border-b-2 border-indigo-100 pb-6">
-            <span className="inline-block text-[11px] uppercase tracking-[0.2em] bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-500 bg-[length:200%_200%] animate-gradient text-white font-bold px-3 py-1 rounded-full mb-3 ">
-              Secure System Registry
-            </span>
-            <h1 className="font-sans text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900">
-              Verification Portal
-            </h1>
+    <div className="flex flex-col min-h-screen relative bg-background text-foreground">
+      <main className="flex-grow py-10 sm:py-12">
+        <div className="container max-w-4xl mx-auto px-4 sm:px-6 space-y-6">
+          <div className="bento-card p-6 sm:p-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div className="space-y-2">
+              <span className="inline-flex items-center gap-2 text-xs font-medium bg-secondary text-muted-foreground px-3 py-1 rounded-full">
+                <span className="w-2 h-2 rounded-full bg-emerald-500" />
+                {t("verification.registryBadge", "Secure System Registry")}
+              </span>
+              <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-foreground">
+                {t("verification.title", "Verification Portal")}
+              </h1>
+              <p className="text-sm text-muted-foreground max-w-xl">
+                {t(
+                  "verification.subtitle",
+                  "Check if an item, vehicle, person, or account has been reported stolen or flagged before making a purchase."
+                )}
+              </p>
+            </div>
           </div>
 
-          <Card className="mb-8 border-2 border-slate-100 rounded-2xl bg-white ">
-            <CardHeader className="border-b border-slate-100 py-4 px-6 bg-slate-50/50 rounded-t-2xl">
-              <CardTitle className="flex items-center gap-2.5 text-slate-900 font-sans font-bold text-base sm:text-lg">
-                <div className="p-2 rounded-lg bg-gradient-to-r from-indigo-600 to-violet-600 text-white">
+          <Card className="bento-card overflow-hidden">
+            <CardHeader className="border-b border-dashed border-border/80 py-5 px-6">
+              <CardTitle className="flex items-center gap-3 text-foreground font-semibold text-base sm:text-lg">
+                <div className="w-9 h-9 rounded-full bg-secondary border border-border/70 flex items-center justify-center text-foreground">
                   <Search className="h-4 w-4" />
                 </div>
-                {t("verification.searchTitle")}
+                {t("verification.searchTitle", "Verification Search")}
               </CardTitle>
             </CardHeader>
             <CardContent className="pt-6 px-6 pb-6">
@@ -513,31 +518,31 @@ const ItemVerification = () => {
                 className="w-full"
                 onValueChange={handleTabChange}
               >
-                <TabsList className="w-full bg-transparent p-0 h-auto mb-6 block">
-                  <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-2.5">
+                <TabsList className="w-full bg-transparent border-0 p-0 h-auto mb-6 block">
+                  <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
                     <TabsTrigger value="items" className={tabTriggerClass}>
-                      Stolen Devices
+                      {t("submitReport.stolenDevice", "Stolen Devices")}
                     </TabsTrigger>
                     <TabsTrigger value="household" className={tabTriggerClass}>
-                      Household Items
+                      {t("submitReport.householdItems", "Household Items")}
                     </TabsTrigger>
                     <TabsTrigger value="personal" className={tabTriggerClass}>
-                      Personal Items
+                      {t("submitReport.personalBelongings", "Personal Items")}
                     </TabsTrigger>
                     <TabsTrigger value="vehicles" className={tabTriggerClass}>
-                      {t("verification.vehicles")}
+                      {t("verification.vehicles", "Vehicles")}
                     </TabsTrigger>
                     <TabsTrigger value="persons" className={tabTriggerClass}>
-                      {t("verification.missingPersons")}
+                      {t("verification.missingPersons", "Missing Persons")}
                     </TabsTrigger>
                     <TabsTrigger value="accounts" className={tabTriggerClass}>
-                      Hacked Accounts
+                      {t("verification.hackedAccount", "Hacked Accounts")}
                     </TabsTrigger>
                     <TabsTrigger value="reputation" className={tabTriggerClass}>
-                      Business Reputation
+                      {t("verification.businessReputation", "Business Reputation")}
                     </TabsTrigger>
                     <TabsTrigger value="photo" className={tabTriggerClass}>
-                      Photo Search
+                      {t("verification.photoSearch", "Photo Search")}
                     </TabsTrigger>
                   </div>
                 </TabsList>
@@ -545,7 +550,7 @@ const ItemVerification = () => {
                 <TabsContent value="items" className="space-y-4 pt-1">
                   <div>
                     <label htmlFor="item-search" className={labelClass}>
-                      Enter IMEI or Serial Number
+                      {t("verification.enterImei", "Enter IMEI or Serial Number")}
                     </label>
                     <Input
                       id="item-search"
@@ -562,14 +567,16 @@ const ItemVerification = () => {
                     disabled={isSearching || !searchQuery.trim()}
                     className={primaryButtonClass}
                   >
-                    {isSearching ? "Searching registry..." : "Verify Device"}
+                    {isSearching
+                      ? t("verification.searching", "Searching...")
+                      : t("verification.verifyItem", "Verify Device")}
                   </Button>
                 </TabsContent>
 
                 <TabsContent value="household" className="space-y-4 pt-1">
                   <div>
                     <label htmlFor="household-search" className={labelClass}>
-                      Enter IMEI/Serial Number or Details
+                      {t("verification.enterImei", "Enter IMEI/Serial Number or Details")}
                     </label>
                     <Input
                       id="household-search"
@@ -589,15 +596,15 @@ const ItemVerification = () => {
                     className={primaryButtonClass}
                   >
                     {isSearching
-                      ? "Searching registry..."
-                      : "Verify Household Item"}
+                      ? t("verification.searching", "Searching...")
+                      : t("verification.verifyItem", "Verify Household Item")}
                   </Button>
                 </TabsContent>
 
                 <TabsContent value="personal" className="space-y-4 pt-1">
                   <div>
                     <label htmlFor="personal-search" className={labelClass}>
-                      Enter IMEI/Serial Number or Details
+                      {t("verification.enterImei", "Enter IMEI/Serial Number or Details")}
                     </label>
                     <Input
                       id="personal-search"
@@ -617,15 +624,15 @@ const ItemVerification = () => {
                     className={primaryButtonClass}
                   >
                     {isSearching
-                      ? "Searching registry..."
-                      : "Verify Personal Item"}
+                      ? t("verification.searching", "Searching...")
+                      : t("verification.verifyItem", "Verify Personal Item")}
                   </Button>
                 </TabsContent>
 
                 <TabsContent value="vehicles" className="space-y-4 pt-1">
                   <div>
                     <label htmlFor="vehicle-search" className={labelClass}>
-                      Enter Chassis / VIN Number
+                      {t("verification.enterChassis", "Enter Chassis / VIN Number")}
                     </label>
                     <Input
                       id="vehicle-search"
@@ -644,14 +651,16 @@ const ItemVerification = () => {
                     disabled={isSearching || !searchQuery.trim()}
                     className={primaryButtonClass}
                   >
-                    {isSearching ? "Searching registry..." : "Verify Vehicle"}
+                    {isSearching
+                      ? t("verification.searching", "Searching...")
+                      : t("verification.verifyVehicle", "Verify Vehicle")}
                   </Button>
                 </TabsContent>
 
                 <TabsContent value="persons" className="space-y-4 pt-1">
                   <div>
                     <label htmlFor="person-search" className={labelClass}>
-                      Enter Name or Description
+                      {t("verification.enterPersonName", "Enter Name or Description")}
                     </label>
                     <Input
                       id="person-search"
@@ -671,15 +680,15 @@ const ItemVerification = () => {
                     className={primaryButtonClass}
                   >
                     {isSearching
-                      ? "Searching registry..."
-                      : "Search Missing Person"}
+                      ? t("verification.searching", "Searching...")
+                      : t("verification.searchMissingPerson", "Search Missing Person")}
                   </Button>
                 </TabsContent>
 
                 <TabsContent value="accounts" className="space-y-4 pt-1">
                   <div>
                     <label htmlFor="account-search" className={labelClass}>
-                      Enter Account Identifier
+                      {t("verification.enterAccountInfo", "Enter Account Identifier")}
                     </label>
                     <Input
                       id="account-search"
@@ -698,14 +707,16 @@ const ItemVerification = () => {
                     disabled={isSearching || !searchQuery.trim()}
                     className={primaryButtonClass}
                   >
-                    {isSearching ? "Searching registry..." : "Check Account"}
+                    {isSearching
+                      ? t("verification.searching", "Searching...")
+                      : t("verification.checkAccount", "Check Account")}
                   </Button>
                 </TabsContent>
 
                 <TabsContent value="reputation" className="space-y-4 pt-1">
                   <div>
                     <label htmlFor="reputation-search" className={labelClass}>
-                      Enter Name or Business Details
+                      {t("verification.businessReputation", "Enter Name or Business Details")}
                     </label>
                     <Input
                       id="reputation-search"
@@ -724,7 +735,9 @@ const ItemVerification = () => {
                     disabled={isSearching || !searchQuery.trim()}
                     className={primaryButtonClass}
                   >
-                    {isSearching ? "Searching registry..." : "Check Reputation"}
+                    {isSearching
+                      ? t("verification.searching", "Searching...")
+                      : t("verification.checkReputation", "Check Reputation")}
                   </Button>
                 </TabsContent>
 
@@ -738,45 +751,45 @@ const ItemVerification = () => {
           {/* Search Results Card */}
           {searchResult && (
             <Card
-              className={`rounded-2xl bg-white border-2  ${
+              className={`bento-card overflow-hidden border ${
                 searchResult.found && !searchResult.hidden
-                  ? "border-rose-500"
-                  : "border-emerald-500"
+                  ? "border-rose-500/50"
+                  : "border-emerald-500/50"
               }`}
             >
               <CardHeader
-                className={`py-4 px-6 border-b rounded-t-2xl ${
+                className={`py-4 px-6 border-b ${
                   searchResult.found && !searchResult.hidden
-                    ? "bg-rose-50 border-rose-100 text-rose-700"
-                    : "bg-emerald-50 border-emerald-100 text-emerald-800"
+                    ? "bg-rose-500/10 border-rose-500/20 text-rose-600 dark:text-rose-400"
+                    : "bg-emerald-500/10 border-emerald-500/20 text-emerald-700 dark:text-emerald-400"
                 }`}
               >
-                <CardTitle className="font-sans font-bold text-sm sm:text-base flex items-center justify-between">
+                <CardTitle className="font-semibold text-sm sm:text-base flex items-center justify-between">
                   <span className="flex items-center gap-2">
                     {searchResult.found && !searchResult.hidden ? (
                       <>
-                        <ShieldAlert className="h-5 w-5 text-rose-600" />
-                        FLAGGED RECORD MATCHED
+                        <ShieldAlert className="h-5 w-5" />
+                        {t("verification.flaggedRecord", "FLAGGED RECORD MATCHED")}
                       </>
                     ) : (
                       <>
-                        <CheckCircle className="h-5 w-5 text-emerald-600" />
-                        Verification Result
+                        <CheckCircle className="h-5 w-5" />
+                        {t("verification.itemVerified", "Verification Result")}
                       </>
                     )}
                   </span>
                   <span
-                    className={`text-xs px-3 py-1 rounded-full font-semibold ${
+                    className={`text-xs px-3 py-1 rounded-full font-medium ${
                       searchResult.found && !searchResult.hidden
-                        ? "bg-rose-200 text-rose-800"
-                        : "bg-emerald-200 text-emerald-900"
+                        ? "bg-rose-500/20 text-rose-700 dark:text-rose-300"
+                        : "bg-emerald-500/20 text-emerald-800 dark:text-emerald-300"
                     }`}
                   >
                     {searchResult.found
                       ? searchResult.hidden
-                        ? "Status: Confidential"
-                        : "Status: Active Flag"
-                      : "Status: Clear"}
+                        ? t("verification.statusConfidential", "Status: Confidential")
+                        : t("verification.statusActiveFlag", "Status: Active Flag")
+                      : t("verification.statusClear", "Status: Clear")}
                   </span>
                 </CardTitle>
               </CardHeader>
@@ -786,26 +799,25 @@ const ItemVerification = () => {
                     <HiddenReportMessage searchTerm={searchQuery} />
                   ) : (
                     <div className="space-y-6">
-                      <div className="flex flex-col md:flex-row items-start justify-between gap-6 pb-6 border-b-2 border-slate-100">
+                      <div className="flex flex-col md:flex-row items-start justify-between gap-6 pb-6 border-b border-dashed border-border">
                         <div className="flex items-start gap-3.5">
-                          {searchResult.type === "person" ? (
-                            <div className="bg-rose-100 p-3 rounded-xl text-rose-600 mt-0.5">
-                              <User className="h-6 w-6" />
-                            </div>
-                          ) : (
-                            <div className="bg-rose-100 p-3 rounded-xl text-rose-600 mt-0.5">
-                              <AlertTriangle className="h-6 w-6" />
-                            </div>
-                          )}
+                          <div className="bg-rose-500/15 p-3 rounded-2xl text-rose-600 dark:text-rose-400 mt-0.5">
+                            {searchResult.type === "person" ? (
+                              <User className="h-5 w-5" />
+                            ) : (
+                              <AlertTriangle className="h-5 w-5" />
+                            )}
+                          </div>
                           <div>
-                            <h3 className="text-base font-bold text-slate-900">
+                            <h3 className="text-base font-semibold text-foreground">
                               {searchResult.type === "person"
-                                ? "Missing Person Report Active"
-                                : "Item / Asset Reported Lost or Stolen"}
+                                ? t("verification.personReported", "Missing Person Report Active")
+                                : t("verification.itemReported", "Item / Asset Reported Lost or Stolen")}
                             </h3>
-                            <p className="text-xs text-slate-500 mt-0.5">
-                              Exercise high caution before proceeding with any
-                              transaction or engagement.
+                            <p className="text-xs text-muted-foreground mt-1">
+                              {searchResult.type === "person"
+                                ? t("verification.personWarning", "This person has been reported missing. Please contact authorities if you have information.")
+                                : t("verification.itemWarning", "Exercise high caution before proceeding with any transaction or engagement.")}
                             </p>
                           </div>
                         </div>
@@ -818,7 +830,7 @@ const ItemVerification = () => {
                               onClick={() =>
                                 setModalImage(searchResult.item.image_url)
                               }
-                              className="w-24 h-24 object-cover rounded-xl border-2 border-slate-200 cursor-pointer hover:opacity-90 transition-opacity"
+                              className="w-24 h-24 object-cover rounded-2xl border border-border cursor-pointer hover:opacity-90 transition-opacity"
                               onError={(e) => {
                                 e.currentTarget.style.display = "none";
                               }}
@@ -828,8 +840,8 @@ const ItemVerification = () => {
                       </div>
 
                       <div>
-                        <h4 className="text-xs font-bold uppercase tracking-wider text-indigo-600 mb-3">
-                          Attributes Registry Data
+                        <h4 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-3">
+                          {t("verification.reportDetails", "Registry Data")}
                         </h4>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
                           {Object.entries(searchResult.item).map(
@@ -844,12 +856,12 @@ const ItemVerification = () => {
                               return (
                                 <div
                                   key={key}
-                                  className="bg-slate-50 p-3.5 rounded-xl border-2 border-slate-100 flex flex-col"
+                                  className="bento-well p-3.5 flex flex-col"
                                 >
-                                  <span className="text-[11px] uppercase tracking-wider text-slate-400 font-bold mb-0.5">
+                                  <span className="text-[11px] uppercase tracking-wider text-muted-foreground font-medium mb-0.5">
                                     {key.replace(/_/g, " ")}
                                   </span>
-                                  <span className="text-slate-900 font-semibold break-words">
+                                  <span className="text-foreground font-medium break-words">
                                     {String(val)}
                                   </span>
                                 </div>
@@ -862,15 +874,14 @@ const ItemVerification = () => {
                   )
                 ) : (
                   <div className="text-center py-6">
-                    <div className="bg-emerald-100 text-emerald-600 p-3.5 rounded-full w-14 h-14 mx-auto mb-3 flex items-center justify-center">
+                    <div className="bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 p-3.5 rounded-full w-14 h-14 mx-auto mb-3 flex items-center justify-center">
                       <CheckCircle className="h-7 w-7" />
                     </div>
-                    <h3 className="text-base font-bold text-slate-900 mb-1">
-                      No Records Found
+                    <h3 className="text-base font-semibold text-foreground mb-1">
+                      {t("verification.itemVerified", "No Records Found")}
                     </h3>
-                    <p className="text-xs text-slate-500 max-w-xs mx-auto">
-                      No active listings or flags match this query string in the
-                      registry.
+                    <p className="text-xs text-muted-foreground max-w-xs mx-auto">
+                      {t("verification.itemClear", "No active listings or flags match this query in the registry.")}
                     </p>
                   </div>
                 )}
@@ -878,7 +889,7 @@ const ItemVerification = () => {
                 {searchResult.found &&
                   !searchResult.hidden &&
                   searchResult.type && (
-                    <div className="mt-6 pt-5 border-t-2 border-slate-100">
+                    <div className="mt-6 pt-5 border-t border-dashed border-border">
                       <ContactActions
                         reportId={searchResult.item.id}
                         reportType={searchResult.type as any}
@@ -895,23 +906,23 @@ const ItemVerification = () => {
       {/* Image Modal */}
       {modalImage && (
         <div
-          className="fixed inset-0 z-50 bg-slate-950/80 flex items-center justify-center p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4 backdrop-blur-sm"
           onClick={() => setModalImage(null)}
         >
           <div
-            className="relative max-w-3xl w-full bg-white rounded-2xl p-3 border-2 border-slate-200"
+            className="relative max-w-3xl w-full bg-card rounded-3xl p-3 border border-border"
             onClick={(e) => e.stopPropagation()}
           >
             <button
               onClick={() => setModalImage(null)}
-              className="absolute -top-3 -right-3 bg-slate-900 text-white rounded-full p-2 hover:bg-slate-800 transition-colors border-2 border-white"
+              className="absolute -top-3 -right-3 bg-primary text-primary-foreground rounded-full p-2 hover:opacity-90 transition-opacity border border-border"
             >
               <X className="h-4 w-4" />
             </button>
             <img
               src={modalImage}
               alt="Enlarged Evidence"
-              className="w-full max-h-[80vh] object-contain rounded-xl"
+              className="w-full max-h-[80vh] object-contain rounded-2xl"
             />
           </div>
         </div>

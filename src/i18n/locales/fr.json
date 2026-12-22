@@ -30,7 +30,12 @@
     "privacyPolicy": "Politique de Confidentialité",
     "termsOfService": "Conditions de Service",
     "cookiePolicy": "Politique des Cookies",
-    "description": "Aider à réunir les gens avec leurs objets perdus et leurs proches disparus grâce à notre système de suivi complet."
+    "description": "Aider à réunir les gens avec leurs objets perdus et leurs proches disparus grâce à notre système de suivi complet.",
+    "tagline": "Registre Mondial de Vérification",
+    "platform": "Plateforme",
+    "reportCategories": "Catégories",
+    "legal": "Légal",
+    "systemsOperational": "Tous les systèmes sont opérationnels"
   },
   "auth": {
     "signIn": "Se Connecter",
@@ -66,7 +71,13 @@
     "household": "Articles Ménagers",
     "householdDesc": "Signaler des articles ménagers volés ou perdus",
     "personal": "Effets Personnels",
-    "personalDesc": "Signaler des effets personnels volés ou perdus"
+    "personalDesc": "Signaler des effets personnels volés ou perdus",
+    "instantTrackingBadge": "Code de Suivi Instantané",
+    "regionalPricingNote": "*Tarification régionale selon le pays",
+    "missingPet": "Animal Perdu",
+    "missingPetDesc": "Signalez un animal disparu pour vous aider à le retrouver.",
+    "whatToExpect": "À quoi s'attendre",
+    "startReport": "Commencer"
   },
   "verification": {
     "title": "Vérifier Avant d'Acheter ou d'Adopter",
@@ -78,7 +89,14 @@
     "missingPets": "Animaux Disparus",
     "hackedAccount": "Compte Piraté",
     "photoSearch": "Recherche par Photo",
-    "businessReputation": "Réputation d'Entreprise"
+    "businessReputation": "Réputation d'Entreprise",
+    "registryBadge": "Registre Système Sécurisé",
+    "checkAccount": "Vérifier le Compte",
+    "checkReputation": "Vérifier la Réputation",
+    "flaggedRecord": "DOSSIER SIGNALÉ TROUVÉ",
+    "statusConfidential": "Statut : Confidentiel",
+    "statusActiveFlag": "Statut : Alerte Active",
+    "statusClear": "Statut : Propre"
   },
   "support": {
     "title": "Centre de Support",
@@ -134,7 +152,10 @@
       "missing": "Manquant",
       "found": "Trouvé",
       "pending": "En Attente"
-    }
+    },
+    "caseTracking": "Suivi de Dossier",
+    "heroTitle": "Suivez Vos Signalements",
+    "heroSubtitle": "Consultez, recherchez et gérez tous vos signalements en temps réel en toute sécurité."
   },
   "personalReport": {
     "title": "Signaler des Effets Personnels Volés",
@@ -206,5 +227,63 @@
     "next": "Suivant",
     "close": "Fermer",
     "save": "Sauvegarder"
+  },
+  "hero": {
+    "titlePart1": "Signalez-le. Suivez-le.",
+    "titlePart2": "Retrouvez-le.",
+    "subtitle": "Vérifiez un IMEI, un numéro VIN ou un compte avant d'acheter — ou déposez un signalement avec un code de suivi instantané.",
+    "searchPlaceholder": "Entrez un IMEI, numéro de série, VIN ou e-mail...",
+    "verifyButton": "Vérifier",
+    "primaryCta": "Déposer un signalement urgent",
+    "searchSubtext": "Propre · Signalé · Volé en <2s"
+  },
+  "home": {
+    "countriesActive": "Pays Actifs",
+    "globalRegistryActive": "Registre Mondial Actif",
+    "trackExistingCase": "Suivre un dossier",
+    "quickActions": "Actions Rapides",
+    "verify": "Vérifier",
+    "report": "Signaler",
+    "checkDeviceImei": "Vérifier l'IMEI d'un appareil",
+    "devicesIndexed": "appareil(s) signalé(s)",
+    "checkAccountRep": "Vérifier Compte & Réputation",
+    "flaggedRecords": "dossier(s) signalé(s)",
+    "fileStolenDevice": "Signaler un Appareil Volé",
+    "instantImeiAlert": "Alerte IMEI mondiale instantanée",
+    "reportMissingPet": "Signaler un Animal Perdu",
+    "freeBroadcast": "Diffusion communautaire gratuite",
+    "openFullVerifier": "Ouvrir le vérificateur complet",
+    "viewAllReportTypes": "Voir les 8 types de signalement",
+    "indexedCases": "Dossiers Indexés",
+    "acrossRegistries": "Sur plus de 7 registres de vérification",
+    "welcome": "Bienvenue sur YaraCheck",
+    "communityVerification": "Vérification Communautaire",
+    "liveSync": "Synchronisation en direct",
+    "verifyNow": "Vérifier",
+    "trackingNotice": "Chaque signalement génère un code de suivi unique pour recevoir des indices anonymes en toute sécurité.",
+    "registryOnline": "Registre en Ligne",
+    "realtimeDbActive": "Base de données temps réel",
+    "selectCategory": "Choisissez une catégorie pour enregistrer un dossier",
+    "allTypes": "Tous",
+    "categories": "Catégories",
+    "featured": "populaires",
+    "globalSafetyRegistry": "Registre Mondial des Biens Volés & Sécurité",
+    "countriesConnected": "Pays Connectés",
+    "quickAccess": "Accès Rapide",
+    "householdPersonal": "Maison & Personnel",
+    "householdPersonalDesc": "Électronique, bijoux et objets de valeur",
+    "liveAssistance": "Assistance en Direct",
+    "contactSupport": "Contacter le Support",
+    "helpLiveChat": "Aide 24/7 et chat en direct",
+    "deviceChip": "IMEI Appareil",
+    "vehicleChip": "VIN Véhicule",
+    "accountChip": "Compte Arnaque",
+    "trackingChip": "Code de Suivi"
+  },
+  "forms": {
+    "backToReports": "Retour aux catégories",
+    "submitReport": "Soumettre le signalement",
+    "submitting": "Envoi en cours...",
+    "uploadPhoto": "Télécharger une photo"
   }
 }

@@ -149,7 +149,7 @@ const UserSignupForm = ({
   };
 
   return (
-    <Card className="w-full max-w-md mx-auto relative overflow-hidden bg-white p-2 rounded-3xl border border-[#0B1220]/5 shadow-sm">
+    <Card className="w-full max-w-md mx-auto relative overflow-hidden bg-white p-2 rounded-3xl border border-border/70 shadow-sm">
       {/* Success Modal Overlay */}
       {isSuccessModalOpen && (
         <div className="absolute inset-0 bg-white dark:bg-gray-900 z-50 flex flex-col items-center justify-center p-6 text-center animate-in fade-in zoom-in duration-200">
@@ -169,7 +169,7 @@ const UserSignupForm = ({
           </p>
           <Button
             onClick={onSwitchToLogin}
-            className="w-full bg-[#0B1220] hover:bg-[#FF5A36] text-white rounded-xl py-6 font-semibold transition-colors duration-300"
+            className="w-full bg-primary hover:bg-primary text-primary-foreground rounded-xl py-6 font-semibold transition-colors duration-300"
           >
             Proceed to Sign In
           </Button>
@@ -186,12 +186,12 @@ const UserSignupForm = ({
           <div>
             <Label
               htmlFor="email"
-              className="font-mono text-xs uppercase tracking-wider text-[#0B1220]/60"
+              className="font-mono text-xs uppercase tracking-wider text-muted-foreground"
             >
               Email
             </Label>
             <div className="relative mt-1">
-              <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#0B1220]/40" />
+              <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
               <Input
                 id="email"
                 type="email"
@@ -200,7 +200,7 @@ const UserSignupForm = ({
                 onChange={(e) =>
                   setFormData({ ...formData, email: e.target.value })
                 }
-                className="pl-10 rounded-xl bg-[#F8F8F7] border-[#0B1220]/10 py-3 font-mono text-sm"
+                className="pl-10 rounded-xl bg-secondary border-border py-3 font-mono text-sm"
                 required
               />
             </div>
@@ -209,12 +209,12 @@ const UserSignupForm = ({
           <div>
             <Label
               htmlFor="fullName"
-              className="font-mono text-xs uppercase tracking-wider text-[#0B1220]/60"
+              className="font-mono text-xs uppercase tracking-wider text-muted-foreground"
             >
               Full Name
             </Label>
             <div className="relative mt-1">
-              <User className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#0B1220]/40" />
+              <User className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
               <Input
                 id="fullName"
                 type="text"
@@ -223,7 +223,7 @@ const UserSignupForm = ({
                 onChange={(e) =>
                   setFormData({ ...formData, fullName: e.target.value })
                 }
-                className="pl-10 rounded-xl bg-[#F8F8F7] border-[#0B1220]/10 py-3 text-sm"
+                className="pl-10 rounded-xl bg-secondary border-border py-3 text-sm"
                 required
               />
             </div>
@@ -232,12 +232,12 @@ const UserSignupForm = ({
           <div>
             <Label
               htmlFor="phone"
-              className="font-mono text-xs uppercase tracking-wider text-[#0B1220]/60"
+              className="font-mono text-xs uppercase tracking-wider text-muted-foreground"
             >
               Phone (Optional)
             </Label>
             <div className="relative mt-1">
-              <Phone className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#0B1220]/40" />
+              <Phone className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
               <Input
                 id="phone"
                 type="tel"
@@ -246,7 +246,7 @@ const UserSignupForm = ({
                 onChange={(e) =>
                   setFormData({ ...formData, phone: e.target.value })
                 }
-                className="pl-10 rounded-xl bg-[#F8F8F7] border-[#0B1220]/10 py-3 text-sm"
+                className="pl-10 rounded-xl bg-secondary border-border py-3 text-sm"
               />
             </div>
           </div>
@@ -254,12 +254,12 @@ const UserSignupForm = ({
           <div>
             <Label
               htmlFor="address"
-              className="font-mono text-xs uppercase tracking-wider text-[#0B1220]/60"
+              className="font-mono text-xs uppercase tracking-wider text-muted-foreground"
             >
               Address (Optional)
             </Label>
             <div className="relative mt-1">
-              <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#0B1220]/40" />
+              <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
               <Input
                 id="address"
                 type="text"
@@ -268,7 +268,7 @@ const UserSignupForm = ({
                 onChange={(e) =>
                   setFormData({ ...formData, address: e.target.value })
                 }
-                className="pl-10 rounded-xl bg-[#F8F8F7] border-[#0B1220]/10 py-3 text-sm"
+                className="pl-10 rounded-xl bg-secondary border-border py-3 text-sm"
               />
             </div>
           </div>
@@ -276,12 +276,12 @@ const UserSignupForm = ({
           <div>
             <Label
               htmlFor="password"
-              className="font-mono text-xs uppercase tracking-wider text-[#0B1220]/60"
+              className="font-mono text-xs uppercase tracking-wider text-muted-foreground"
             >
               Password
             </Label>
             <div className="relative mt-1">
-              <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#0B1220]/40" />
+              <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
               <Input
                 id="password"
                 type={showPassword ? "text" : "password"}
@@ -290,13 +290,13 @@ const UserSignupForm = ({
                 onChange={(e) =>
                   setFormData({ ...formData, password: e.target.value })
                 }
-                className="pl-10 pr-10 rounded-xl bg-[#F8F8F7] border-[#0B1220]/10 py-3"
+                className="pl-10 pr-10 rounded-xl bg-secondary border-border py-3"
                 required
               />
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-[#0B1220]/50 hover:text-[#0B1220] focus:outline-none"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground focus:outline-none"
                 aria-label={showPassword ? "Hide password" : "Show password"}
               >
                 {showPassword ? (
@@ -311,12 +311,12 @@ const UserSignupForm = ({
           <div>
             <Label
               htmlFor="confirmPassword"
-              className="font-mono text-xs uppercase tracking-wider text-[#0B1220]/60"
+              className="font-mono text-xs uppercase tracking-wider text-muted-foreground"
             >
               Confirm Password
             </Label>
             <div className="relative mt-1">
-              <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#0B1220]/40" />
+              <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
               <Input
                 id="confirmPassword"
                 type={showConfirmPassword ? "text" : "password"}
@@ -325,13 +325,13 @@ const UserSignupForm = ({
                 onChange={(e) =>
                   setFormData({ ...formData, confirmPassword: e.target.value })
                 }
-                className="pl-10 pr-10 rounded-xl bg-[#F8F8F7] border-[#0B1220]/10 py-3"
+                className="pl-10 pr-10 rounded-xl bg-secondary border-border py-3"
                 required
               />
               <button
                 type="button"
                 onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-[#0B1220]/50 hover:text-[#0B1220] focus:outline-none"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground focus:outline-none"
                 aria-label={
                   showConfirmPassword
                     ? "Hide confirm password"
@@ -349,7 +349,7 @@ const UserSignupForm = ({
 
           <Button
             type="submit"
-            className="w-full bg-[#0B1220] hover:bg-[#FF5A36] text-white rounded-xl py-6 font-semibold transition-colors duration-300 mt-2"
+            className="w-full bg-primary hover:bg-primary text-primary-foreground rounded-xl py-6 font-semibold transition-colors duration-300 mt-2"
             disabled={isLoading}
           >
             {isLoading ? (
@@ -366,7 +366,7 @@ const UserSignupForm = ({
             <button
               type="button"
               onClick={onSwitchToLogin}
-              className="text-sm text-[#0B1220]/70 hover:text-[#0B1220] underline"
+              className="text-sm text-muted-foreground hover:text-foreground underline"
             >
               Already have an account? Sign in
             </button>

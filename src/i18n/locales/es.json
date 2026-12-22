@@ -30,7 +30,12 @@
     "privacyPolicy": "Política de Privacidad",
     "termsOfService": "Términos de Servicio",
     "cookiePolicy": "Política de Cookies",
-    "description": "Ayudando a reunir a las personas con sus artículos perdidos y seres queridos desaparecidos a través de nuestro sistema de seguimiento integral."
+    "description": "Ayudando a reunir a las personas con sus artículos perdidos y seres queridos desaparecidos a través de nuestro sistema de seguimiento integral.",
+    "tagline": "Registro Global de Verificación",
+    "platform": "Plataforma",
+    "reportCategories": "Categorías de Reporte",
+    "legal": "Legal",
+    "systemsOperational": "Todos los sistemas operativos"
   },
   "submitReport": {
     "title": "Enviar un Reporte",
@@ -56,7 +61,13 @@
     "verifiedReports": "Los reportes de reputación empresarial son verificados antes de publicarse",
     "reviewProcess": "Todos los reportes son revisados y verificados minuciosamente por nuestro equipo",
     "trackStatus": "Puedes rastrear el estado de tus reportes a través de tu panel de control",
-    "trackingCode": "Cada reporte genera un código de seguimiento único después de completar el pago"
+    "trackingCode": "Cada reporte genera un código de seguimiento único después de completar el pago",
+    "instantTrackingBadge": "Código de Rastreo Instantáneo",
+    "regionalPricingNote": "*Los precios varían según el país",
+    "missingPet": "Mascota Perdida",
+    "missingPetDesc": "Reporta una mascota perdida para ayudarte a reencontrarte con ella.",
+    "whatToExpect": "Qué esperar",
+    "startReport": "Iniciar reporte"
   },
   "verification": {
     "title": "Verificar Antes de Comprar o Adoptar",
@@ -68,7 +79,18 @@
     "missingPets": "Mascotas Desaparecidas",
     "hackedAccount": "Cuenta Hackeada",
     "photoSearch": "Búsqueda por Foto",
-    "businessReputation": "Reputación Empresarial"
+    "businessReputation": "Reputación Empresarial",
+    "registryBadge": "Registro Seguro del Sistema",
+    "checkAccount": "Verificar Cuenta",
+    "checkReputation": "Verificar Reputación",
+    "flaggedRecord": "REGISTRO MARCADO ENCONTRADO",
+    "statusConfidential": "Estado: Confidencial",
+    "statusActiveFlag": "Estado: Alerta Activa",
+    "statusClear": "Estado: Limpio",
+    "enterImei": "Ingresa el IMEI o número de serie",
+    "verifyItem": "Verificar artículo",
+    "verifyVehicle": "Verificar vehículo",
+    "searchMissingPerson": "Buscar persona desaparecida"
   },
   "support": {
     "title": "Centro de Soporte",
@@ -124,7 +146,10 @@
       "missing": "Desaparecido",
       "found": "Encontrado",
       "pending": "Pendiente"
-    }
+    },
+    "caseTracking": "Seguimiento de Casos",
+    "heroTitle": "Rastrea tus Reportes Enviados",
+    "heroSubtitle": "Consulta, busca y gestiona todos tus reportes enviados en tiempo real de forma segura."
   },
   "personalReport": {
     "title": "Reportar Pertenencias Personales Robadas",
@@ -196,5 +221,63 @@
     "next": "Siguiente",
     "close": "Cerrar",
     "save": "Guardar"
+  },
+  "hero": {
+    "titlePart1": "Repórtalo. Rastréalo.",
+    "titlePart2": "Recupéralo.",
+    "subtitle": "Verifica cualquier IMEI, VIN de vehículo o cuenta antes de comprar — o presenta un reporte y obtén un código de rastreo al instante.",
+    "searchPlaceholder": "Ingresa IMEI, número de serie, VIN o correo...",
+    "verifyButton": "Verificar ahora",
+    "primaryCta": "Enviar un reporte urgente",
+    "searchSubtext": "Limpio · Marcado · Robado en <2s"
+  },
+  "home": {
+    "countriesActive": "Países Activos",
+    "globalRegistryActive": "Registro Global Activo",
+    "trackExistingCase": "Rastrear caso existente",
+    "quickActions": "Acciones Rápidas",
+    "verify": "Verificar",
+    "report": "Reportar",
+    "checkDeviceImei": "Verificar IMEI de Dispositivo",
+    "devicesIndexed": "dispositivo(s) reportado(s)",
+    "checkAccountRep": "Verificar Cuenta y Reputación",
+    "flaggedRecords": "registro(s) marcado(s)",
+    "fileStolenDevice": "Reportar Dispositivo Robado",
+    "instantImeiAlert": "Alerta global de IMEI al instante",
+    "reportMissingPet": "Reportar Mascota Perdida",
+    "freeBroadcast": "Difusión comunitaria gratuita",
+    "openFullVerifier": "Abrir verificador completo",
+    "viewAllReportTypes": "Ver los 8 tipos de reporte",
+    "indexedCases": "Casos Indexados",
+    "acrossRegistries": "En más de 7 registros de verificación",
+    "welcome": "Bienvenido a YaraCheck",
+    "communityVerification": "Verificación Comunitaria",
+    "liveSync": "Sincronización en vivo",
+    "verifyNow": "Verificar ahora",
+    "trackingNotice": "Cada reporte genera un código único para recibir pistas anónimas de forma segura.",
+    "registryOnline": "Registro en Línea",
+    "realtimeDbActive": "Base de datos en tiempo real",
+    "selectCategory": "Selecciona una categoría para registrar un caso",
+    "allTypes": "Todos",
+    "categories": "Categorías",
+    "featured": "destacadas",
+    "globalSafetyRegistry": "Registro Global de Bienes Robados y Seguridad",
+    "countriesConnected": "Países Conectados",
+    "quickAccess": "Acceso Rápido",
+    "householdPersonal": "Hogar y Personal",
+    "householdPersonalDesc": "Electrónica, joyería y objetos de valor",
+    "liveAssistance": "Asistencia en Vivo",
+    "contactSupport": "Contactar Soporte",
+    "helpLiveChat": "Ayuda 24/7 y chat en vivo",
+    "deviceChip": "IMEI de Dispositivo",
+    "vehicleChip": "VIN de Vehículo",
+    "accountChip": "Cuenta Estafa",
+    "trackingChip": "Código de Rastreo"
+  },
+  "forms": {
+    "backToReports": "Volver a Tipos de Reporte",
+    "submitReport": "Enviar Reporte",
+    "submitting": "Enviando...",
+    "uploadPhoto": "Subir Foto"
   }
 }

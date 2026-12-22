@@ -30,7 +30,12 @@
     "privacyPolicy": "Política de Privacidade",
     "termsOfService": "Termos de Serviço",
     "cookiePolicy": "Política de Cookies",
-    "description": "Ajudando a reunir pessoas com seus itens perdidos e entes queridos desaparecidos através do nosso sistema de rastreamento abrangente."
+    "description": "Ajudando a reunir pessoas com seus itens perdidos e entes queridos desaparecidos através do nosso sistema de rastreamento abrangente.",
+    "tagline": "Registro Global de Verificação",
+    "platform": "Plataforma",
+    "reportCategories": "Categorias",
+    "legal": "Legal",
+    "systemsOperational": "Todos os sistemas operacionais"
   },
   "auth": {
     "signIn": "Entrar",
@@ -66,7 +71,13 @@
     "household": "Itens Domésticos",
     "householdDesc": "Relatar itens domésticos roubados ou perdidos",
     "personal": "Pertences Pessoais",
-    "personalDesc": "Relatar pertences pessoais roubados ou perdidos"
+    "personalDesc": "Relatar pertences pessoais roubados ou perdidos",
+    "instantTrackingBadge": "Código de Rastreamento Instantâneo",
+    "regionalPricingNote": "*Preços regionais conforme o país",
+    "missingPet": "Pet Desaparecido",
+    "missingPetDesc": "Reporte um animal desaparecido para ajudar a encontrá-lo.",
+    "whatToExpect": "O que esperar",
+    "startReport": "Iniciar relato"
   },
   "verification": {
     "title": "Verificar Antes de Comprar ou Adotar",
@@ -78,7 +89,14 @@
     "missingPets": "Animais Desaparecidos",
     "hackedAccount": "Conta Hackeada",
     "photoSearch": "Busca por Foto",
-    "businessReputation": "Reputação Empresarial"
+    "businessReputation": "Reputação Empresarial",
+    "registryBadge": "Registro Seguro do Sistema",
+    "checkAccount": "Verificar Conta",
+    "checkReputation": "Verificar Reputação",
+    "flaggedRecord": "REGISTRO SINALIZADO ENCONTRADO",
+    "statusConfidential": "Status: Confidencial",
+    "statusActiveFlag": "Status: Alerta Ativo",
+    "statusClear": "Status: Limpo"
   },
   "support": {
     "title": "Centro de Suporte",
@@ -134,7 +152,10 @@
       "missing": "Desaparecido",
       "found": "Encontrado",
       "pending": "Pendente"
-    }
+    },
+    "caseTracking": "Rastreamento de Casos",
+    "heroTitle": "Rastreie Seus Relatos",
+    "heroSubtitle": "Visualize, pesquise e gerencie todos os seus relatos enviados em tempo real."
   },
   "personalReport": {
     "title": "Relatar Pertences Pessoais Roubados",
@@ -206,5 +227,63 @@
     "next": "Próximo",
     "close": "Fechar",
     "save": "Salvar"
+  },
+  "hero": {
+    "titlePart1": "Reporte. Rastreie.",
+    "titlePart2": "Recupere.",
+    "subtitle": "Verifique qualquer IMEI, chassi ou conta antes de comprar — ou registre uma ocorrência e receba um código de rastreamento.",
+    "searchPlaceholder": "Digite IMEI, número de série, chassi ou e-mail...",
+    "verifyButton": "Verificar",
+    "primaryCta": "Enviar relato urgente",
+    "searchSubtext": "Limpo · Sinalizado · Roubado em <2s"
+  },
+  "home": {
+    "countriesActive": "Países Ativos",
+    "globalRegistryActive": "Registro Global Ativo",
+    "trackExistingCase": "Rastrear caso",
+    "quickActions": "Ações Rápidas",
+    "verify": "Verificar",
+    "report": "Reportar",
+    "checkDeviceImei": "Verificar IMEI do Dispositivo",
+    "devicesIndexed": "dispositivo(s) registrado(s)",
+    "checkAccountRep": "Verificar Conta e Reputação",
+    "flaggedRecords": "registro(s) sinalizado(s)",
+    "fileStolenDevice": "Reportar Dispositivo Roubado",
+    "instantImeiAlert": "Alerta global de IMEI instantâneo",
+    "reportMissingPet": "Reportar Pet Desaparecido",
+    "freeBroadcast": "Divulgação comunitária gratuita",
+    "openFullVerifier": "Abrir verificador completo",
+    "viewAllReportTypes": "Ver todos os 8 tipos",
+    "indexedCases": "Casos Indexados",
+    "acrossRegistries": "Em mais de 7 registros",
+    "welcome": "Bem-vindo ao YaraCheck",
+    "communityVerification": "Verificação Comunitária",
+    "liveSync": "Sincronização em tempo real",
+    "verifyNow": "Verificar agora",
+    "trackingNotice": "Cada relato gera um código único para receber dicas anônimas com segurança.",
+    "registryOnline": "Registro Online",
+    "realtimeDbActive": "Banco de dados em tempo real",
+    "selectCategory": "Selecione uma categoria para registrar",
+    "allTypes": "Todos",
+    "categories": "Categorias",
+    "featured": "destaques",
+    "globalSafetyRegistry": "Registro Global de Bens Roubados e Segurança",
+    "countriesConnected": "Países Conectados",
+    "quickAccess": "Acesso Rápido",
+    "householdPersonal": "Casa e Pessoal",
+    "householdPersonalDesc": "Eletrônicos, joias e objetos de valor",
+    "liveAssistance": "Assistência ao Vivo",
+    "contactSupport": "Contatar Suporte",
+    "helpLiveChat": "Ajuda 24/7 e chat ao vivo",
+    "deviceChip": "IMEI Dispositivo",
+    "vehicleChip": "Chassi Veículo",
+    "accountChip": "Conta Golpe",
+    "trackingChip": "Código de Rastreio"
+  },
+  "forms": {
+    "backToReports": "Voltar às categorias",
+    "submitReport": "Enviar Relato",
+    "submitting": "Enviando...",
+    "uploadPhoto": "Enviar Foto"
   }
 }

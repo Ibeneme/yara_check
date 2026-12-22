@@ -294,12 +294,12 @@ const PetReportForm = () => {
       if (uploadedImage) {
         const fileName = `pet-reports/${Date.now()}-${uploadedImage.name}`;
         const { data: uploadData, error: uploadError } = await supabase.storage
-          .from("reports")
+          .from("yaracheck")
           .upload(fileName, uploadedImage);
 
         if (!uploadError) {
           const { data: urlData } = supabase.storage
-            .from("reports")
+            .from("yaracheck")
             .getPublicUrl(fileName);
           imageUrl = urlData.publicUrl;
         }

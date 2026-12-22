@@ -65,62 +65,51 @@ const MyReports = () => {
         }
       `}</style>
 
-      <main className="flex-grow bg-[#F1F0EC] text-[#0B1220] font-sans pb-24">
+      <main className="flex-grow bg-background text-foreground font-sans py-10 pb-24">
         {/* HERO SECTION */}
-        <section className="relative overflow-hidden noise pt-4 pb-12">
-          <div className="absolute inset-0 -z-0 opacity-40">
-            <div
-              className="diamond w-64 h-64 -top-10 left-[15%]"
-              style={
-                { "--d1": "#CFE0FF", "--d2": "#9FC1FF" } as React.CSSProperties
-              }
-            />
-            <div
-              className="diamond w-48 h-48 top-20 right-[20%]"
-              style={
-                { "--d1": "#D6F5E7", "--d2": "#9FE3C4" } as React.CSSProperties
-              }
-            />
-          </div>
+        <section className="pt-2 pb-10">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6">
+            <div className="bento-card p-6 sm:p-10 text-center space-y-4">
+              <div className="flex justify-center">
+                <span className="inline-flex items-center gap-2 text-xs font-medium bg-secondary text-muted-foreground rounded-full px-3.5 py-1.5">
+                  <Search className="w-3.5 h-3.5 text-foreground" />
+                  {t("myReports.caseTracking", "Case Tracking")}
+                </span>
+              </div>
 
-          <div className="relative max-w-4xl mx-auto px-6 text-center">
-            <div className="flex justify-center mb-6">
-              <span className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 bg-[length:200%_200%] animate-gradient text-white rounded-full px-4 py-1.5 shadow-sm">
-                <Search className="w-3 h-3 text-white" />
-                Case Tracking
-              </span>
+              <h1 className="text-3xl sm:text-5xl font-semibold tracking-tight leading-tight text-foreground">
+                {t("myReports.heroTitle", "Track Your Submitted Reports")}
+              </h1>
+
+              <p className="text-muted-foreground text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
+                {t(
+                  "myReports.heroSubtitle",
+                  "View, search, and manage all your submitted reports across your database securely in real-time. Click any report to view details."
+                )}
+              </p>
             </div>
-
-            <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-semibold tracking-tight leading-[1.05] mb-6">
-              Track Your Submitted Reports
-            </h1>
-
-            <p className="text-[#0B1220]/70 text-lg max-w-2xl mx-auto leading-relaxed">
-              View, search, and manage all your submitted reports across your
-              database securely in real-time. Click any report to view details.
-            </p>
           </div>
         </section>
 
         {/* SEARCH & REPORTS LIST SECTION */}
-        <section className="max-w-4xl mx-auto px-6 relative z-10 space-y-8">
+        <section className="max-w-4xl mx-auto px-4 sm:px-6 relative z-10 space-y-6">
           {/* Search Bar Input */}
-          <div className="bg-white p-4 sm:p-6 rounded-3xl border border-[#0B1220]/5 shadow-sm flex items-center gap-3">
-            <Search className="w-5 h-5 text-[#0B1220]/40 ml-2" />
+          <div className="bento-card p-4 sm:p-5 flex items-center gap-3">
+            <Search className="w-5 h-5 text-muted-foreground ml-2" />
             <input
               type="text"
               value={searchQuery}
               onChange={handleSearchChange}
-              placeholder="Search by ID, name, brand, model, chassis, or IMEI..."
-              className="w-full bg-transparent focus:outline-none text-[#0B1220] text-sm sm:text-base placeholder:text-[#0B1220]/40"
+              placeholder={t("myReports.searchPlaceholder", "Search by ID, name, brand, model, chassis, or IMEI...")}
+              className="w-full bg-transparent focus:outline-none text-foreground text-sm sm:text-base placeholder:text-muted-foreground"
             />
           </div>
 
           {/* Reports Results Container */}
-          <div className="bg-white p-6 sm:p-10 rounded-3xl border border-[#0B1220]/5 shadow-sm">
-            <div className="flex justify-between items-center mb-6 border-b border-[#0B1220]/10 pb-4">
+          <div className="bento-card p-6 sm:p-8">
+            <div className="flex justify-between items-center mb-6 border-b border-border pb-4">
               <h2 className="font-semibold text-lg">Submitted Reports</h2>
-              <span className="font-mono text-xs text-[#0B1220]/60 bg-[#F1F0EC] px-3 py-1 rounded-full">
+              <span className="font-mono text-xs text-muted-foreground bg-background px-3 py-1 rounded-full">
                 {reports.length} {reports.length === 1 ? "Report" : "Reports"}{" "}
                 Found
               </span>
@@ -129,17 +118,17 @@ const MyReports = () => {
             {loading ? (
               <div className="flex flex-col items-center justify-center py-16 gap-3">
                 <Loader2 className="w-8 h-8 animate-spin text-[#2158D9]" />
-                <p className="text-sm text-[#0B1220]/60 font-medium">
+                <p className="text-sm text-muted-foreground font-medium">
                   Loading reports...
                 </p>
               </div>
             ) : reports.length === 0 ? (
               <div className="text-center py-16 space-y-2">
-                <FileText className="w-10 h-10 text-[#0B1220]/20 mx-auto" />
-                <p className="text-base font-medium text-[#0B1220]/80">
+                <FileText className="w-10 h-10 text-foreground/20 mx-auto" />
+                <p className="text-base font-medium text-foreground/80">
                   No reports found
                 </p>
-                <p className="text-xs text-[#0B1220]/50">
+                <p className="text-xs text-muted-foreground">
                   Try searching for something else or submit a new report.
                 </p>
               </div>
@@ -149,7 +138,7 @@ const MyReports = () => {
                   <div
                     key={report.id}
                     onClick={() => setSelectedReport(report)}
-                    className="p-5 rounded-2xl border border-[#0B1220]/10 bg-[#FAFAFA] hover:bg-white hover:border-[#2158D9]/40 cursor-pointer transition-all flex flex-col sm:flex-row gap-4 justify-between items-start sm:items-center shadow-xs"
+                    className="p-5 rounded-2xl border border-border bg-[#FAFAFA] hover:bg-white hover:border-[#2158D9]/40 cursor-pointer transition-all flex flex-col sm:flex-row gap-4 justify-between items-start sm:items-center shadow-xs"
                   >
                     <div className="space-y-1.5">
                       <div className="flex items-center gap-2">
@@ -175,13 +164,13 @@ const MyReports = () => {
                           : `${report.brand} ${report.model}`}
                       </h3>
 
-                      <div className="flex flex-wrap gap-4 text-xs text-[#0B1220]/60 pt-1">
+                      <div className="flex flex-wrap gap-4 text-xs text-muted-foreground pt-1">
                         <span className="flex items-center gap-1">
-                          <MapPin className="w-3.5 h-3.5 text-[#0B1220]/40" />
+                          <MapPin className="w-3.5 h-3.5 text-muted-foreground" />
                           {report.location}
                         </span>
                         <span className="flex items-center gap-1">
-                          <Calendar className="w-3.5 h-3.5 text-[#0B1220]/40" />
+                          <Calendar className="w-3.5 h-3.5 text-muted-foreground" />
                           {new Date(report.reportDate).toLocaleDateString()}
                         </span>
                       </div>
@@ -195,7 +184,7 @@ const MyReports = () => {
                           e.stopPropagation();
                           setModalImage(report.photoUrl!);
                         }}
-                        className="w-16 h-16 object-cover rounded-xl border border-[#0B1220]/10 hover:opacity-90 transition-opacity cursor-zoom-in"
+                        className="w-16 h-16 object-cover rounded-xl border border-border hover:opacity-90 transition-opacity cursor-zoom-in"
                       />
                     )}
                   </div>
@@ -205,7 +194,7 @@ const MyReports = () => {
           </div>
 
           <div className="text-center mt-8">
-            <p className="font-mono text-[11px] text-[#0B1220]/40 tracking-wide">
+            <p className="font-mono text-[11px] text-muted-foreground tracking-wide">
               updates synced in real-time · verified by yaracheck
             </p>
           </div>
@@ -215,11 +204,11 @@ const MyReports = () => {
       {/* DETAILS MODAL */}
       {selectedReport && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs animate-in fade-in duration-200">
-          <div className="bg-white w-full max-w-xl rounded-3xl p-6 sm:p-8 shadow-2xl border border-[#0B1220]/10 relative max-h-[90vh] overflow-y-auto">
+          <div className="bg-white w-full max-w-xl rounded-3xl p-6 sm:p-8 shadow-2xl border border-border relative max-h-[90vh] overflow-y-auto">
             {/* Close Button */}
             <button
               onClick={() => setSelectedReport(null)}
-              className="absolute top-6 right-6 p-2 rounded-full bg-[#F1F0EC] hover:bg-[#0B1220]/10 transition-colors text-[#0B1220]"
+              className="absolute top-6 right-6 p-2 rounded-full bg-background hover:bg-primary/10 transition-colors text-foreground"
             >
               <X className="w-5 h-5" />
             </button>
@@ -251,7 +240,7 @@ const MyReports = () => {
             {/* Photo Preview if available */}
             {selectedReport.photoUrl && (
               <div
-                className="mb-6 rounded-2xl overflow-hidden border border-[#0B1220]/10 max-h-60 bg-black/5 flex justify-center cursor-zoom-in"
+                className="mb-6 rounded-2xl overflow-hidden border border-border max-h-60 bg-black/5 flex justify-center cursor-zoom-in"
                 onClick={() => setModalImage(selectedReport.photoUrl!)}
               >
                 <img
@@ -264,20 +253,20 @@ const MyReports = () => {
 
             {/* Details Grid */}
             <div className="space-y-4 text-sm">
-              <div className="grid grid-cols-2 gap-4 bg-[#F1F0EC]/60 p-4 rounded-2xl">
+              <div className="grid grid-cols-2 gap-4 bg-background/60 p-4 rounded-2xl">
                 <div>
-                  <span className="block text-xs text-[#0B1220]/50 font-medium">
+                  <span className="block text-xs text-muted-foreground font-medium">
                     Location
                   </span>
-                  <span className="font-semibold text-[#0B1220]">
+                  <span className="font-semibold text-foreground">
                     {selectedReport.location}
                   </span>
                 </div>
                 <div>
-                  <span className="block text-xs text-[#0B1220]/50 font-medium">
+                  <span className="block text-xs text-muted-foreground font-medium">
                     Report Date
                   </span>
-                  <span className="font-semibold text-[#0B1220]">
+                  <span className="font-semibold text-foreground">
                     {new Date(selectedReport.reportDate).toLocaleDateString()}
                   </span>
                 </div>
@@ -287,15 +276,15 @@ const MyReports = () => {
               {"age" in selectedReport && (
                 <div className="grid grid-cols-2 gap-4 px-2">
                   <div>
-                    <span className="text-xs text-[#0B1220]/50">Age:</span>{" "}
+                    <span className="text-xs text-muted-foreground">Age:</span>{" "}
                     <span className="font-medium">{selectedReport.age}</span>
                   </div>
                   <div>
-                    <span className="text-xs text-[#0B1220]/50">Gender:</span>{" "}
+                    <span className="text-xs text-muted-foreground">Gender:</span>{" "}
                     <span className="font-medium">{selectedReport.gender}</span>
                   </div>
                   <div>
-                    <span className="text-xs text-[#0B1220]/50">
+                    <span className="text-xs text-muted-foreground">
                       Date Missing:
                     </span>{" "}
                     <span className="font-medium">
@@ -303,7 +292,7 @@ const MyReports = () => {
                     </span>
                   </div>
                   <div>
-                    <span className="text-xs text-[#0B1220]/50">
+                    <span className="text-xs text-muted-foreground">
                       Outfit/Attributes:
                     </span>{" "}
                     <span className="font-medium">{selectedReport.outfit}</span>
@@ -314,17 +303,17 @@ const MyReports = () => {
               {"chassis" in selectedReport && (
                 <div className="grid grid-cols-2 gap-4 px-2">
                   <div>
-                    <span className="text-xs text-[#0B1220]/50">Chassis:</span>{" "}
+                    <span className="text-xs text-muted-foreground">Chassis:</span>{" "}
                     <span className="font-medium">
                       {selectedReport.chassis}
                     </span>
                   </div>
                   <div>
-                    <span className="text-xs text-[#0B1220]/50">Color:</span>{" "}
+                    <span className="text-xs text-muted-foreground">Color:</span>{" "}
                     <span className="font-medium">{selectedReport.color}</span>
                   </div>
                   <div>
-                    <span className="text-xs text-[#0B1220]/50">Year:</span>{" "}
+                    <span className="text-xs text-muted-foreground">Year:</span>{" "}
                     <span className="font-medium">{selectedReport.year}</span>
                   </div>
                 </div>
@@ -333,24 +322,24 @@ const MyReports = () => {
               {"imei" in selectedReport && (
                 <div className="grid grid-cols-2 gap-4 px-2">
                   <div>
-                    <span className="text-xs text-[#0B1220]/50">
+                    <span className="text-xs text-muted-foreground">
                       IMEI/Serial:
                     </span>{" "}
                     <span className="font-medium">{selectedReport.imei}</span>
                   </div>
                   <div>
-                    <span className="text-xs text-[#0B1220]/50">Color:</span>{" "}
+                    <span className="text-xs text-muted-foreground">Color:</span>{" "}
                     <span className="font-medium">{selectedReport.color}</span>
                   </div>
                 </div>
               )}
 
               {/* Description */}
-              <div className="bg-white border border-[#0B1220]/10 p-4 rounded-2xl space-y-1">
-                <span className="text-xs text-[#0B1220]/50 font-medium block">
+              <div className="bg-white border border-border p-4 rounded-2xl space-y-1">
+                <span className="text-xs text-muted-foreground font-medium block">
                   Description
                 </span>
-                <p className="text-[#0B1220]/80 text-sm leading-relaxed">
+                <p className="text-foreground/80 text-sm leading-relaxed">
                   {selectedReport.description || "No description provided."}
                 </p>
               </div>
@@ -362,7 +351,7 @@ const MyReports = () => {
                   <span className="block text-xs font-semibold uppercase tracking-wider opacity-70">
                     Contact Information
                   </span>
-                  <span className="font-medium text-sm text-[#0B1220]">
+                  <span className="font-medium text-sm text-foreground">
                     {selectedReport.contact || "N/A"}
                   </span>
                 </div>
@@ -370,10 +359,10 @@ const MyReports = () => {
             </div>
 
             {/* Modal Footer */}
-            <div className="mt-8 pt-4 border-t border-[#0B1220]/10 flex justify-end">
+            <div className="mt-8 pt-4 border-t border-border flex justify-end">
               <button
                 onClick={() => setSelectedReport(null)}
-                className="px-6 py-2.5 rounded-xl bg-[#0B1220] text-white text-sm font-medium hover:bg-[#0B1220]/80 transition-colors"
+                className="px-6 py-2.5 rounded-xl bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/80 transition-colors"
               >
                 Close
               </button>

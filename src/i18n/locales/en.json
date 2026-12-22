@@ -30,14 +30,19 @@
     "privacyPolicy": "Privacy Policy",
     "termsOfService": "Terms of Service",
     "cookiePolicy": "Cookie Policy",
-    "description": "Helping reunite people with their lost items and missing loved ones through our comprehensive tracking system."
+    "description": "Helping reunite people with their lost items and missing loved ones through our comprehensive tracking system.",
+    "tagline": "Global Verification Registry",
+    "platform": "Platform",
+    "reportCategories": "Report Categories",
+    "legal": "Legal",
+    "systemsOperational": "All registry systems operational"
   },
   "submitReport": {
     "title": "Submit a Report",
     "subtitle": "Help us help you find what matters most. Choose the type of report you'd like to submit.",
     "missingPerson": "Missing Person",
     "missingPersonDesc": "Report a missing person to help locate them",
-    "stolenDevice": "Stolen Device", 
+    "stolenDevice": "Stolen Device",
     "stolenDeviceDesc": "Report stolen phones, tablets, laptops, or other devices",
     "householdItems": "Household Items",
     "householdItemsDesc": "Report stolen household items, appliances, or electronics",
@@ -56,14 +61,20 @@
     "verifiedReports": "Business reputation reports are verified before going live",
     "reviewProcess": "All reports are thoroughly reviewed and verified by our team",
     "trackStatus": "You can track the status of your reports through your dashboard",
-    "trackingCode": "Each report generates a unique tracking code after payment is completed"
+    "trackingCode": "Each report generates a unique tracking code after payment is completed",
+    "instantTrackingBadge": "Instant Tracking Code Issued",
+    "regionalPricingNote": "*Regional pricing applies based on country",
+    "missingPet": "Missing Pet",
+    "missingPetDesc": "Report a missing pet to help reunite with your beloved companion.",
+    "whatToExpect": "What to expect",
+    "startReport": "Start report"
   },
   "verification": {
     "title": "Verify Before You Buy or Adopt",
     "subtitle": "Check if an item, person, or pet has been reported stolen or missing before making a purchase or adoption",
     "searchTitle": "Verification Search",
     "items": "Items",
-    "vehicles": "Vehicles", 
+    "vehicles": "Vehicles",
     "missingPersons": "Missing Persons",
     "missingPets": "Missing Pets",
     "hackedAccount": "Hacked Account",
@@ -90,7 +101,14 @@
     "itemClear": "This item is clear and safe to purchase.",
     "contactInfo": "Contact Information",
     "reportNumber": "Report #",
-    "reportedOn": "Reported on"
+    "reportedOn": "Reported on",
+    "registryBadge": "Secure System Registry",
+    "checkAccount": "Check Account",
+    "checkReputation": "Check Reputation",
+    "flaggedRecord": "FLAGGED RECORD MATCHED",
+    "statusConfidential": "Status: Confidential",
+    "statusActiveFlag": "Status: Active Flag",
+    "statusClear": "Status: Clear"
   },
   "auth": {
     "signIn": "Sign In",
@@ -164,7 +182,10 @@
       "missing": "Missing",
       "found": "Found",
       "pending": "Pending"
-    }
+    },
+    "caseTracking": "Case Tracking",
+    "heroTitle": "Track Your Submitted Reports",
+    "heroSubtitle": "View, search, and manage all your submitted reports across your database securely in real-time. Click any report to view details."
   },
   "personalReport": {
     "title": "Report Stolen Personal Belongings",
@@ -236,5 +257,63 @@
     "next": "Next",
     "close": "Close",
     "save": "Save"
+  },
+  "hero": {
+    "titlePart1": "Report it. Track it.",
+    "titlePart2": "Get it back.",
+    "subtitle": "Verify any phone IMEI, vehicle VIN, or account before you buy — or file a report and get an instant tracking code.",
+    "searchPlaceholder": "Enter IMEI, serial number, VIN, or email...",
+    "verifyButton": "YaraCheck it",
+    "primaryCta": "Submit a report urgently",
+    "searchSubtext": "Clean · Flagged · Stolen in <2s"
+  },
+  "home": {
+    "countriesActive": "Countries Active",
+    "globalRegistryActive": "Global Registry Active",
+    "trackExistingCase": "Track existing case",
+    "quickActions": "Quick Actions",
+    "verify": "Verify",
+    "report": "Report",
+    "checkDeviceImei": "Check Device IMEI",
+    "devicesIndexed": "reported device(s) indexed",
+    "checkAccountRep": "Check Account & Reputation",
+    "flaggedRecords": "flagged record(s)",
+    "fileStolenDevice": "File Stolen Device",
+    "instantImeiAlert": "Instant global IMEI alert",
+    "reportMissingPet": "Report Missing Pet",
+    "freeBroadcast": "Free community broadcast",
+    "openFullVerifier": "Open full verifier",
+    "viewAllReportTypes": "View all 8 report types",
+    "indexedCases": "Indexed Cases",
+    "acrossRegistries": "Across 7+ verification registries",
+    "welcome": "Welcome to YaraCheck",
+    "communityVerification": "Community Verification",
+    "liveSync": "Live Supabase Sync",
+    "verifyNow": "Verify now",
+    "trackingNotice": "Every report generates a unique tracking code so finders can send anonymous tips safely.",
+    "registryOnline": "Registry Online",
+    "realtimeDbActive": "Real-time DB active",
+    "selectCategory": "Select a category to register a case",
+    "allTypes": "All types",
+    "categories": "Categories",
+    "featured": "featured",
+    "globalSafetyRegistry": "Global Stolen Asset & Safety Registry",
+    "countriesConnected": "Countries Connected",
+    "quickAccess": "Quick Access",
+    "householdPersonal": "Household & Personal",
+    "householdPersonalDesc": "Electronics, jewelry & valuables",
+    "liveAssistance": "Live Assistance",
+    "contactSupport": "Contact Support",
+    "helpLiveChat": "24/7 help & live chat",
+    "deviceChip": "Device IMEI",
+    "vehicleChip": "Vehicle VIN",
+    "accountChip": "Scam Account",
+    "trackingChip": "Tracking Code"
+  },
+  "forms": {
+    "backToReports": "Back to Report Types",
+    "submitReport": "Submit Report",
+    "submitting": "Submitting...",
+    "uploadPhoto": "Upload Photo"
   }
 }

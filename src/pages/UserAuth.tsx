@@ -2,9 +2,11 @@ import UserLoginForm from "@/components/auth/UserLoginForm";
 
 const UserAuth = () => {
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center max-w-md mx-auto p-4 pt-[-200px]">
-      <UserLoginForm />
-    </div>
+    <main className="flex-grow flex items-center justify-center bg-background py-12 px-4">
+      <div className="w-full max-w-md">
+        <UserLoginForm />
+      </div>
+    </main>
   );
 };
 

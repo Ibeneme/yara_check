@@ -30,7 +30,12 @@
     "privacyPolicy": "سياسة الخصوصية",
     "termsOfService": "شروط الخدمة",
     "cookiePolicy": "سياسة ملفات تعريف الارتباط",
-    "description": "مساعدة الأشخاص على لم الشمل مع أغراضهم المفقودة وأحبائهم المفقودين من خلال نظام التتبع الشامل لدينا."
+    "description": "مساعدة الأشخاص على لم الشمل مع أغراضهم المفقودة وأحبائهم المفقودين من خلال نظام التتبع الشامل لدينا.",
+    "tagline": "سجل التحقق العالمي",
+    "platform": "المنصة",
+    "reportCategories": "فئات البلاغات",
+    "legal": "قانوني",
+    "systemsOperational": "جميع الأنظمة تعمل بشكل طبيعي"
   },
   "auth": {
     "signIn": "تسجيل الدخول",
@@ -66,7 +71,27 @@
     "household": "عناصر المنزل",
     "householdDesc": "الإبلاغ عن عناصر منزلية مسروقة أو مفقودة",
     "personal": "الممتلكات الشخصية",
-    "personalDesc": "الإبلاغ عن الممتلكات الشخصية المسروقة أو المفقودة"
+    "personalDesc": "الإبلاغ عن الممتلكات الشخصية المسروقة أو المفقودة",
+    "instantTrackingBadge": "رمز تتبع فوري",
+    "regionalPricingNote": "*تختلف الأسعار حسب البلد",
+    "missingPet": "حيوان أليف مفقود",
+    "missingPetDesc": "أبلغ عن حيوانك الأليف المفقود للمساعدة في العثور عليه.",
+    "whatToExpect": "ماذا تتوقع",
+    "startReport": "بدء البلاغ",
+    "missingPerson": "شخص مفقود",
+    "missingPersonDesc": "أبلغ عن شخص مفقود للمساعدة في العثور عليه",
+    "stolenDevice": "جهاز مسروق",
+    "stolenDeviceDesc": "أبلغ عن الهواتف أو الأجهزة اللوحية أو الحواسيب المسروقة",
+    "stolenVehicle": "مركبة مسروقة",
+    "stolenVehicleDesc": "أبلغ عن السيارات أو الدراجات النارية المسروقة",
+    "hackedAccount": "حساب مخترق أو احتيالي",
+    "hackedAccountDesc": "أبلغ عن حسابات البريد أو التواصل الاجتماعي المخترقة",
+    "householdItems": "أغراض منزلية",
+    "householdItemsDesc": "أبلغ عن الأجهزة المنزلية والإلكترونيات المسروقة",
+    "personalBelongings": "ممتلكات شخصية",
+    "personalBelongingsDesc": "أبلغ عن المجوهرات والساعات والمقتنيات الشخصية المسروقة",
+    "businessReputation": "سمعة تجارية",
+    "businessReputationDesc": "أبلغ عن تجربتك التجارية مع شخص أو شركة"
   },
   "verification": {
     "title": "التحقق قبل الشراء أو التبني",
@@ -78,7 +103,18 @@
     "missingPets": "الحيوانات الأليفة المفقودة",
     "hackedAccount": "حساب مخترق",
     "photoSearch": "البحث بالصورة",
-    "businessReputation": "سمعة الأعمال"
+    "businessReputation": "سمعة الأعمال",
+    "registryBadge": "سجل النظام الآمن",
+    "checkAccount": "فحص الحساب",
+    "checkReputation": "فحص السمعة",
+    "flaggedRecord": "تم العثور على سجل مُبلّغ عنه",
+    "statusConfidential": "الحالة: سري",
+    "statusActiveFlag": "الحالة: بلاغ نشط",
+    "statusClear": "الحالة: سليم",
+    "enterImei": "أدخل رقم IMEI أو الرقم التسلسلي",
+    "verifyItem": "تحقق من الغرض",
+    "verifyVehicle": "تحقق من المركبة",
+    "searchMissingPerson": "ابحث عن شخص مفقود"
   },
   "support": {
     "title": "مركز الدعم",
@@ -134,7 +170,10 @@
       "missing": "مفقود",
       "found": "موجود",
       "pending": "قيد الانتظار"
-    }
+    },
+    "caseTracking": "تتبع البلاغات",
+    "heroTitle": "تتبع بلاغاتك المقدمة",
+    "heroSubtitle": "اعرض وابحث وأدر جميع بلاغاتك المقدمة في الوقت الفعلي بأمان."
   },
   "personalReport": {
     "title": "الإبلاغ عن الممتلكات الشخصية المسروقة",
@@ -206,5 +245,63 @@
     "next": "التالي",
     "close": "إغلاق",
     "save": "حفظ"
+  },
+  "hero": {
+    "titlePart1": "أبلغ عنه. تتبّعه.",
+    "titlePart2": "استرجعه.",
+    "subtitle": "تحقق من رقم IMEI أو رقم الهيكل أو الحساب قبل الشراء — أو قدّم بلاغاً واحصل على رمز تتبع فوري.",
+    "searchPlaceholder": "أدخل IMEI أو الرقم التسلسلي أو VIN أو البريد...",
+    "verifyButton": "تحقق الآن",
+    "primaryCta": "تقديم بلاغ عاجل",
+    "searchSubtext": "سليم · مُبلّغ عنه · مسروق في أقل من ثانيتين"
+  },
+  "home": {
+    "countriesActive": "دولة نشطة",
+    "globalRegistryActive": "السجل العالمي نشط",
+    "trackExistingCase": "تتبع بلاغ حالي",
+    "quickActions": "إجراءات سريعة",
+    "verify": "تحقق",
+    "report": "إبلاغ",
+    "checkDeviceImei": "فحص IMEI للجهاز",
+    "devicesIndexed": "جهاز مُبلّغ عنه",
+    "checkAccountRep": "فحص الحسابات والسمعة",
+    "flaggedRecords": "سجل مُبلّغ عنه",
+    "fileStolenDevice": "الإبلاغ عن جهاز مسروق",
+    "instantImeiAlert": "تنبيه عالمي فوري لرقم IMEI",
+    "reportMissingPet": "الإبلاغ عن حيوان أليف مفقود",
+    "freeBroadcast": "نشر مجتمعي مجاني",
+    "openFullVerifier": "فتح أداة التحقق الكاملة",
+    "viewAllReportTypes": "عرض جميع أنواع البلاغات (8)",
+    "indexedCases": "بلاغ مفهرس",
+    "acrossRegistries": "عبر أكثر من 7 سجلات تحقق",
+    "welcome": "مرحباً بك في YaraCheck",
+    "communityVerification": "التحقق المجتمعي",
+    "liveSync": "مزامنة مباشرة",
+    "verifyNow": "تحقق الآن",
+    "trackingNotice": "ينشئ كل بلاغ رمز تتبع فريداً لتمكين الآخرين من إرسال معلومات مجهولة بأمان.",
+    "registryOnline": "السجل متصل",
+    "realtimeDbActive": "قاعدة البيانات المباشرة نشطة",
+    "selectCategory": "اختر فئة لتسجيل بلاغ",
+    "allTypes": "الكل",
+    "categories": "الفئات",
+    "featured": "مميزة",
+    "globalSafetyRegistry": "السجل العالمي للممتلكات المسروقة والسلامة",
+    "countriesConnected": "دولة متصلة",
+    "quickAccess": "وصول سريع",
+    "householdPersonal": "المنزل والممتلكات الشخصية",
+    "householdPersonalDesc": "إلكترونيات ومجوهرات ومقتنيات ثمينة",
+    "liveAssistance": "مساعدة مباشرة",
+    "contactSupport": "تواصل مع الدعم",
+    "helpLiveChat": "دعم على مدار الساعة ودردشة مباشرة",
+    "deviceChip": "IMEI الجهاز",
+    "vehicleChip": "رقم الهيكل",
+    "accountChip": "حساب احتيالي",
+    "trackingChip": "رمز التتبع"
+  },
+  "forms": {
+    "backToReports": "العودة إلى أنواع البلاغات",
+    "submitReport": "إرسال البلاغ",
+    "submitting": "جاري الإرسال...",
+    "uploadPhoto": "رفع صورة"
   }
 }

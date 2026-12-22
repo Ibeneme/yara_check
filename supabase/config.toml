@@ -1,4 +1,4 @@
-project_id = "iuaysbxfqcuyzbtwttvu"
+project_id = "zhtepcmalsjmsipqrmzg"
 
 [api]
 enabled = true
@@ -85,6 +85,9 @@ verify_jwt = false
 verify_jwt = false
 
 [functions.verify-flutterwave-payment]
+verify_jwt = false
+
+[functions.verify-paystack-payment]
 verify_jwt = false
 
 [edge-runtime]

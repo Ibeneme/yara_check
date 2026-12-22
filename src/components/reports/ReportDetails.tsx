@@ -14,12 +14,23 @@ interface ReportDetailsProps {
   reportType: 'person' | 'device' | 'vehicle' | 'household' | 'personal' | 'account' | 'reputation';
 }
 
+const REPORT_TABLE_MAP = {
+  person: 'persons',
+  device: 'devices',
+  vehicle: 'vehicles',
+  household: 'household_items',
+  personal: 'personal_belongings',
+  account: 'hacked_accounts',
+  reputation: 'business_reputation_reports',
+} as const;
+
 const ReportDetails = ({ reportId, reportType }: ReportDetailsProps) => {
   const { data: reportData, isLoading } = useQuery({
     queryKey: ["report-details", reportId, reportType],
     queryFn: async () => {
-      const { data, error } = await supabase
-        .from(reportType === 'person' ? 'persons' : reportType === 'device' ? 'devices' : 'vehicles')
+      const tableName = REPORT_TABLE_MAP[reportType];
+      const { data, error } = await (supabase as any)
+        .from(tableName)
         .select(`
           *,
           country:countries(name),
