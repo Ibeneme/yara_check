@@ -133,25 +133,28 @@ const Support = () => {
         {/* HERO SECTION */}
         <section className="pb-10">
           <div className="max-w-4xl mx-auto px-4 sm:px-6">
-            <div className="bento-card p-6 sm:p-10 text-center space-y-4">
-              <div className="w-14 h-14 rounded-2xl bg-secondary border border-border/70 flex items-center justify-center mx-auto">
-                <HelpCircle className="h-7 w-7 text-foreground" />
+            <div className="bento-card overflow-hidden">
+              <div className="h-1.5 w-full bg-gradient-to-r from-amber-400 via-pink-500 to-indigo-500" />
+              <div className="p-6 sm:p-10 text-center space-y-4">
+                <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-amber-400 via-pink-500 to-violet-600 text-white flex items-center justify-center mx-auto shadow-md">
+                  <HelpCircle className="h-7 w-7" />
+                </div>
+
+                <span className="text-xs font-semibold bg-amber-500/12 border border-amber-500/20 text-amber-700 dark:text-amber-300 rounded-full px-4 py-1.5 inline-block">
+                  {t("support.available24_7", "Available 24/7")}
+                </span>
+
+                <h1 className="text-3xl sm:text-5xl font-bold tracking-tight leading-tight text-gradient">
+                  {t("support.title", "Support Center")}
+                </h1>
+
+                <p className="text-muted-foreground text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
+                  {t(
+                    "support.subtitle",
+                    "We're here to help you with any questions or concerns about YaraCheck. Find answers to common questions or get in touch with our support team."
+                  )}
+                </p>
               </div>
-
-              <span className="text-xs font-medium bg-secondary text-muted-foreground rounded-full px-4 py-1.5 inline-block">
-                {t("support.available24_7", "Available 24/7")}
-              </span>
-
-              <h1 className="text-3xl sm:text-5xl font-semibold tracking-tight leading-tight text-foreground">
-                {t("support.title", "Support Center")}
-              </h1>
-
-              <p className="text-muted-foreground text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
-                {t(
-                  "support.subtitle",
-                  "We're here to help you with any questions or concerns about YaraCheck. Find answers to common questions or get in touch with our support team."
-                )}
-              </p>
             </div>
           </div>
         </section>

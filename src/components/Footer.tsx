@@ -10,7 +10,9 @@ const Footer = () => {
 
   return (
     <footer className="w-full py-10 px-4 sm:px-6 lg:px-8 mt-auto">
-      <div className="max-w-6xl mx-auto bento-card p-6 sm:p-10">
+      <div className="max-w-6xl mx-auto bento-card overflow-hidden">
+        <div className="h-1.5 w-full bg-gradient-to-r from-indigo-500 via-fuchsia-500 via-orange-400 to-emerald-500" />
+        <div className="p-6 sm:p-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 pb-8 bento-divider border-t-0 border-b">
           {/* Brand */}
           <div className="lg:col-span-5 space-y-4">
@@ -41,11 +43,11 @@ const Footer = () => {
 
             <ul className="space-y-2 text-xs text-muted-foreground pt-1">
               <li className="flex items-start gap-2.5">
-                <MapPin className="w-3.5 h-3.5 text-foreground/70 shrink-0 mt-0.5" />
+                <MapPin className="w-3.5 h-3.5 text-rose-500 shrink-0 mt-0.5" />
                 <span>Stoke Park Mews, St Michaels Road, Coventry CV2 4NU, UK</span>
               </li>
               <li className="flex items-center gap-2.5">
-                <Phone className="w-3.5 h-3.5 text-foreground/70 shrink-0" />
+                <Phone className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
                 <a
                   href="https://wa.me/447405672016"
                   target="_blank"
@@ -56,7 +58,7 @@ const Footer = () => {
                 </a>
               </li>
               <li className="flex items-center gap-2.5">
-                <Mail className="w-3.5 h-3.5 text-foreground/70 shrink-0" />
+                <Mail className="w-3.5 h-3.5 text-indigo-500 shrink-0" />
                 <a
                   href="mailto:info@yaracheck.com"
                   className="hover:text-foreground transition-colors"
@@ -145,10 +147,11 @@ const Footer = () => {
 
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-muted-foreground">
           <div className="flex items-center gap-2">
-            <span className="inline-block w-2 h-2 rounded-full bg-emerald-500" />
+            <span className="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
             <span>{t("footer.systemsOperational", "All registry systems operational")}</span>
           </div>
           <p>© {currentYear} YaraCheck. {t("footer.allRightsReserved", "All rights reserved.")}</p>
+        </div>
         </div>
       </div>
     </footer>

@@ -47,14 +47,14 @@ const Header = () => {
   const navLinkClasses = ({ isActive }: { isActive: boolean }) =>
     `flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs xl:text-sm font-medium transition-all duration-200 shrink-0 ${
       isActive
-        ? "bg-primary text-primary-foreground shadow-sm"
+        ? "btn-vibrant"
         : "text-muted-foreground hover:text-foreground hover:bg-secondary"
     }`;
 
   const mobileNavLinkClasses = ({ isActive }: { isActive: boolean }) =>
     `flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-medium transition-all duration-200 ${
       isActive
-        ? "bg-primary text-primary-foreground shadow-sm"
+        ? "btn-vibrant"
         : "text-muted-foreground hover:text-foreground hover:bg-secondary"
     }`;
 
@@ -67,7 +67,7 @@ const Header = () => {
             to="/"
             className="flex items-center gap-2.5 group focus:outline-none shrink-0"
           >
-            <div className="flex items-center justify-center w-9 h-9 rounded-2xl bg-card border border-border/80 shadow-xs group-hover:scale-105 transition-transform">
+            <div className="flex items-center justify-center w-9 h-9 rounded-2xl bg-gradient-to-tr from-indigo-500/20 via-fuchsia-500/20 to-amber-500/20 border border-indigo-500/25 shadow-xs group-hover:scale-105 transition-transform">
               <img
                 src={yaraimage}
                 alt="YaraCheck"
@@ -75,7 +75,7 @@ const Header = () => {
               />
             </div>
             <div className="flex flex-col">
-              <span className="text-base sm:text-lg font-semibold text-foreground tracking-tight leading-none">
+              <span className="text-base sm:text-lg font-bold tracking-tight leading-none text-gradient">
                 YaraCheck
               </span>
               <span className="text-[10px] font-medium text-muted-foreground tracking-wide mt-0.5">
@@ -87,22 +87,22 @@ const Header = () => {
           {/* Desktop Segmented Navigation */}
           <nav className="hidden lg:flex items-center gap-1 bg-card p-1.5 rounded-full border border-border/80 shadow-[0_2px_10px_rgba(0,0,0,0.03)] dark:shadow-none">
             <NavLink to="/verify-item" className={navLinkClasses}>
-              <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
+              <ShieldCheck className="w-3.5 h-3.5 shrink-0 text-blue-500 [.btn-vibrant_&]:text-white" />
               <span>{t("header.verifyItem", "Verify Item")}</span>
             </NavLink>
 
             <NavLink to="/submit-report" className={navLinkClasses}>
-              <FileText className="w-3.5 h-3.5 shrink-0" />
+              <FileText className="w-3.5 h-3.5 shrink-0 text-orange-500 [.btn-vibrant_&]:text-white" />
               <span>{t("header.submitReport", "Submit Report")}</span>
             </NavLink>
 
             <NavLink to="/my-reports" className={navLinkClasses}>
-              <CheckCircle className="w-3.5 h-3.5 shrink-0" />
+              <CheckCircle className="w-3.5 h-3.5 shrink-0 text-emerald-500 [.btn-vibrant_&]:text-white" />
               <span>{t("header.myReports", "My Reports")}</span>
             </NavLink>
 
             <NavLink to="/support" className={navLinkClasses}>
-              <HelpCircle className="w-3.5 h-3.5 shrink-0" />
+              <HelpCircle className="w-3.5 h-3.5 shrink-0 text-amber-500 [.btn-vibrant_&]:text-white" />
               <span>{t("header.support", "Support")}</span>
             </NavLink>
           </nav>
@@ -148,7 +148,7 @@ const Header = () => {
                 <Button
                   size="sm"
                   onClick={handleAdminLoginClick}
-                  className="rounded-full text-xs px-4"
+                  className="btn-vibrant rounded-full text-xs px-4"
                 >
                   <Shield className="w-3.5 h-3.5" />
                   <span>{t("header.adminLogin", "Admin")}</span>

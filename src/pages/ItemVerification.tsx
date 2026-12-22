@@ -470,10 +470,10 @@ const ItemVerification = () => {
   };
 
   const tabTriggerClass =
-    "bg-secondary/70 text-muted-foreground border border-border/60 hover:text-foreground hover:bg-secondary data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:border-transparent text-xs sm:text-sm px-3 py-2.5 h-11 sm:h-12 flex items-center justify-center text-center leading-tight rounded-2xl transition-all font-medium whitespace-normal shadow-none";
+    "bg-secondary/75 text-muted-foreground border border-border/60 hover:text-foreground hover:bg-secondary data-[state=active]:bg-gradient-to-r data-[state=active]:from-indigo-600 data-[state=active]:via-violet-600 data-[state=active]:to-fuchsia-500 data-[state=active]:text-white data-[state=active]:border-transparent data-[state=active]:shadow-md text-xs sm:text-sm px-3 py-2.5 h-11 sm:h-12 flex items-center justify-center text-center leading-tight rounded-2xl transition-all font-semibold whitespace-normal";
 
   const primaryButtonClass =
-    "w-full bg-primary hover:bg-primary/90 text-primary-foreground transition-all font-medium h-11 rounded-full text-sm border-0 shadow-sm";
+    "w-full btn-vibrant font-semibold h-11 rounded-full text-sm";
 
   const inputClass =
     "bg-secondary/70 border border-border/70 focus-visible:ring-2 focus-visible:ring-ring/20 focus-visible:border-ring focus-visible:bg-card h-12 rounded-2xl text-foreground placeholder:text-muted-foreground";
@@ -485,28 +485,31 @@ const ItemVerification = () => {
     <div className="flex flex-col min-h-screen relative bg-background text-foreground">
       <main className="flex-grow py-10 sm:py-12">
         <div className="container max-w-4xl mx-auto px-4 sm:px-6 space-y-6">
-          <div className="bento-card p-6 sm:p-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <div className="space-y-2">
-              <span className="inline-flex items-center gap-2 text-xs font-medium bg-secondary text-muted-foreground px-3 py-1 rounded-full">
-                <span className="w-2 h-2 rounded-full bg-emerald-500" />
-                {t("verification.registryBadge", "Secure System Registry")}
-              </span>
-              <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-foreground">
-                {t("verification.title", "Verification Portal")}
-              </h1>
-              <p className="text-sm text-muted-foreground max-w-xl">
-                {t(
-                  "verification.subtitle",
-                  "Check if an item, vehicle, person, or account has been reported stolen or flagged before making a purchase."
-                )}
-              </p>
+          <div className="bento-card overflow-hidden">
+            <div className="h-1.5 w-full bg-gradient-to-r from-blue-500 via-violet-500 to-fuchsia-500" />
+            <div className="p-6 sm:p-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+              <div className="space-y-2">
+                <span className="inline-flex items-center gap-2 text-xs font-semibold bg-indigo-500/12 border border-indigo-500/20 text-indigo-700 dark:text-indigo-300 px-3 py-1 rounded-full">
+                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                  {t("verification.registryBadge", "Secure System Registry")}
+                </span>
+                <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-gradient">
+                  {t("verification.title", "Verification Portal")}
+                </h1>
+                <p className="text-sm text-muted-foreground max-w-xl">
+                  {t(
+                    "verification.subtitle",
+                    "Check if an item, vehicle, person, or account has been reported stolen or flagged before making a purchase."
+                  )}
+                </p>
+              </div>
             </div>
           </div>
 
           <Card className="bento-card overflow-hidden">
             <CardHeader className="border-b border-dashed border-border/80 py-5 px-6">
               <CardTitle className="flex items-center gap-3 text-foreground font-semibold text-base sm:text-lg">
-                <div className="w-9 h-9 rounded-full bg-secondary border border-border/70 flex items-center justify-center text-foreground">
+                <div className="w-9 h-9 rounded-full bg-gradient-to-tr from-indigo-600 to-fuchsia-500 text-white flex items-center justify-center shadow-sm">
                   <Search className="h-4 w-4" />
                 </div>
                 {t("verification.searchTitle", "Verification Search")}

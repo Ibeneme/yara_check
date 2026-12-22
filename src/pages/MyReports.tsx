@@ -69,24 +69,27 @@ const MyReports = () => {
         {/* HERO SECTION */}
         <section className="pt-2 pb-10">
           <div className="max-w-4xl mx-auto px-4 sm:px-6">
-            <div className="bento-card p-6 sm:p-10 text-center space-y-4">
-              <div className="flex justify-center">
-                <span className="inline-flex items-center gap-2 text-xs font-medium bg-secondary text-muted-foreground rounded-full px-3.5 py-1.5">
-                  <Search className="w-3.5 h-3.5 text-foreground" />
-                  {t("myReports.caseTracking", "Case Tracking")}
-                </span>
+            <div className="bento-card overflow-hidden">
+              <div className="h-1.5 w-full bg-gradient-to-r from-emerald-500 via-sky-500 to-indigo-500" />
+              <div className="p-6 sm:p-10 text-center space-y-4">
+                <div className="flex justify-center">
+                  <span className="inline-flex items-center gap-2 text-xs font-semibold bg-emerald-500/12 border border-emerald-500/20 text-emerald-700 dark:text-emerald-300 rounded-full px-3.5 py-1.5">
+                    <Search className="w-3.5 h-3.5" />
+                    {t("myReports.caseTracking", "Case Tracking")}
+                  </span>
+                </div>
+
+                <h1 className="text-3xl sm:text-5xl font-bold tracking-tight leading-tight text-gradient">
+                  {t("myReports.heroTitle", "Track Your Submitted Reports")}
+                </h1>
+
+                <p className="text-muted-foreground text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
+                  {t(
+                    "myReports.heroSubtitle",
+                    "View, search, and manage all your submitted reports across your database securely in real-time. Click any report to view details."
+                  )}
+                </p>
               </div>
-
-              <h1 className="text-3xl sm:text-5xl font-semibold tracking-tight leading-tight text-foreground">
-                {t("myReports.heroTitle", "Track Your Submitted Reports")}
-              </h1>
-
-              <p className="text-muted-foreground text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
-                {t(
-                  "myReports.heroSubtitle",
-                  "View, search, and manage all your submitted reports across your database securely in real-time. Click any report to view details."
-                )}
-              </p>
             </div>
           </div>
         </section>
